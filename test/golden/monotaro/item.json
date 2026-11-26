@@ -1,0 +1,114 @@
+{
+    "adapter": true,
+    "confirmation": {
+        "contents": [
+            "送料",
+            "在庫"
+        ],
+        "tag": "Partial"
+    },
+    "offer": {
+        "at": "2026-11-20T23:00:00+09:00",
+        "buy": {
+            "note": null,
+            "raw": null,
+            "source": {
+                "contents": "Body",
+                "tag": "ItemPage"
+            },
+            "value": {
+                "contents": "バスケットに入れる",
+                "tag": "BuyActive"
+            }
+        },
+        "condition": {
+            "note": "読めなかった",
+            "raw": null,
+            "source": {
+                "contents": "JsonLd",
+                "tag": "ItemPage"
+            },
+            "value": null
+        },
+        "image": {
+            "note": null,
+            "raw": null,
+            "source": {
+                "contents": "JsonLd",
+                "tag": "ItemPage"
+            },
+            "value": "https://jp.images-monotaro.com/Monotaro3/pi/full/mono05838585-211004-02.jpg"
+        },
+        "keys": {
+            "jan": null,
+            "model": "ALT-10C-G",
+            "sharedStockId": null,
+            "siteItemId": "60786748"
+        },
+        "name": {
+            "note": null,
+            "raw": null,
+            "source": {
+                "contents": "JsonLd",
+                "tag": "ItemPage"
+            },
+            "value": "足場板 ALT-C-G"
+        },
+        "points": {
+            "note": "読めなかった",
+            "raw": null,
+            "source": {
+                "contents": "Body",
+                "tag": "ItemPage"
+            },
+            "value": null
+        },
+        "priceExcl": {
+            "note": "品番の行の税別の欄",
+            "raw": "￥5,598",
+            "source": {
+                "contents": "Body",
+                "tag": "ItemPage"
+            },
+            "value": 5598
+        },
+        "priceIncl": {
+            "note": null,
+            "raw": "￥6,158(税込)",
+            "source": {
+                "contents": "Body",
+                "tag": "ItemPage"
+            },
+            "value": 6158
+        },
+        "seller": {
+            "note": "直販（販売者は店そのもの）",
+            "raw": null,
+            "source": {
+                "contents": "Body",
+                "tag": "ItemPage"
+            },
+            "value": "モノタロウ"
+        },
+        "shipping": {
+            "note": "送料の表示なし",
+            "raw": null,
+            "source": {
+                "contents": "Body",
+                "tag": "ItemPage"
+            },
+            "value": null
+        },
+        "site": "monotaro",
+        "stock": {
+            "note": "在庫の表示なし（出荷は「当日出荷」などの表示）",
+            "raw": null,
+            "source": {
+                "contents": "Body",
+                "tag": "ItemPage"
+            },
+            "value": null
+        },
+        "url": "https://www.monotaro.com/g/00009310/"
+    }
+}

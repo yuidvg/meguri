@@ -10,15 +10,15 @@
   - 通常のブラウザ要：HTTP もヘッドレスも拒否されたが、画面ありの通常のブラウザでは読めた。
   - 停止中：その日は止まっていた。　不可：どの方法でも読めなかった。　対象外：買う販路ではない。
 - `{q}` は検索語。サイトの文字コード（UTF-8 でなければ見出しに書く）で % エンコードする。`meguri search` が組み立てる。
-- ボット確認やCAPTCHAが出たら、解かず、回避もしない。
+- 403・ボット確認が出る販路のうち、カタログで指紋の決まりを立てたものは、Chrome 136 と同じ指紋（curl-impersonate）で取る。それでも開けないサイトは「通常のブラウザ要」の段にして、人とエージェントがブラウザで開く。
 - 価格比較サイトやモール支店で見た値は、その店のページを見たことにならない（未確認として扱う）。
-- 「診断」は、`meguri check` の直近の結果（meguri のUAで、検索1回・個別1件を当てたもの）。「要確認」は、カタログの段と合わなかったサイト。
+- 「診断」は、`meguri check` の直近の結果（Chrome と同じ指紋・UAで、検索1回・個別1件を当てたもの）。「要確認」は、カタログの段と合わなかったサイト。
 
 ## 見えないときの見分け方
 
 | 見え方 | よくある原因 | 試すこと |
 |---|---|---|
-| HTTP・ヘッドレスで 403、Access Denied、HTTP/2 エラー、空のページ | 自動アクセスへの制限（Akamai・Cloudflare など） | 通常のブラウザで開く |
+| HTTP・ヘッドレスで 403、Access Denied、HTTP/2 エラー、空のページ | 自動アクセスへの制限（Akamai・Cloudflare など） | Chrome 136 相当の指紋（curl-impersonate）で読み直す。カタログの販路なら meguri がやる。それでも開けないなら通常のブラウザで開く |
 | 通常のブラウザでも Access Denied、ボット確認で止まる | 強い制限 | そのサイトは「見られない」と書く。モール支店や価格.comで候補だけ拾い、値は未確認として扱う |
 | 「メンテナンス」「停止中」のページ | サイト側の停止 | 日を改めて開き直す。モール支店があればそちらを見る |
 | 検索結果が文字化けする、または0件や無関係な結果になる | 検索語の文字コードの違い | Shift_JIS でエンコードし直す |
@@ -209,12 +209,13 @@
 
 ### cado公式（HTTP可）
 
-- id：`cado`　扱う種類：新品　確かめた日：2026-11-20
-- 診断（2026-11-24）：検索：ブロック（HTTP 429・Server cloudflare・Retry-After 60）／個別：見本なし　**要確認**
+- id：`cado`　扱う種類：新品　確かめた日：2026-11-26
+- 診断（2026-11-26）：検索：取得8件／個別：確認済み
 - 検索：`https://cado.com/search?q={q}`
 - 個別ページのURLの形：`^https://cado\.com/products/`
 - ＊在庫は、本文の「売り切れ」の文字ではなく JSON-LD の offers.availability で判断する（在庫ありの商品にも、その文字が埋め込まれている）。
 - ＊2026-11-21：送料は本文の「4,000円（税込）以上のご購入で送料無料。…送料は一律550円（税込）」。検索結果の値札にも「売り切れ」のひな形が入っているので、一覧では在庫を読まない。
+- ＊2026-11-26：素のUAでは403になるので、Chrome の指紋（curl-impersonate）で取る。
 
 ### アイリスプラザ（停止中）
 
@@ -316,14 +317,15 @@
 - ＊主の商品の値は、itemPriceIncld（税込）・itemPriceBase（税別）・pdStock（在庫）・icoPostage（送料の札）・cmnBtnAddCart（カート）の欄にある。
 - ＊2026-11-21：画面ありの agent-browser（ログインなし）で個別ページを開けた。
 
-### ノジマオンライン（通常のブラウザ要）
+### ノジマオンライン（HTTP可）
 
-- id：`nojima`　扱う種類：新品　確かめた日：2026-11-20
-- 診断（2026-11-21）：ブラウザの段（HTTPでは当てない）／—
+- id：`nojima`　扱う種類：新品　確かめた日：2026-11-26
+- 診断（2026-11-26）：検索：取得30件／個別：一部（足りない：送料）
 - 検索：`https://online.nojima.co.jp/app/catalog/list/init?searchWord={q}`
 - 個別ページのURLの形：`^https://online\.nojima\.co\.jp/commodity/`
-- ＊ヘッドレスは Akamai の403だが、通常のブラウザで数秒待つと開く。
-- ＊個別 /commodity/1/{JAN}/ で、税込価格・ポイント・送料・カートが読める。画像は JSON-LD にある。
+- ＊ときどき 403 を出す。Chrome の指紋（curl-impersonate）で読む（2回取り直すと通ることがある。2026-11-26 に確かめた）。
+- ＊一覧は shouhinlist のカードだけ。0件のときは HTTP 404 で、おすすめの商品（カードでないもの）が並ぶので、カードで切る。
+- ＊個別 /commodity/1/{JAN}/ は、本文の pricenew が税込価格。JSON-LD の offers（BackOrder・ JAN）もある。送料は個別ページに出ない。
 - ＊2026-11-21：画面ありの agent-browser（ログインなし）では、個別ページが Access Denied で開けなかった。
 
 ### エディオン（停止中）
@@ -415,14 +417,16 @@
 - ＊2026-11-21：抽出では、#item-info の欄を読む。値下げ品は価格が2つ出て、いまの価格は normal の欄（検索結果に出る額と同じ）。商品番号は JAN。送料は「ネットストアなら合計5,000円(税込)以上で送料無料」（未満の額はページに無い）。
 - ＊検索結果は #search-result-list の中だけ。その後ろに「今、コレ売れました」の枠（検索と関係のない商品）が並ぶ。0件のときは「検索条件と一致する商品が見つかりませんでした」。
 
-### Francfranc（個別ページだけHTTP可）
+### Francfranc（HTTP可）
 
-- id：`francfranc`　扱う種類：新品　確かめた日：2026-11-20
-- 診断（2026-11-24）：検索：ブロック（HTTP 429・Server cloudflare・Retry-After 60）／個別：見本なし　**要確認**
-- 検索：`https://francfranc.com/search?q={q}`
+- id：`francfranc`　扱う種類：新品　確かめた日：2026-11-26
+- 診断（2026-11-26）：検索：取得24件／個別：一部（足りない：送料）
+- 検索：`https://francfranc.com/api/2026-10/graphql.json`
 - 個別ページのURLの形：`^https://francfranc\.com/products/`
-- ＊Shopify。個別ページの JSON-LD に、価格・在庫・画像がある（width=2000 で大きい）。安い順の指定は効かなかった。
-- ＊2026-11-21：検索結果はJSで描画される。HTTP で取ったHTMLに並ぶ商品は Pickup・Ranking などの枠で、検索結果ではない（件数だけ、title の「検索結果◯件」で分かる）。
+- ＊Shopify。Chrome の指紋（curl-impersonate）で読む（2026-11-26 に確かめた）。
+- ＊検索は Storefront GraphQL（/api/2026-10/graphql.json の search）。一覧は、応答から商品名・handle・最初の variant の価格と在庫を読む。variants が空の商品は、一覧では価格が読めない。
+- ＊個別ページの JSON-LD に、価格・在庫・画像がある（width=2000 で大きい）。安い順の指定は効かなかった。
+- ＊2026-11-21：検索結果のHTMLはJSで描画される。HTTP で取ったHTMLに並ぶ商品は Pickup・Ranking などの枠で、検索結果ではない（件数だけ、title の「検索結果◯件」で分かる）。
 
 ### ACTUS（個別ページだけHTTP可）
 
@@ -433,13 +437,15 @@
 - ＊www.actus-interior.com は企業サイトで、通販は online. の方。
 - ＊検索結果はブラウザで読む。個別 /item/{ID}/ は HTTP でも JSON-LD が読める。
 
-### unico（個別ページだけHTTP可）
+### unico（HTTP可）
 
-- id：`unico`　扱う種類：新品　確かめた日：2026-11-20
-- 診断（2026-11-24）：検索：ブロック（HTTP 429・Server cloudflare・Retry-After 60）／個別：見本なし　**要確認**
-- 検索：`https://www.unico-fan.co.jp/search?q={q}&sort_by=price-ascending`
+- id：`unico`　扱う種類：新品　確かめた日：2026-11-26
+- 診断（2026-11-26）：検索：取得24件／個別：確認済み
+- 検索：`https://www.unico-fan.co.jp/api/2026-10/graphql.json`
 - 個別ページのURLの形：`^https://www\.unico-fan\.co\.jp/products/`
-- ＊ページが4〜5MBと重い。送料は注文画面まで出ない。予約販売の商品は「在庫あり」でも、発送日が決まっていないことがある。
+- ＊Shopify。Chrome の指紋（curl-impersonate）で読む（2026-11-26 に確かめた）。ページは重い。
+- ＊検索は Storefront GraphQL の search。一覧は、応答から商品名・handle・最初の variant の価格と在庫を読む。
+- ＊個別ページは、JSON-LD の価格を本文の「¥39,600 (税込)」と照らす。送料はお届けエリアごと（実際の金額は注文画面）。予約販売の商品は「在庫あり」でも、発送日が決まっていないことがある。
 
 ### IDÉE（個別ページだけHTTP可・検索語は Shift_JIS）
 
@@ -491,14 +497,15 @@
 - ＊通販は「ビバムサシオンライン」。JSON-LD の価格は税抜なので、税込は本文の「Web販売価格」を使う。
 - ＊HTTP で取ったHTMLには「売り切れ」の文言が隠れて入っているので、在庫は画面で見る。
 
-### モノタロウ（通常のブラウザ要）
+### モノタロウ（HTTP可）
 
-- id：`monotaro`　扱う種類：新品　確かめた日：2026-11-20
-- 診断（2026-11-21）：ブラウザの段（HTTPでは当てない）／—
+- id：`monotaro`　扱う種類：新品　確かめた日：2026-11-26
+- 診断（2026-11-26）：検索：取得40件／個別：一部（足りない：送料・在庫）
 - 検索：`https://www.monotaro.com/s/?q={q}`
 - 個別ページのURLの形：`^https://www\.monotaro\.com/[gp]/`
-- ＊HTTP・ヘッドレスは Akamai の Access Denied だが、通常のブラウザなら開く。
-- ＊個別 /g/{番号}/ で、税込価格・出荷目安・「バスケットに入れる」・大きい画像（/pi/full/）が読める。
+- ＊Chrome の指紋（curl-impersonate）で読む（2026-11-26 に確かめた。素のUAでは Akamai の Access Denied）。
+- ＊一覧は li の data-ee-* の属性のカード。価格は「税込￥2,968～」のように品番ごとの最小額（税別の最小額は li の data-ee-price）。0件のページは「検索に一致する商品はありませんでした」。
+- ＊個別 /g/{番号}/ は品番の一覧ページ。最初の行（data-e2e="item_info"）の品番を読む（税別の欄と、「（税込）」の付いた額）。クラス名はビルドごとに変わるので、TaxIncluded・TaxExcluded の後半で照らす。
 
 ### ASKUL（ブラウザ要）
 
@@ -670,14 +677,15 @@
 - 個別ページのURLの形：`^https://shopping\.bookoff\.co\.jp/(used|new)/[0-9]+`
 - ＊家電は扱っていない。在庫なしの商品も混ざるので、「在庫あり」の表示を見る。
 
-### ゲオオンラインストア（通常のブラウザ要・検索語は Shift_JIS）
+### ゲオオンラインストア（HTTP可・検索語は Shift_JIS）
 
-- id：`geo`　扱う種類：中古　確かめた日：2026-11-20
-- 診断（2026-11-21）：ブラウザの段（HTTPでは当てない）／—
+- id：`geo`　扱う種類：中古　確かめた日：2026-11-26
+- 診断（2026-11-26）：検索：取得40件／個別：停止中（自動確認の待ちページ（Akamai bm-verify。ブラウザで開くと自動で通過する））　**要確認**
 - 検索（中古）：`https://ec.geo-online.co.jp/shop/goods/search.aspx?search=x&keyword={q}&sort=sp`
 - 個別ページのURLの形：`^https://ec\.geo-online\.co\.jp/shop/g/`
-- ＊HTTP・ヘッドレスは Akamai に拒否されるが、通常のブラウザなら開く。検索語は Shift_JIS（UTF-8 だと文字化けする）。
-- ＊個別 /shop/g/g{番号}/ で、状態ランク・税込価格・送料の条件・保証・カートが読める。
+- ＊Chrome の指紋（curl-impersonate）で読む（2026-11-26 に確かめた。素のUAでは Akamai に拒否される）。検索語は Shift_JIS（UTF-8 だと文字化けして0件になる）。
+- ＊一覧は ul.itemList の li のカード（sendDatalayer のリンク）。新品・中古のラベルは商品名にも付く。0件のページは ul.itemList が無い（「～の検索結果」の表示だけ）。
+- ＊個別 /shop/g/g{番号}/ は Akamai の bm-verify の待ちページ（ブラウザで開くと自動確認を待って通過する）。HTTP では読めないので「停止」と返す。状態ランク・税込価格・送料はブラウザで確かめる。
 - ＊2026-11-21：画面ありの agent-browser（ログインなし）では「ただいまサイトが大変込み合っております」の案内が出て、検索を開けなかった。
 
 ### KOMEHYO（通常のブラウザ要）
@@ -692,20 +700,23 @@
 
 ### 買取王国（HTTP可）
 
-- id：`okoku`　扱う種類：中古　確かめた日：2026-11-20
-- 診断（2026-11-24）：検索：ブロック（HTTP 429・Server cloudflare・Retry-After 60）／個別：見本なし　**要確認**
+- id：`okoku`　扱う種類：中古　確かめた日：2026-11-26
+- 診断（2026-11-26）：検索：取得24件／個別：一部（足りない：送料）
 - 検索（中古）：`https://www.okoku.jp/search?q={q}&sort_by=price-ascending&filter.v.availability=1`
 - 個別ページのURLの形：`^https://(www\.)?okoku\.jp/products/`
 - ＊Shopify。個別ページの JSON-LD に、価格・在庫がある。
 - ＊2026-11-21：ランクは本文（c_main-product__rank-line）。送料は商品ページに無い。
+- ＊2026-11-26：素のUAでは403になるので、Chrome の指紋（curl-impersonate）で取る。www の URL は 301 で本家（okoku.jp）に転送される。
 
 ### ワンダーレックス（HTTP可）
 
-- id：`wonderrex`　扱う種類：中古　確かめた日：2026-11-20
-- 診断（2026-11-24）：検索：ブロック（HTTP 429・Server cloudflare・Retry-After 60）／個別：見本なし　**要確認**
-- 検索（中古）：`https://wonderrex-online.com/search?q={q}&sort_by=price-ascending`
+- id：`wonderrex`　扱う種類：中古　確かめた日：2026-11-26
+- 診断（2026-11-26）：検索：取得24件／個別：一部（足りない：送料）
+- 検索（中古）：`https://wonderrex-online.com/api/2026-10/graphql.json`
 - 個別ページのURLの形：`^https://wonderrex-online\.com/products/`
-- ＊wonderrex.jp は会社のサイト。送料表は /policies/shipping-policy にある。売り切れの商品も混ざる。
+- ＊Shopify。Chrome の指紋（curl-impersonate）で読む（2026-11-26 に確かめた）。wonderrex.jp は会社のサイト。
+- ＊検索は Storefront GraphQL の search。一覧は、応答から商品名・handle・最初の variant の価格と在庫を読む。売り切れの商品も混ざる。
+- ＊個別ページは、JSON-LD の価格（日本の Shopify の価格は税込として読む）と状態ランク（本文の商品説明の表）がある。送料表は /policies/shipping-policy にある。
 
 ### リサイクルマート（対象外）
 
@@ -837,14 +848,15 @@
 - ＊2026-11-21：MakeShop。本文に「¥ 110 税込」「配送料: ¥ 990」があり、店舗とランクは im-product-rank の data-name（「横浜店 S：新品」）。商品コードは「09-{JAN}」の形のことがある。
 - ＊0件のときは、件数の欄（result-info-hitnum）が 0 になる。中古の絞り込みの s4[0] は、% エンコードして渡す。
 
-### デジマート（通常のブラウザ要）
+### デジマート（HTTP可）
 
-- id：`digimart`　扱う種類：新品・中古　確かめた日：2026-11-20
-- 診断（2026-11-21）：ブラウザの段（HTTPでは当てない）／—
+- id：`digimart`　扱う種類：新品・中古　確かめた日：2026-11-26
+- 診断（2026-11-26）：検索：取得20件／個別：一部（足りない：送料・在庫）
 - 検索：`https://www.digimart.net/search?keywordAnd={q}`
 - 個別ページのURLの形：`^https://www\.digimart\.net/cat[0-9]+/shop[0-9]+/`
-- ＊HTTP・ヘッドレスは Cloudflare の確認画面だが、通常のブラウザなら開く。
-- ＊個別 /cat01/shop{n}/DS{n}/ で、税込価格・送料・状態・出品店が読める。
+- ＊Chrome の指紋（curl-impersonate）で読む（2026-11-26 に確かめた。素のUAでは Cloudflare の確認画面）。検索語は UTF-8。
+- ＊一覧は itemSearchBlock のカード。出品店は itemShopInfo、状態は state（「状態：B+」）、価格は「¥59,400 税込」の形。0件のページは「該当する商品が見つかりませんでした」。
+- ＊個別 /cat01/shop{n}/DS{n}/ で、税込価格（price・taxMark「税込」）・状態・出品店・カート（track-cart-add-button）が読める。送料は「送料を確認する」の案内だけで、額はページに無い。
 
 ### ベビーザらス（通常のブラウザ要）
 

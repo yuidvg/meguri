@@ -1,0 +1,115 @@
+{
+    "adapter": true,
+    "confirmation": {
+        "contents": [
+            "送料"
+        ],
+        "tag": "Partial"
+    },
+    "offer": {
+        "at": "2026-11-20T23:00:00+09:00",
+        "buy": {
+            "note": null,
+            "raw": null,
+            "source": {
+                "contents": "Body",
+                "tag": "ItemPage"
+            },
+            "value": {
+                "contents": "カートに入れる",
+                "tag": "BuyActive"
+            }
+        },
+        "condition": {
+            "note": null,
+            "raw": "https://schema.org/NewCondition",
+            "source": {
+                "contents": "JsonLd",
+                "tag": "ItemPage"
+            },
+            "value": "新品"
+        },
+        "image": {
+            "note": null,
+            "raw": null,
+            "source": {
+                "contents": "JsonLd",
+                "tag": "ItemPage"
+            },
+            "value": "https://online.nojima.co.jp/image/shop/1/commodity/4548736132573.jpg"
+        },
+        "keys": {
+            "jan": "4548736132573",
+            "model": null,
+            "sharedStockId": null,
+            "siteItemId": "4548736132573"
+        },
+        "name": {
+            "note": null,
+            "raw": null,
+            "source": {
+                "contents": "JsonLd",
+                "tag": "ItemPage"
+            },
+            "value": "SONY ヘッドホン【ワイヤレス/Bluetooth/ハイレゾ対応/リモコン・マイク対応/ノイズキャンセリング対応/プラチナシルバー】 WH-1000XM5-SM"
+        },
+        "points": {
+            "note": "読めなかった",
+            "raw": null,
+            "source": {
+                "contents": "Body",
+                "tag": "ItemPage"
+            },
+            "value": null
+        },
+        "priceExcl": {
+            "note": "読めなかった",
+            "raw": null,
+            "source": {
+                "contents": "Body",
+                "tag": "ItemPage"
+            },
+            "value": null
+        },
+        "priceIncl": {
+            "note": null,
+            "raw": "43,160円 (税込)",
+            "source": {
+                "contents": "Body",
+                "tag": "ItemPage"
+            },
+            "value": 43160
+        },
+        "seller": {
+            "note": "直販（販売者は店そのもの）",
+            "raw": null,
+            "source": {
+                "contents": "Body",
+                "tag": "ItemPage"
+            },
+            "value": "ノジマオンライン"
+        },
+        "shipping": {
+            "note": "個別ページに送料の表示なし（修理時往復送料の表示は修理の見積もりで、配送の送料ではない）",
+            "raw": null,
+            "source": {
+                "contents": "Body",
+                "tag": "ItemPage"
+            },
+            "value": null
+        },
+        "site": "nojima",
+        "stock": {
+            "note": null,
+            "raw": "https://schema.org/BackOrder",
+            "source": {
+                "contents": "JsonLd",
+                "tag": "ItemPage"
+            },
+            "value": {
+                "tag": "Backorder"
+            }
+        },
+        "url": "https://online.nojima.co.jp/commodity/1/4548736132573/"
+    }
+}

@@ -173,6 +173,23 @@ goldenTests =
     , listGolden "akachan" "search" "https://shop.akachan.jp/shop/goods/search.aspx?search=x&keyword=%E3%83%99%E3%83%93%E3%83%BC%E3%82%AB%E3%83%BC&sort=sp" 200
     , itemGolden "akachan" "item" "https://shop.akachan.jp/shop/g/g204781100/"
     , itemGolden "locondo" "item" "https://www.locondo.jp/shop/commodity/SCLR0682D/IN8133DU000020/"
+    , listGolden "francfranc" "search" "https://francfranc.com/api/2026-10/graphql.json" 200
+    , listGolden "unico" "search" "https://www.unico-fan.co.jp/api/2026-10/graphql.json" 200
+    , itemGolden "unico" "item" "https://www.unico-fan.co.jp/products/u13120212020722z3305"
+    , listGolden "wonderrex" "search" "https://wonderrex-online.com/api/2026-10/graphql.json" 200
+    , listGolden "wonderrex" "search-zero" "https://wonderrex-online.com/api/2026-10/graphql.json" 200
+    , itemGolden "wonderrex" "item" "https://wonderrex-online.com/products/pioneer-%E3%83%91%E3%82%A4%E3%82%AA%E3%83%8B%E3%82%A2-%E3%83%98%E3%83%83%E3%83%89%E3%83%9B%E3%83%B3-se-mx9-000000000225-a%E3%83%A9%E3%83%B3%E3%82%AF-09-9265410125410"
+    , listGolden "monotaro" "search" "https://www.monotaro.com/s/?q=%E8%84%9A%E7%AB%8B" 200
+    , listGolden "monotaro" "search-zero" "https://www.monotaro.com/s/?q=ZZQQXX99" 200
+    , itemGolden "monotaro" "item" "https://www.monotaro.com/g/00009310/"
+    , listGolden "nojima" "search" "https://online.nojima.co.jp/app/catalog/list/init?searchWord=WH-1000XM5" 200
+    , listGolden "nojima" "search-zero" "https://online.nojima.co.jp/app/catalog/list/init?searchWord=ZZQQXX99" 404
+    , itemGolden "nojima" "item" "https://online.nojima.co.jp/commodity/1/4548736132573/"
+    , listGolden "geo" "search" (searchUrl ShiftJis "https://ec.geo-online.co.jp/shop/goods/search.aspx?search=x&keyword={q}&sort=sp" "ヘッドホン") 200
+    , listGolden "geo" "search-zero" (searchUrl ShiftJis "https://ec.geo-online.co.jp/shop/goods/search.aspx?search=x&keyword={q}&sort=sp" "ZZQQXX99") 200
+    , listGolden "digimart" "search" "https://www.digimart.net/search?keywordAnd=%E3%82%AE%E3%82%BF%E3%83%BC" 200
+    , listGolden "digimart" "search-zero" "https://www.digimart.net/search?keywordAnd=ZZQQXX99" 200
+    , itemGolden "digimart" "item" "https://www.digimart.net/cat01/shop3100/DS10899242/"
     , goldenVsString "recall-caa/search" "test/golden/recall-caa/search.json" $ do
         html <- readFixture "recall-caa/search.html"
         pure (pretty (Recall.parseCaa "ヘッドホン" stamp (parse html)))
@@ -644,8 +661,8 @@ storeTests =
         buyma <- listOf "buyma" "search-zero" "https://www.buyma.com/r/-O3/x/" 404
         ishibashi <- listOf "ishibashi" "search-zero" "https://store.ishibashi.co.jp/search?q=x" 200
         map (\o -> (length o.offers, o.zero)) [hands, buyma, ishibashi] @?= [(0, True), (0, True), (0, True)]
-    , testCase "Francfranc：検索結果はJSで描画されるので、一覧は読まない" $
-        (isNothing . (.listX) . adapterFor <$> lookupSite "francfranc", (.tier) <$> lookupSite "francfranc") @?= (Just True, Just HttpItem)
+    , testCase "Francfranc：検索は Storefront GraphQL で、一覧も読む" $
+        (isJust . (.listX) . adapterFor <$> lookupSite "francfranc", (.tier) <$> lookupSite "francfranc") @?= (Just True, Just Http)
     , testCase "ハンズ：値下げ品は、いまの価格の欄（normal）を読む" $ do
         html <- readFixture "hands/item.html"
         let r = extractItem "https://hands.net/goods/4517161163230/" stamp html
@@ -885,8 +902,14 @@ catalogTests =
     , testCase "search の計画に、全サイトが1行以上入る（all）" $ covered []
     , testCase "search の計画に、全サイトが1行以上入る（new）" $ covered [New]
     , testCase "search の計画に、全サイトが1行以上入る（used）" $ covered [Used]
-    , testCase "HTTP の段で検索URLのあるサイトは、{q} を持つ" $
-        [s.sid | s <- catalog, Just u <- [s.searchNew, s.searchUsed], not ("{q}" `T.isInfixOf` u)] @?= []
+    , testCase "HTTP の段で検索URLのあるサイトは、{q} をURLかPOSTのひな形のどちらかが持つ" $
+        [ s.sid
+        | s <- catalog
+        , Just u <- [s.searchNew, s.searchUsed]
+        , not ("{q}" `T.isInfixOf` u)
+        , not (maybe False (("{q}" `T.isInfixOf`) . (.pbody)) s.searchPost)
+        ]
+          @?= []
     , testCase "Phase 1 のアダプタは、検索と個別の両方を持つ（価格.com は検索だけ）" $
         [ s.sid
         | s <- catalog

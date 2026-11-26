@@ -1,0 +1,117 @@
+{
+    "adapter": true,
+    "confirmation": {
+        "contents": [
+            "送料",
+            "在庫"
+        ],
+        "tag": "Partial"
+    },
+    "offer": {
+        "at": "2026-11-20T23:00:00+09:00",
+        "buy": {
+            "note": null,
+            "raw": null,
+            "source": {
+                "contents": "Body",
+                "tag": "ItemPage"
+            },
+            "value": {
+                "contents": "カートに入れる",
+                "tag": "BuyActive"
+            }
+        },
+        "condition": {
+            "note": null,
+            "raw": null,
+            "source": {
+                "contents": "Body",
+                "tag": "ItemPage"
+            },
+            "value": "状態 B+"
+        },
+        "image": {
+            "note": null,
+            "raw": null,
+            "source": {
+                "contents": "OpenGraph",
+                "tag": "ItemPage"
+            },
+            "value": "https://img.digimart.net/prdimg/m/31/9d13db540cfe8b30e77a41ac57176eab615eb1.jpg"
+        },
+        "keys": {
+            "jan": null,
+            "model": null,
+            "sharedStockId": null,
+            "siteItemId": "DS10899242"
+        },
+        "name": {
+            "note": null,
+            "raw": null,
+            "source": {
+                "contents": "Body",
+                "tag": "ItemPage"
+            },
+            "value": "YAMAHA ST-600R"
+        },
+        "points": {
+            "note": "読めなかった",
+            "raw": null,
+            "source": {
+                "contents": "Body",
+                "tag": "ItemPage"
+            },
+            "value": null
+        },
+        "priceExcl": {
+            "note": "読めなかった",
+            "raw": null,
+            "source": {
+                "contents": "Body",
+                "tag": "ItemPage"
+            },
+            "value": null
+        },
+        "priceIncl": {
+            "note": null,
+            "raw": "¥75,000 税込",
+            "source": {
+                "contents": "Body",
+                "tag": "ItemPage"
+            },
+            "value": 75000
+        },
+        "seller": {
+            "note": null,
+            "raw": null,
+            "source": {
+                "contents": "Body",
+                "tag": "ItemPage"
+            },
+            "value": "KOMEHYO GUITAR"
+        },
+        "shipping": {
+            "note": null,
+            "raw": "送料を確認する",
+            "source": {
+                "contents": "Body",
+                "tag": "ItemPage"
+            },
+            "value": {
+                "contents": "送料を確認する",
+                "tag": "ShipUnknown"
+            }
+        },
+        "site": "digimart",
+        "stock": {
+            "note": "読めなかった",
+            "raw": null,
+            "source": {
+                "contents": "Microdata",
+                "tag": "ItemPage"
+            },
+            "value": null
+        },
+        "url": "https://www.digimart.net/cat01/shop3100/DS10899242/"
+    }
+}

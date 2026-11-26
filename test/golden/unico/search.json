@@ -1,0 +1,2238 @@
+{
+    "follow": [],
+    "offers": [
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://cdn.shopify.com/s/files/1/0635/1234/6790/files/U13120212020722Z3300_S_e695d2ad-a815-4f5c-94ac-c7b7e529f201.jpg?v=1773814217"
+            },
+            "keys": {
+                "jan": null,
+                "model": null,
+                "sharedStockId": null,
+                "siteItemId": "u13120212020722z3305"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "PIIVO(ピーヴォ)　チェア"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "一覧は税込の表示（Storefront の価格）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": "Storefront の variant の価格（税込として読む）",
+                "raw": "39600.0",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 39600
+            },
+            "seller": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "unico"
+            },
+            "shipping": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "site": "unico",
+            "stock": {
+                "note": null,
+                "raw": "availableForSale",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": {
+                    "tag": "InStock"
+                }
+            },
+            "url": "https://www.unico-fan.co.jp/products/u13120212020722z3305"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://cdn.shopify.com/s/files/1/0635/1234/6790/files/U13610112009913Z0106_S.jpg?v=1727146638"
+            },
+            "keys": {
+                "jan": null,
+                "model": null,
+                "sharedStockId": null,
+                "siteItemId": "u13610112009913z0111"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "KOTONA(コトナ) チェア"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "一覧は税込の表示（Storefront の価格）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": "Storefront の variant の価格（税込として読む）",
+                "raw": "26400.0",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 26400
+            },
+            "seller": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "unico"
+            },
+            "shipping": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "site": "unico",
+            "stock": {
+                "note": null,
+                "raw": "availableForSale",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": {
+                    "tag": "InStock"
+                }
+            },
+            "url": "https://www.unico-fan.co.jp/products/u13610112009913z0111"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://cdn.shopify.com/s/files/1/0635/1234/6790/files/26SS_SOVI_CH_BR_BE_345.jpg?v=1775011367"
+            },
+            "keys": {
+                "jan": null,
+                "model": null,
+                "sharedStockId": null,
+                "siteItemId": "u13140022524z3307"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "SOVI(ソヴィ)　チェア ブラウン"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "一覧は税込の表示（Storefront の価格）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": "Storefront の variant の価格（税込として読む）",
+                "raw": "29700.0",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 29700
+            },
+            "seller": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "unico"
+            },
+            "shipping": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "site": "unico",
+            "stock": {
+                "note": null,
+                "raw": "availableForSale",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": {
+                    "tag": "InStock"
+                }
+            },
+            "url": "https://www.unico-fan.co.jp/products/u13140022524z3307"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://cdn.shopify.com/s/files/1/0635/1234/6790/files/25SS_SOVI_CH_NA_PVC_345_b41df946-269d-4a97-9ead-454aac5d9ac0.jpg?v=1740995914"
+            },
+            "keys": {
+                "jan": null,
+                "model": null,
+                "sharedStockId": null,
+                "siteItemId": "u13340112022524z3304-2"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "SOVI(ソヴィ)　チェア ナチュラル"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "一覧は税込の表示（Storefront の価格）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": "Storefront の variant の価格（税込として読む）",
+                "raw": "29700.0",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 29700
+            },
+            "seller": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "unico"
+            },
+            "shipping": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "site": "unico",
+            "stock": {
+                "note": null,
+                "raw": "availableForSale",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": {
+                    "tag": "InStock"
+                }
+            },
+            "url": "https://www.unico-fan.co.jp/products/u13340112022524z3304-2"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://cdn.shopify.com/s/files/1/0635/1234/6790/files/26SS_CRESSE_CH_BE_345.jpg?v=1765936088"
+            },
+            "keys": {
+                "jan": null,
+                "model": null,
+                "sharedStockId": null,
+                "siteItemId": "u13920072027325z3300"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "CRESSE(クレッセ)　チェア"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "一覧は税込の表示（Storefront の価格）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": "Storefront の variant の価格（税込として読む）",
+                "raw": "28600.0",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 28600
+            },
+            "seller": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "unico"
+            },
+            "shipping": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "site": "unico",
+            "stock": {
+                "note": null,
+                "raw": "availableForSale",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": {
+                    "tag": "InStock"
+                }
+            },
+            "url": "https://www.unico-fan.co.jp/products/u13920072027325z3300"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://cdn.shopify.com/s/files/1/0635/1234/6790/files/25AW_HODGE_CH_WGY_NA_345.jpg?v=1759804110"
+            },
+            "keys": {
+                "jan": null,
+                "model": null,
+                "sharedStockId": null,
+                "siteItemId": "u13440362024625z3304"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "HODGE(ホッジ)　チェア ナチュラル"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "一覧は税込の表示（Storefront の価格）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": "Storefront の variant の価格（税込として読む）",
+                "raw": "35200.0",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 35200
+            },
+            "seller": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "unico"
+            },
+            "shipping": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "site": "unico",
+            "stock": {
+                "note": null,
+                "raw": "availableForSale",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": {
+                    "tag": "InStock"
+                }
+            },
+            "url": "https://www.unico-fan.co.jp/products/u13440362024625z3304"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://cdn.shopify.com/s/files/1/0635/1234/6790/files/U13920072012417Z0103_S_be0c5b09-39b2-4301-9d07-2b9979c73ee8.jpg?v=1727146609"
+            },
+            "keys": {
+                "jan": null,
+                "model": null,
+                "sharedStockId": null,
+                "siteItemId": "u13920072012417z0103"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "ADDAY(アディ) チェア"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "一覧は税込の表示（Storefront の価格）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": "Storefront の variant の価格（税込として読む）",
+                "raw": "27500.0",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 27500
+            },
+            "seller": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "unico"
+            },
+            "shipping": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "site": "unico",
+            "stock": {
+                "note": null,
+                "raw": "availableForSale",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": {
+                    "tag": "InStock"
+                }
+            },
+            "url": "https://www.unico-fan.co.jp/products/u13920072012417z0103"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://cdn.shopify.com/s/files/1/0635/1234/6790/files/25AW_SOLK_CH_BR_345.jpg?v=1754279595"
+            },
+            "keys": {
+                "jan": null,
+                "model": null,
+                "sharedStockId": null,
+                "siteItemId": "u13920072018721z3306"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "SOLK(ソルク)　チェア"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "一覧は税込の表示（Storefront の価格）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": "Storefront の variant の価格（税込として読む）",
+                "raw": "27500.0",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 27500
+            },
+            "seller": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "unico"
+            },
+            "shipping": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "site": "unico",
+            "stock": {
+                "note": null,
+                "raw": "availableForSale",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": {
+                    "tag": "InStock"
+                }
+            },
+            "url": "https://www.unico-fan.co.jp/products/u13920072018721z3306"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://cdn.shopify.com/s/files/1/0635/1234/6790/files/25AW_SOVI_CH_CGY_WA_345_374b64c8-3fc6-4576-8057-1a0c3bb43b27.jpg?v=1764664954"
+            },
+            "keys": {
+                "jan": null,
+                "model": null,
+                "sharedStockId": null,
+                "siteItemId": "u13340112022524z3306"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "SOVI(ソヴィ)　チェア ウォールナットカラー"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "一覧は税込の表示（Storefront の価格）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": "Storefront の variant の価格（税込として読む）",
+                "raw": "29700.0",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 29700
+            },
+            "seller": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "unico"
+            },
+            "shipping": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "site": "unico",
+            "stock": {
+                "note": null,
+                "raw": "availableForSale",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": {
+                    "tag": "InStock"
+                }
+            },
+            "url": "https://www.unico-fan.co.jp/products/u13340112022524z3306"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://cdn.shopify.com/s/files/1/0635/1234/6790/files/26SS_LOTKO_CH_IV_345.jpg?v=1767760261"
+            },
+            "keys": {
+                "jan": null,
+                "model": null,
+                "sharedStockId": null,
+                "siteItemId": "u13120212026625z3300"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "LOTKO(ロトコ)　チェア"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "一覧は税込の表示（Storefront の価格）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": "Storefront の variant の価格（税込として読む）",
+                "raw": "36300.0",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 36300
+            },
+            "seller": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "unico"
+            },
+            "shipping": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "site": "unico",
+            "stock": {
+                "note": null,
+                "raw": "availableForSale",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": {
+                    "tag": "InStock"
+                }
+            },
+            "url": "https://www.unico-fan.co.jp/products/u13120212026625z3300"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://cdn.shopify.com/s/files/1/0635/1234/6790/files/U13120212019021Z3600_S.jpg?v=1727145851"
+            },
+            "keys": {
+                "jan": null,
+                "model": null,
+                "sharedStockId": null,
+                "siteItemId": "u13120212019021z3601"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "DALE(デール)　アームチェア"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "一覧は税込の表示（Storefront の価格）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": "Storefront の variant の価格（税込として読む）",
+                "raw": "31900.0",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 31900
+            },
+            "seller": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "unico"
+            },
+            "shipping": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "site": "unico",
+            "stock": {
+                "note": null,
+                "raw": "availableForSale",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": {
+                    "tag": "InStock"
+                }
+            },
+            "url": "https://www.unico-fan.co.jp/products/u13120212019021z3601"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://cdn.shopify.com/s/files/1/0635/1234/6790/files/26AW_CHIPIE_CH_WH_345.jpg?v=1787725563"
+            },
+            "keys": {
+                "jan": null,
+                "model": null,
+                "sharedStockId": null,
+                "siteItemId": "u14126027626z3301"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "CHIPIE(シピ)　チェア"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "一覧は税込の表示（Storefront の価格）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": "Storefront の variant の価格（税込として読む）",
+                "raw": "27500.0",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 27500
+            },
+            "seller": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "unico"
+            },
+            "shipping": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "site": "unico",
+            "stock": {
+                "note": null,
+                "raw": "availableForSale",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": {
+                    "tag": "InStock"
+                }
+            },
+            "url": "https://www.unico-fan.co.jp/products/u14126027626z3301"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://cdn.shopify.com/s/files/1/0635/1234/6790/files/U13920072012317Z0101_S_c171f92c-64f9-436a-8467-f90564655757.jpg?v=1727146527"
+            },
+            "keys": {
+                "jan": null,
+                "model": null,
+                "sharedStockId": null,
+                "siteItemId": "u13920072012317z0107"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "ELEMT(エレムト)　チェア ナチュラル"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "一覧は税込の表示（Storefront の価格）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": "Storefront の variant の価格（税込として読む）",
+                "raw": "26400.0",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 26400
+            },
+            "seller": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "unico"
+            },
+            "shipping": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "site": "unico",
+            "stock": {
+                "note": null,
+                "raw": "availableForSale",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": {
+                    "tag": "InStock"
+                }
+            },
+            "url": "https://www.unico-fan.co.jp/products/u13920072012317z0107"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://cdn.shopify.com/s/files/1/0635/1234/6790/files/26SS_HILMA_CH_papercode_LBR_345.jpg?v=1784789935"
+            },
+            "keys": {
+                "jan": null,
+                "model": null,
+                "sharedStockId": null,
+                "siteItemId": "u14078024125z3301"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "HILMA(ヒルマ)　チェア"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "一覧は税込の表示（Storefront の価格）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": "Storefront の variant の価格（税込として読む）",
+                "raw": "29700.0",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 29700
+            },
+            "seller": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "unico"
+            },
+            "shipping": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "site": "unico",
+            "stock": {
+                "note": null,
+                "raw": "availableForSale",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": {
+                    "tag": "InStock"
+                }
+            },
+            "url": "https://www.unico-fan.co.jp/products/u14078024125z3301"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://cdn.shopify.com/s/files/1/0635/1234/6790/files/20260401__HESTA_CH_LGR_345.jpg?v=1775013076"
+            },
+            "keys": {
+                "jan": null,
+                "model": null,
+                "sharedStockId": null,
+                "siteItemId": "u13960112019421z0901"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "HESTA(へスタ)　ラウンジチェア"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "一覧は税込の表示（Storefront の価格）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": "Storefront の variant の価格（税込として読む）",
+                "raw": "62700.0",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 62700
+            },
+            "seller": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "unico"
+            },
+            "shipping": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "site": "unico",
+            "stock": {
+                "note": null,
+                "raw": "availableForSale",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": {
+                    "tag": "InStock"
+                }
+            },
+            "url": "https://www.unico-fan.co.jp/products/u13960112019421z0901"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://cdn.shopify.com/s/files/1/0635/1234/6790/files/25AW_ELEMT_____NA-GY_345_25new.jpg?v=1755846989"
+            },
+            "keys": {
+                "jan": null,
+                "model": null,
+                "sharedStockId": null,
+                "siteItemId": "u13920072012322z3306"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "ELEMT(エレムト)　チェア アイアン ナチュラル"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "一覧は税込の表示（Storefront の価格）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": "Storefront の variant の価格（税込として読む）",
+                "raw": "26400.0",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 26400
+            },
+            "seller": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "unico"
+            },
+            "shipping": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "site": "unico",
+            "stock": {
+                "note": null,
+                "raw": "availableForSale",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": {
+                    "tag": "InStock"
+                }
+            },
+            "url": "https://www.unico-fan.co.jp/products/u13920072012322z3306"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://cdn.shopify.com/s/files/1/0635/1234/6790/files/25SS_SOVI_CH_NA_PVC_345_b41df946-269d-4a97-9ead-454aac5d9ac0.jpg?v=1740995914"
+            },
+            "keys": {
+                "jan": null,
+                "model": null,
+                "sharedStockId": null,
+                "siteItemId": "u13340112022524z3702"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "SOVI(ソヴィ)　チェア 座面"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "一覧は税込の表示（Storefront の価格）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": "Storefront の variant の価格（税込として読む）",
+                "raw": "5280.0",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 5280
+            },
+            "seller": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "unico"
+            },
+            "shipping": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "site": "unico",
+            "stock": {
+                "note": null,
+                "raw": "availableForSale",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": {
+                    "tag": "InStock"
+                }
+            },
+            "url": "https://www.unico-fan.co.jp/products/u13340112022524z3702"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://cdn.shopify.com/s/files/1/0635/1234/6790/files/25AW_MUI_CH_PVC_345.jpg?v=1759379601"
+            },
+            "keys": {
+                "jan": null,
+                "model": null,
+                "sharedStockId": null,
+                "siteItemId": "u13340112023524z3302"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "MUI(ムイ) チェア"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "一覧は税込の表示（Storefront の価格）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": "Storefront の variant の価格（税込として読む）",
+                "raw": "28600.0",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 28600
+            },
+            "seller": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "unico"
+            },
+            "shipping": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "site": "unico",
+            "stock": {
+                "note": null,
+                "raw": "availableForSale",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": {
+                    "tag": "InStock"
+                }
+            },
+            "url": "https://www.unico-fan.co.jp/products/u13340112023524z3302"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://cdn.shopify.com/s/files/1/0635/1234/6790/files/U13450381021924Z3300_S.jpg?v=1727146489"
+            },
+            "keys": {
+                "jan": null,
+                "model": null,
+                "sharedStockId": null,
+                "siteItemId": "u13450381021924z3300"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "COUR(クール)　チェア キャスター付"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "一覧は税込の表示（Storefront の価格）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": "Storefront の variant の価格（税込として読む）",
+                "raw": "29700.0",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 29700
+            },
+            "seller": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "unico"
+            },
+            "shipping": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "site": "unico",
+            "stock": {
+                "note": null,
+                "raw": "availableForSale",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": {
+                    "tag": "InStock"
+                }
+            },
+            "url": "https://www.unico-fan.co.jp/products/u13450381021924z3300"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://cdn.shopify.com/s/files/1/0635/1234/6790/files/U13320572023024Z3300_S.jpg?v=1727146010"
+            },
+            "keys": {
+                "jan": null,
+                "model": null,
+                "sharedStockId": null,
+                "siteItemId": "u13320572023024z3302"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "KINNA(キナ)　チェア"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "一覧は税込の表示（Storefront の価格）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": "Storefront の variant の価格（税込として読む）",
+                "raw": "39600.0",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 39600
+            },
+            "seller": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "unico"
+            },
+            "shipping": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "site": "unico",
+            "stock": {
+                "note": null,
+                "raw": "availableForSale",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": {
+                    "tag": "InStock"
+                }
+            },
+            "url": "https://www.unico-fan.co.jp/products/u13320572023024z3302"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://cdn.shopify.com/s/files/1/0635/1234/6790/files/25AW_ELEMT_____BR-GY_345_25new.jpg?v=1755846879"
+            },
+            "keys": {
+                "jan": null,
+                "model": null,
+                "sharedStockId": null,
+                "siteItemId": "u13920072012322z3316"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "ELEMT(エレムト)　チェア アイアン ブラウン"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "一覧は税込の表示（Storefront の価格）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": "Storefront の variant の価格（税込として読む）",
+                "raw": "26400.0",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 26400
+            },
+            "seller": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "unico"
+            },
+            "shipping": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "site": "unico",
+            "stock": {
+                "note": null,
+                "raw": "availableForSale",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": {
+                    "tag": "InStock"
+                }
+            },
+            "url": "https://www.unico-fan.co.jp/products/u13920072012322z3316"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://cdn.shopify.com/s/files/1/0635/1234/6790/files/U13610112009913Z0302_S.jpg?v=1727146611"
+            },
+            "keys": {
+                "jan": null,
+                "model": null,
+                "sharedStockId": null,
+                "siteItemId": "u13610112009913z0304"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "KOTONA(コトナ) ハイバックチェア"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "一覧は税込の表示（Storefront の価格）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": "Storefront の variant の価格（税込として読む）",
+                "raw": "28600.0",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 28600
+            },
+            "seller": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "unico"
+            },
+            "shipping": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "site": "unico",
+            "stock": {
+                "note": null,
+                "raw": "availableForSale",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": {
+                    "tag": "InStock"
+                }
+            },
+            "url": "https://www.unico-fan.co.jp/products/u13610112009913z0304"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://cdn.shopify.com/s/files/1/0635/1234/6790/files/25AW_HODGE_CH_BE_345.jpg?v=1756105029"
+            },
+            "keys": {
+                "jan": null,
+                "model": null,
+                "sharedStockId": null,
+                "siteItemId": "u13440362024625z3302"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "HODGE(ホッジ)　チェア ブラウン"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "一覧は税込の表示（Storefront の価格）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": "Storefront の variant の価格（税込として読む）",
+                "raw": "35200.0",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 35200
+            },
+            "seller": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "unico"
+            },
+            "shipping": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "site": "unico",
+            "stock": {
+                "note": null,
+                "raw": "availableForSale",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": {
+                    "tag": "InStock"
+                }
+            },
+            "url": "https://www.unico-fan.co.jp/products/u13440362024625z3302"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://cdn.shopify.com/s/files/1/0635/1234/6790/files/25SS_TALVI_CH_NA-__BE_345.jpg?v=1742887663"
+            },
+            "keys": {
+                "jan": null,
+                "model": null,
+                "sharedStockId": null,
+                "siteItemId": "u13610372022624z3306"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "TALVI(タルヴィ) チェア アイアン オーク"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "一覧は税込の表示（Storefront の価格）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": "Storefront の variant の価格（税込として読む）",
+                "raw": "30800.0",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 30800
+            },
+            "seller": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "unico"
+            },
+            "shipping": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "site": "unico",
+            "stock": {
+                "note": null,
+                "raw": "availableForSale",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": {
+                    "tag": "InStock"
+                }
+            },
+            "url": "https://www.unico-fan.co.jp/products/u13610372022624z3306"
+        }
+    ],
+    "zero": false
+}
