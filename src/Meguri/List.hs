@@ -203,7 +203,7 @@ fetchList f deadline blocked j u ex = do
           else (r :) <$> followAll (budget - 1) (ts <> maybe [] (.follow) out)
   -- 1ページを取りに行って、一覧を読む。ブロックされたら、そのホストを覚える
   load role target = do
-    (a, loaded) <- attempt f deadline role (page target)
+    (a, loaded) <- attempt f deadline role (searchReq j.channel j.term target)
     case a.outcome of
       Blocked b -> atomically (modifyTVar' blocked (Map.insert (hostOf target) b))
       _ -> pure ()

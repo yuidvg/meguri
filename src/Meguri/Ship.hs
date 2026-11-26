@@ -68,7 +68,7 @@ shipPlan pref url = case (.sid) <$> siteForUrl url of
     goods <- idAfter "/product/"
     pure
       ShipPlan
-        { req = Req "https://netmall.hardoff.co.jp/ajax/CHfOmCalcDelvCom_J.jsp" (Just [("toPref", pref.label), ("goodsNo", goods)]) True
+        { req = Req "https://netmall.hardoff.co.jp/ajax/CHfOmCalcDelvCom_J.jsp" (Just [("toPref", pref.label), ("goodsNo", goods)]) Nothing Nothing True
         , readFee = \body -> do
             v <- decodeLenient body
             guard (at "result" v == Just (String "SUCCESS"))
@@ -79,7 +79,7 @@ shipPlan pref url = case (.sid) <$> siteForUrl url of
     code <- idAfter "/item/"
     pure
       ShipPlan
-        { req = Req ("https://ec.treasure-f.com/item/postage?code=" <> code <> "&prefId=" <> show pref.code) Nothing True
+        { req = Req ("https://ec.treasure-f.com/item/postage?code=" <> code <> "&prefId=" <> show pref.code) Nothing Nothing Nothing True
         , readFee = \body -> do
             v <- decodeLenient body
             guard (at "result" v == Just (Bool True))

@@ -82,7 +82,7 @@ checkSite f day everything s = case s.tier of
     (searchText, links, searchOk) <- case target of
       Nothing -> pure ("検索：URLなし", [], True)
       Just u -> do
-        (a, loaded) <- attempt f Nothing SearchPage (page u)
+        (a, loaded) <- attempt f Nothing SearchPage (searchReq s s.sample u)
         pure $ case loaded of
           Nothing -> case a.outcome of
             Stopped _ -> ("検索：" <> said a, [], False)

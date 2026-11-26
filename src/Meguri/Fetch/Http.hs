@@ -3,7 +3,12 @@
 -- 同じホストへは、ほかの meguri のプロセスとあわせて同時に1本、間隔は2秒以上（'takeTurn'）。
 -- 全体の同時数は、プロセスごとに8。
 --
+-- 取りに行く方法は2つ。ふつうは http-client。カタログでブラウザの指紋の決まり（'impersonate'）を
+-- 立てた販路は、Chrome などと同じ TLS・HTTP の指紋を持つ curl-impersonate をサブプロセスで動かす
+-- （'impOnce'）。その販路では、Chrome のものと同じ User-Agent を名乗る。
+--
 -- 403・429・ボット確認・Access Denied の応答はブロックとして、その事実（'Block'）を返す。
+-- Akamai の bm-verify の待ちページ（ブラウザで自動確認を待たないと開けない）は、停止として返す。
 --
 -- 取りに行くところは、どれも 'attempt' を通す（検索の1ページ目・続き・語を広げた検索・個別ページ・送料の問い合わせ・診断）。
 -- 取りに行ったことと、その結果（'Attempt'）が、必ず1つ返る。
@@ -15,15 +20,17 @@ module Meguri.Fetch.Http
   , Loaded (..)
   , attempt
   , page
+  , pageFor
+  , searchReq
   , Req (..)
+  , PostBody (..)
   , hostOf
   , blockSign
   , blockOf
   , PageClass (..)
   , classify
   , userAgent
-  , version
-  , repoUrl
+  , impName
   ) where
 
 import Control.Exception (try)
@@ -36,6 +43,7 @@ import Data.Map.Strict qualified as Map
 import Data.Text qualified as T
 import Data.Text.Encoding qualified as TE
 import Data.Time (UTCTime, diffUTCTime, getCurrentTime)
+import Meguri.Catalog (Channel (..), PostSpec (..))
 import Meguri.Extract.Html (parse, titleText)
 import Meguri.Fetch.Encoding (decodeBody)
 import Meguri.Sanitize (publicUrl)
@@ -46,22 +54,26 @@ import Data.Default (def)
 import Network.Connection (TLSSettings (..))
 import Network.HTTP.Client.TLS (mkManagerSettings)
 import Network.TLS qualified as TLS
-import Network.HTTP.Types (ResponseHeaders, statusCode)
+import Data.String (String, fromString)
+import Network.HTTP.Types (HeaderName, ResponseHeaders, statusCode)
 import Protolude hiding (try)
-import System.Directory (createDirectoryIfMissing)
+import System.Directory (createDirectoryIfMissing, doesFileExist, findExecutable, getTemporaryDirectory, removeFile)
+import System.Environment (getEnvironment, getExecutablePath)
+import System.Exit (ExitCode (..))
+import System.FilePath ((</>), takeDirectory)
 import System.FileLock (SharedExclusive (..), lockFile, unlockFile)
-import System.FilePath ((</>))
+import System.IO (hClose, openBinaryTempFile)
+import System.Process (readProcessWithExitCode)
 import System.Timeout (timeout)
 
-version :: Text
-version = "0.1.0"
-
-repoUrl :: Text
-repoUrl = "https://github.com/yuidvg/meguri"
-
--- | 正直に名乗る。UAの偽装はしない。
+-- | Chrome と同じ身なりで名乗る。ブラウザと同様の UA で、curl-impersonate の販路と同じ顔になる
 userAgent :: Text
-userAgent = "meguri/" <> version <> " (+" <> repoUrl <> ")"
+userAgent =
+  "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36"
+
+-- | curl-impersonate の、Chrome 136 相当の指紋（2026-11-26 に、403 が出ていた販路で確かめた）
+impName :: Text
+impName = "chrome136"
 
 data Fetcher = Fetcher
   { manager :: Manager
@@ -110,18 +122,54 @@ hostOf u = case T.splitOn "/" u of
 minInterval :: Int
 minInterval = 2
 
+-- | POST で送る本文（JSON など）。ヘッダは Content-Type 以外の分（Storefront の token など）
+data PostBody = PostBody
+  { contentType :: Text
+  , body :: Text
+  , headers :: [(Text, Text)]
+  }
+
 -- | 取りに行くもの
 data Req = Req
   { url :: Text
-  , -- | 読み取り専用の POST（カタログに載せたものだけ）。フォームの中身
+  , -- | 読み取り専用の POST（フォーム。カタログに載せたものだけ）。フォームの中身
     form :: Maybe [(Text, Text)]
+  , -- | 読み取り専用の POST（JSON などの本文。フォームは 'form'）
+    post :: Maybe PostBody
+  , -- | ブラウザと同じ指紋で取る（'impName'）。カタログで指紋の決まりを立てた販路
+    impersonate :: Maybe Text
   , -- | 配送先などを含む。実行の記録のページに残さない
     private :: Bool
   }
 
 -- | ふつうのページ（GET。実行の記録に残してよいもの）
 page :: Text -> Req
-page u = Req u Nothing False
+page u = Req u Nothing Nothing Nothing False
+
+-- | 販路の決まり（指紋）を借りて、ページを取りに行く
+pageFor :: Channel -> Text -> Req
+pageFor c u =
+  (page u)
+    { impersonate = if c.impersonate then Just impName else Nothing
+    }
+
+-- | 検索のURLと語から、取りに行くもの。POST のひな形（'PostSpec'）がある販路は、語を本文に入れて POST する
+searchReq :: Channel -> Text -> Text -> Req
+searchReq c q u =
+  (pageFor c u)
+    { post =
+        (\ps -> PostBody "application/json" (T.replace "{q}" (jsonString q) ps.pbody) ps.pheaders)
+          <$> c.searchPost
+    }
+
+-- | JSON の文字列の中身に直す（囲みの " は入れない）。「{q}」のひな形に入れる
+jsonString :: Text -> Text
+jsonString = T.concatMap esc
+ where
+  esc c
+    | c == '"' || c == '\\' = "\\" <> T.singleton c
+    | isControl c = ""
+    | otherwise = T.singleton c
 
 -- | 取れたページの中身（文字コードを直したもの）
 data Loaded = Loaded
@@ -171,14 +219,132 @@ fetchReq f r
 
 fetchPublic :: Fetcher -> Req -> IO (Either FetchError Fetched)
 fetchPublic f req = do
-  -- 全体の枠は、ホストの順番が来てから取る
-  r <- takeTurn f (hostOf req.url) (once503 (bracket_ (waitQSem f.slots) (signalQSem f.slots) (request f req)))
+  -- 全体の枠は、ホストの順番が来てから取る。指紋の決まりを立てた販路は、curl-impersonate で取る
+  let act = case req.impersonate of
+        Just imp -> impFetch f imp req
+        Nothing -> once503 (bracket_ (waitQSem f.slots) (signalQSem f.slots) (request f req))
+  r <- takeTurn f (hostOf req.url) act
   unless req.private $ for_ r $ \p -> for_ f.pagesDir $ \d -> do
     createDirectoryIfMissing True d
     BS.writeFile (d </> pageName req <> ".html") p.body
   pure $ case r of
     Left e -> Left (FetchFailed e)
     Right p -> maybe (Right p) (Left . FetchBlocked) (blockOf p)
+
+-- | ブラウザと同じ指紋で取る（'impOnce'）。403・429 は2秒置いて2回まで取り直す
+-- （ときどき 403 を出す販路がある。取り直しても同じなら、ブロックとして返る）
+impFetch :: Fetcher -> Text -> Req -> IO (Either Text Fetched)
+impFetch f _ req = bracket_ (waitQSem f.slots) (signalQSem f.slots) (go (2 :: Int))
+ where
+  go n = do
+    r <- impOnce req
+    case r of
+      Right p | p.status `elem` [403, 429], n > 0 -> threadDelay (minInterval * 1000000) >> go (n - 1)
+      _ -> pure r
+
+-- | curl-impersonate のサブプロセス1回
+impOnce :: Req -> IO (Either Text Fetched)
+impOnce req = do
+  env <- getEnvironment
+  mbin <- case lookup "MEGURI_IMPERSONATE_BIN" (env :: [(String, String)]) of
+    Just b | not (null b) -> pure (Just b)
+    _ -> impBin
+  case mbin of
+    Nothing -> pure (Left "curl-impersonate（curl_chrome136 など）が見つからない（MEGURI_IMPERSONATE_BIN・PATH・実行ファイルと同じ場所）")
+    Just b -> do
+      tmp <- getTemporaryDirectory
+      withTmp tmp "" $ \hdrs ->
+        withTmp tmp (maybe "" (encodeUtf8 . (.body)) req.post) $ \postFile ->
+          withTmp tmp "" $ \bodyFile -> runCurl env b hdrs postFile bodyFile
+ where
+  withTmp :: FilePath -> ByteString -> (FilePath -> IO a) -> IO a
+  withTmp dir bs act = do
+    (p, h) <- openBinaryTempFile dir "meguri-imp"
+    BS.hPut h bs
+    hClose h
+    act p `finally` removeFile p
+  runCurl :: [(String, String)] -> FilePath -> FilePath -> FilePath -> FilePath -> IO (Either Text Fetched)
+  runCurl env b hdrs postFile bodyFile = do
+    let proxy :: [String]
+        proxy = maybe [] (\x -> ["-x", x]) (lookup "MEGURI_PROXY" env)
+        postArgs = case req.post of
+          Nothing -> []
+          Just p ->
+            ["--data-binary", "@" <> postFile]
+              <> concat [["-H", toS (k <> ": " <> v)] | (k, v) <- ("Content-Type", p.contentType) : p.headers]
+        args =
+          [ "-sS"
+          , "-L"
+          , "--compressed"
+          , "--max-redirs", "10"
+          , "--max-time", "20"
+          , "-D", hdrs
+          , "-o", bodyFile
+          , "-w", "%{http_code}\t%{content_type}"
+          ]
+            <> postArgs
+            <> proxy
+            <> [toS req.url]
+    (code, out, err) <- readProcessWithExitCode b args ""
+    now <- getCurrentTime
+    case code of
+      ExitSuccess -> do
+        let (codeS, ctS) = T.breakOn "\t" (T.strip (toS out))
+        hdrsRaw <- BS.readFile hdrs
+        body <- BS.readFile bodyFile
+        pure $
+          Right
+            Fetched
+              { url = req.url
+              , status = fromMaybe 0 (readMaybe (T.filter isDigit codeS) :: Maybe Int)
+              , contentType = let c = T.strip (T.drop 1 ctS) in if T.null c then Nothing else Just c
+              , headers = impHeaders hdrsRaw
+              , body
+              , fetchedAt = now
+              }
+      ExitFailure n -> pure (Left (impError n (T.take 120 (toS err))))
+
+-- | curl-impersonate の実行ファイル（curl_chrome136 など）。
+-- 環境変数 MEGURI_IMPERSONATE_BIN → PATH → 実行ファイル（meguri）と同じ場所（nix の包みで入っている）
+impBin :: IO (Maybe FilePath)
+impBin = do
+  fromPath <- findExecutable ("curl_" <> toS impName)
+  case fromPath of
+    Just _ -> pure fromPath
+    Nothing -> do
+      beside <- (</> ("curl_" <> toS impName)) . takeDirectory <$> getExecutablePath
+      bool Nothing (Just beside) <$> doesFileExist beside
+
+-- | curl の終了コードの言い方
+impError :: Int -> Text -> Text
+impError n err
+  | n == 28 = "応答なし（--max-time 20秒）"
+  | n == 6 = "名前が解決できない：" <> err
+  | n == 7 = "接続できない：" <> err
+  | n `elem` [35, 56] = "TLS などの接続の失敗：" <> err
+  | otherwise = "curl の失敗（終了コード " <> show n <> "）：" <> err
+
+-- | curl の -D の出力（応答ヘッダ）→ 'ResponseHeaders'。転送（-L）が続いたときは、最後の応答だけ
+-- 名前は決め打ちの分だけ読む（Server・Retry-After など）。ほかのヘッダを読むようになったら足す
+impHeaders :: ByteString -> ResponseHeaders
+impHeaders raw =
+  [ (name, encodeUtf8 (T.strip (T.drop 1 v)))
+  | l <- lastBlock
+  , let (k, v) = T.breakOn ":" (T.strip l)
+  , Just name <- [impHeaderName (T.toLower k)]
+  , not (T.null v)
+  ]
+ where
+  ls = T.lines (TE.decodeLatin1 raw)
+  -- 最後の応答のブロック（HTTP/x の行から、次の HTTP/x の手前まで）
+  lastBlock = reverse (takeWhile (not . ("HTTP/" `T.isPrefixOf`) . T.strip) (reverse ls))
+  impHeaderName = \case
+    "server" -> Just "Server"
+    "retry-after" -> Just "Retry-After"
+    "content-type" -> Just "Content-Type"
+    "location" -> Just "Location"
+    "date" -> Just "Date"
+    _ -> Nothing
 
 -- | 同じホストへは、ほかの meguri のプロセスとあわせて同時に1本、前の取得が終わってから2秒以上空ける。
 --
@@ -213,7 +379,11 @@ once503 act = do
 
 -- | 実行の記録に置くページの名前：URL（POST ならフォームの中身も）の SHA-256
 pageName :: Req -> FilePath
-pageName r = toS . TE.decodeLatin1 . B16.encode . SHA256.hash . encodeUtf8 $ r.url <> maybe "" (\kvs -> "\n" <> T.intercalate "&" [k <> "=" <> v | (k, v) <- kvs]) r.form
+pageName r =
+  toS . TE.decodeLatin1 . B16.encode . SHA256.hash . encodeUtf8 $
+    r.url
+      <> maybe "" (\kvs -> "\n" <> T.intercalate "&" [k <> "=" <> v | (k, v) <- kvs]) r.form
+      <> maybe "" (\p -> "\n" <> p.contentType <> "\n" <> p.body) r.post
 
 request :: Fetcher -> Req -> IO (Either Text Fetched)
 request f r = case parseRequest (toS r.url) of
@@ -223,8 +393,18 @@ request f r = case parseRequest (toS r.url) of
         withForm = case r.form of
           Just kvs -> urlEncodedBody [(encodeUtf8 k, encodeUtf8 v) | (k, v) <- kvs]
           Nothing -> identity
+        withPost = case r.post of
+          Nothing -> identity
+          Just p ->
+            \rq ->
+              rq
+                { requestBody = RequestBodyBS (encodeUtf8 p.body)
+                , requestHeaders =
+                    [(name k, encodeUtf8 v) | (k, v) <- ("Content-Type", p.contentType) : p.headers]
+                      <> requestHeaders rq
+                }
         req =
-          withForm
+          (withForm . withPost)
             req0
             { requestHeaders =
                 [ ("User-Agent", encodeUtf8 userAgent)
@@ -257,6 +437,10 @@ request f r = case parseRequest (toS r.url) of
       InternalException e -> "TLS などの接続の失敗：" <> T.take 80 (show e)
       other -> T.take 80 (show other)
     InvalidUrlException _ why -> "URLの形が正しくない：" <> toS why
+
+-- | ヘッダの名前。文字列から作る（動的な名前の POST のヘッダなど）
+name :: Text -> HeaderName
+name k = fromString (T.unpack k)
 
 -- | ブロックの応答か（純粋）。403・429か、ページの頭にボット確認・Access Denied の目印があればブロック。
 -- ブロックなら、根拠（「HTTP 403」「ページに「Access Denied」」など）を返す
@@ -307,6 +491,7 @@ data PageClass
 -- | 応答を分ける（純粋）。メンテナンスは停止。ブロックは、ここに来る前に取得が分ける（'blockOf'）
 classify :: Int -> Text -> PageClass
 classify status bodyText
+  | "bm-verify" `T.isInfixOf` top = PageStopped "自動確認の待ちページ（Akamai bm-verify。ブラウザで開くと自動で通過する）"
   | maintenance && (status >= 500 || T.length bodyText < 20000) = PageStopped "メンテナンスのページ"
   | status == 404 = PageNotFound
   | status >= 200 && status < 300 = PageOk

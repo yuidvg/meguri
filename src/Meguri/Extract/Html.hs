@@ -6,6 +6,7 @@ module Meguri.Extract.Html
   , tagOpenParts
   , hasClass
   , hasClassPrefix
+  , hasClassPart
   , classes
   , subtree
   , subtrees
@@ -14,6 +15,7 @@ module Meguri.Extract.Html
   , firstTextWhere
   , textOfClass
   , textOfClassPrefix
+  , textOfClassPart
   , scriptsOfType
   , scriptById
   , allScripts
@@ -59,6 +61,10 @@ hasClass c t = c `elem` classes t
 hasClassPrefix :: Text -> Tag Text -> Bool
 hasClassPrefix p t = any (p `T.isPrefixOf`) (classes t)
 
+-- | 難読化のクラス名（@ZV4rVa_Price--Normal@ など、前置がビルドごとに変わる）を後半で照らす
+hasClassPart :: Text -> Tag Text -> Bool
+hasClassPart p t = any (p `T.isInfixOf`) (classes t)
+
 voidTags :: [Text]
 voidTags = ["br", "img", "input", "meta", "link", "hr", "wbr", "source", "area", "base", "col", "embed", "param", "track"]
 
@@ -97,6 +103,9 @@ textOfClass c = firstTextWhere (hasClass c)
 
 textOfClassPrefix :: Text -> Tags -> Maybe Text
 textOfClassPrefix c = firstTextWhere (hasClassPrefix c)
+
+textOfClassPart :: Text -> Tags -> Maybe Text
+textOfClassPart c = firstTextWhere (hasClassPart c)
 
 nonEmpty' :: Text -> Maybe Text
 nonEmpty' t = if T.null t then Nothing else Just t

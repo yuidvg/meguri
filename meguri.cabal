@@ -69,14 +69,19 @@ library
     Meguri.Ship
     Meguri.Site.BookOff
     Meguri.Site.Common
+    Meguri.Site.Digimart
     Meguri.Site.DirectStores
+    Meguri.Site.Geo
     Meguri.Site.HardOff
     Meguri.Site.Jmty
     Meguri.Site.Kakaku
     Meguri.Site.Malls
+    Meguri.Site.Monotaro
+    Meguri.Site.Nojima
     Meguri.Site.PayPayFleamarket
     Meguri.Site.Rakuma
     Meguri.Site.Rakuten
+    Meguri.Site.Shopify
     Meguri.Site.Store
     Meguri.Site.TreasureFactory
     Meguri.Site.YahooShopping

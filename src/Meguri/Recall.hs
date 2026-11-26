@@ -35,7 +35,7 @@ data Recall = Recall
 
 -- | 消費者庁リコール情報サイト。検索は読み取り専用の POST。
 caaRequest :: Text -> Req
-caaRequest q = Req "https://www.recall.caa.go.jp/result/index.php" (Just [("search", q), ("screenkbn", "01"), ("category", "0")]) False
+caaRequest q = Req "https://www.recall.caa.go.jp/result/index.php" (Just [("search", q), ("screenkbn", "01"), ("category", "0")]) Nothing Nothing False
 
 -- | CPSC の公式API
 cpscUrl :: Text -> Text

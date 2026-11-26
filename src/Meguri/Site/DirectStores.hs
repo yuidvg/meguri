@@ -5,6 +5,7 @@
 module Meguri.Site.DirectStores
   ( loft
   , francfranc
+  , unico
   , kohnan
   , dinos
   , japanet
@@ -26,6 +27,7 @@ import Meguri.Extract.Html
 import Meguri.Extract.JsonLd (atPath, ldValues, str)
 import Meguri.Extract.Price (TaxMark (..), parsePrice, parseYen, stockFromSchema)
 import Meguri.Site.Common
+import Meguri.Site.Shopify qualified as Shopify
 import Meguri.Site.Store
 import Meguri.Text (digitsOnly)
 import Meguri.Types
@@ -74,17 +76,38 @@ loft = storeAdapter "loft" "ロフト" defaultCards $ \ctx body d ->
 
 -- Francfranc -----------------------------------------------------------------
 
--- | 検索結果はJSで描画される。HTMLに並ぶ商品は Pickup・Ranking などの枠で、検索結果ではないので、一覧は読まない。
+-- | Shopify。検索結果のHTMLはJSで描画される（HTMLに並ぶ商品は Pickup・Ranking などの枠で、検索結果では
+-- ない）ので、検索は Storefront GraphQL（"Meguri.Site.Shopify" の 'Shopify.listX'）。
 francfranc :: Adapter
-francfranc = itemOnly $ storeAdapter "francfranc" "Francfranc" defaultCards $ \ctx body d ->
-  d
-    { priceIncl = confirmPrice body d.priceIncl
-    , buy = buyUnless d (cartWhere "カートに入れる" (hasClass "js-add-to-cart") ctx.tags)
-    , shipping =
-        if "5,000円(税込)以上の場合、送料無料" `T.isInfixOf` compact body
-          then freeOver Body (Yen 5000) "雑貨の商品金額合計が5,000円（税込）以上で送料無料" d.priceIncl.value
-          else missing Body "送料の表示なし"
-    }
+francfranc =
+  (itemOnly (storeAdapter "francfranc" "Francfranc" defaultCards $ \ctx body d ->
+     d
+       { priceIncl = confirmPrice body d.priceIncl
+       , buy = buyUnless d (cartWhere "カートに入れる" (hasClass "js-add-to-cart") ctx.tags)
+       , shipping =
+           if "5,000円(税込)以上の場合、送料無料" `T.isInfixOf` compact body
+             then freeOver Body (Yen 5000) "雑貨の商品金額合計が5,000円（税込）以上で送料無料" d.priceIncl.value
+             else missing Body "送料の表示なし"
+       }))
+    {listX = Just Shopify.listX}
+
+-- unico ----------------------------------------------------------------------
+
+-- | Shopify。検索は Storefront GraphQL。個別ページは JSON-LD の価格を本文の「¥39,600 (税込)」と照らす。
+-- 送料はお届けエリアごと（配送料の表は本文にあるが、エリアとサイズで決まるので支払額には入れない）。
+unico :: Adapter
+unico =
+  (itemOnly (storeAdapter "unico" "unico" defaultCards $ \ctx body d ->
+     d
+       { priceIncl = confirmPrice body d.priceIncl
+       , buy = case cartWhere "ご購入手続きに進む" (\t -> attr "id" t == Just "unico-cart-button") ctx.tags of
+           Just b -> got Body b
+           Nothing -> missing Body "購入のボタンが見つからない"
+       , shipping =
+           withNote "配送料はお届けエリアごと（実際の金額は注文画面）" $
+             gotRaw Body "配送料はお届けするエリアごとに異なります" ByDestination
+       }))
+    {listX = Just Shopify.listX}
 
 -- コーナン -------------------------------------------------------------------
 

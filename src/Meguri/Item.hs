@@ -48,8 +48,8 @@ readItem f deadline url = case siteForUrl url of
         pure (ItemSkipped (NeedsBrowser ("HTTP では読めない販路（カタログ：" <> tierLabel c.tier <> "、" <> show c.checked <> " に確かめた）なので、取りに行かない")))
     | c.tier == TierBlocked ->
         pure (ItemSkipped (BlockedBefore (show c.checked) "どの方法でも読めなかった販路（カタログ）なので、取りに行かない"))
-  _ -> do
-    (a, loaded) <- attempt f deadline DetailPage (page url)
+  def -> do
+    (a, loaded) <- attempt f deadline DetailPage (maybe (page url) (`pageFor` url) def)
     pure $ case (a.outcome, loaded) of
       (Got, Just p) -> ItemRead (extractItem url p.at p.text) [a]
       _ -> ItemUnread [a]

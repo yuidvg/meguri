@@ -39,10 +39,30 @@
                 ];
               }
             );
-            devShell.tools = hp: { inherit (hp) cabal-install haskell-language-server; };
+            # curl-impersonate：カタログでブラウザの指紋の決まりを立てた販路の取得（MEGURI_IMPERSONATE_BIN・PATH からも選べる）
+            devShell.tools = hp: {
+              inherit (hp) cabal-install haskell-language-server;
+              curl-impersonate = pkgs.curl-impersonate;
+            };
           };
 
-          packages.default = pkgs.haskell.lib.justStaticExecutables self'.packages.meguri;
+          # 実行ファイルに、Chrome の指紋で取得する curl-impersonate を同じ bin に添える。
+          # 取得は MEGURI_IMPERSONATE_BIN → PATH → 実行ファイルと同じ場所の順で選ぶ
+          packages.default = pkgs.symlinkJoin {
+            name = "meguri";
+            paths = [
+              (pkgs.haskell.lib.justStaticExecutables self'.packages.meguri)
+              pkgs.curl-impersonate
+            ];
+            # meguri を symlink のままにすると、実行時の自分の場所が先のパッケージの bin に
+            # 飛んで、その横の curl_chrome136 が見つからなくなる。中身をここに置く
+            postBuild = ''
+              target=$(readlink "$out/bin/meguri")
+              rm "$out/bin/meguri"
+              cp "$target" "$out/bin/meguri"
+              chmod +x "$out/bin/meguri"
+            '';
+          };
           apps.default = {
             type = "app";
             program = "${self'.packages.default}/bin/meguri";

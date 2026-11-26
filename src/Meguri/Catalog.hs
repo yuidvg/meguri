@@ -4,6 +4,7 @@
 -- 注記（hints）は、確かめた日（checked）に実際に開いて分かったことで、決まった手順ではない。
 module Meguri.Catalog
   ( Channel (..)
+  , PostSpec (..)
   , Category (..)
   , SiteKind (..)
   , Tier (..)
@@ -93,6 +94,13 @@ tierLabel = \case
 data Enc = Utf8 | ShiftJis | Cp932 | EucJp
   deriving stock (Eq, Show)
 
+-- | 検索を POST で送る販路の決まり（Shopify の Storefront GraphQL など）。
+-- 「{q}」に検索語（JSON の文字列に直したもの）を入れて送る
+data PostSpec = PostSpec
+  { pbody :: Text
+  , pheaders :: [(Text, Text)]
+  }
+
 data Channel = Channel
   { sid :: Text
   , label :: Text
@@ -108,6 +116,10 @@ data Channel = Channel
     searchUsed :: Maybe Text
   , -- | 検索URLを組み立てられないときの入り方
     searchNote :: Maybe Text
+  , -- | ブラウザと同じ指紋で取る（curl-impersonate。Chrome 136 相当）
+    impersonate :: Bool
+  , -- | 検索を POST で送る販路の決まり（'PostSpec'）
+    searchPost :: Maybe PostSpec
   , -- | 検索が、英字と数字の切れ目で語を切って、語ごとに一致を見る（「NA-LX127C」で探すと「NA-LX127CL」が出ない）。
     -- そういうサイトでは、英字で終わる型番を、英字を外した語でも探す
     widenCodes :: Bool
@@ -127,6 +139,10 @@ data Channel = Channel
 d1120 :: Day
 d1120 = fromGregorian 2026 11 20
 
+-- | 2026-11-26 に、Chrome の指紋で読めることを確かめた日
+d1126 :: Day
+d1126 = fromGregorian 2026 11 26
+
 site :: Text -> Text -> Category -> [SiteKind] -> Tier -> Channel
 site sid label category kinds tier =
   Channel
@@ -140,6 +156,8 @@ site sid label category kinds tier =
     , searchNew = Nothing
     , searchUsed = Nothing
     , searchNote = Nothing
+    , impersonate = False
+    , searchPost = Nothing
     , widenCodes = False
     , itemPatterns = []
     , hints = []
@@ -179,7 +197,7 @@ sampleQueries =
     , map (,"タオル") ["loft", "hands", "francfranc"]
     , map (,"脚立") ["cainz", "kohnan", "vivahome", "monotaro"]
     , map (,"コピー用紙") ["tanomail", "kaunet", "askul"]
-    , map (,"ヘッドホン") ["mbok", "jmty", "treasure-factory", "okoku", "wonderrex", "aucfan"]
+    , map (,"ヘッドホン") ["mbok", "jmty", "treasure-factory", "okoku", "wonderrex", "aucfan", "geo"]
     , map (,"ハリーポッター") ["bookoff", "rakuten-books", "honto"]
     , map (,"財布") ["buyma", "komehyo"]
     , map (,"iPhone 13") ["iosys", "janpara"]
@@ -194,6 +212,15 @@ sampleItems =
   [ ("balmuda", "https://store.balmuda.com/disp/CBlSfSelectGoodsPage.jsp?PRODUCT_SERIES=K11A")
   , ("kinokuniya", "https://www.kinokuniya.co.jp/f/dsg-01-9784863891609")
   ]
+
+-- | Shopify の Storefront GraphQL の検索（'PostSpec'）。token は販路ごと（サイトのJSに書いてある公開のもの）
+graphqlSearch :: Text -> PostSpec
+graphqlSearch token =
+  PostSpec
+    { pbody =
+        "{\"query\": \"query S($q: String!) { search(first: 24, query: $q, types: PRODUCT, unavailableProducts: LAST) { nodes { ... on Product { title handle featuredImage { url } variants(first: 1) { nodes { price { amount currencyCode } availableForSale } } } } } }\", \"variables\": {\"q\": \"{q}\"}}"
+    , pheaders = [("X-Shopify-Storefront-Access-Token", token)]
+    }
 
 -- | 止まっているサイトの入口
 homes :: [(Text, Text)]
@@ -364,12 +391,15 @@ entries =
       , hints = ["価格と在庫は、store 側の本文に色別で出る（「完売しました」など）。送料は3,300円以上で無料（11/20時点）。"]
       }
   , (site "cado" "cado公式" DirectAndSpecialty [KNew] Http)
-      { searchNew = Just "https://cado.com/search?q={q}"
+      { impersonate = True
+      , searchNew = Just "https://cado.com/search?q={q}"
       , itemPatterns = ["^https://cado\\.com/products/"]
       , hints =
           [ "在庫は、本文の「売り切れ」の文字ではなく JSON-LD の offers.availability で判断する（在庫ありの商品にも、その文字が埋め込まれている）。"
           , "2026-11-21：送料は本文の「4,000円（税込）以上のご購入で送料無料。…送料は一律550円（税込）」。検索結果の値札にも「売り切れ」のひな形が入っているので、一覧では在庫を読まない。"
+          , "2026-11-26：素のUAでは403になるので、Chrome の指紋（curl-impersonate）で取る。"
           ]
+      , checked = d1126
       }
   , (site "irisplaza" "アイリスプラザ" DirectAndSpecialty [KNew] (TierStopped "不正アクセスの件によりECサイトが一時停止（503）"))
       { hints = ["Yahoo!ショッピングの公式店（store.shopping.yahoo.co.jp/irisplaza/）で探せるが、値はその店のもの。"]
@@ -453,14 +483,17 @@ entries =
           , "2026-11-21：画面ありの agent-browser（ログインなし）で個別ページを開けた。"
           ]
       }
-  , (site "nojima" "ノジマオンライン" Electronics [KNew] BrowserNormal)
-      { searchNew = Just "https://online.nojima.co.jp/app/catalog/list/init?searchWord={q}"
+  , (site "nojima" "ノジマオンライン" Electronics [KNew] Http)
+      { impersonate = True
+      , searchNew = Just "https://online.nojima.co.jp/app/catalog/list/init?searchWord={q}"
       , itemPatterns = ["^https://online\\.nojima\\.co\\.jp/commodity/"]
       , hints =
-          [ "ヘッドレスは Akamai の403だが、通常のブラウザで数秒待つと開く。"
-          , "個別 /commodity/1/{JAN}/ で、税込価格・ポイント・送料・カートが読める。画像は JSON-LD にある。"
+          [ "ときどき 403 を出す。Chrome の指紋（curl-impersonate）で読む（2回取り直すと通ることがある。2026-11-26 に確かめた）。"
+          , "一覧は shouhinlist のカードだけ。0件のときは HTTP 404 で、おすすめの商品（カードでないもの）が並ぶので、カードで切る。"
+          , "個別 /commodity/1/{JAN}/ は、本文の pricenew が税込価格。JSON-LD の offers（BackOrder・ JAN）もある。送料は個別ページに出ない。"
           , "2026-11-21：画面ありの agent-browser（ログインなし）では、個別ページが Access Denied で開けなかった。"
           ]
+      , checked = d1126
       }
   , (site "edion" "エディオン" Electronics [KNew] (TierStopped "全機能がメンテナンス中（再開予定 11/21 10:00）"))
       { hints = ["代わりに楽天のエディオン店を見る。"]
@@ -525,13 +558,18 @@ entries =
           , "検索結果は #search-result-list の中だけ。その後ろに「今、コレ売れました」の枠（検索と関係のない商品）が並ぶ。0件のときは「検索条件と一致する商品が見つかりませんでした」。"
           ]
       }
-  , (site "francfranc" "Francfranc" Interior [KNew] HttpItem)
-      { searchNew = Just "https://francfranc.com/search?q={q}"
+  , (site "francfranc" "Francfranc" Interior [KNew] Http)
+      { impersonate = True
+      , searchNew = Just "https://francfranc.com/api/2026-10/graphql.json"
+      , searchPost = Just (graphqlSearch "d8cf22d2e3da9c3a46a0b23e2d7a1d47")
       , itemPatterns = ["^https://francfranc\\.com/products/"]
       , hints =
-          [ "Shopify。個別ページの JSON-LD に、価格・在庫・画像がある（width=2000 で大きい）。安い順の指定は効かなかった。"
-          , "2026-11-21：検索結果はJSで描画される。HTTP で取ったHTMLに並ぶ商品は Pickup・Ranking などの枠で、検索結果ではない（件数だけ、title の「検索結果◯件」で分かる）。"
+          [ "Shopify。Chrome の指紋（curl-impersonate）で読む（2026-11-26 に確かめた）。"
+          , "検索は Storefront GraphQL（/api/2026-10/graphql.json の search）。一覧は、応答から商品名・handle・最初の variant の価格と在庫を読む。variants が空の商品は、一覧では価格が読めない。"
+          , "個別ページの JSON-LD に、価格・在庫・画像がある（width=2000 で大きい）。安い順の指定は効かなかった。"
+          , "2026-11-21：検索結果のHTMLはJSで描画される。HTTP で取ったHTMLに並ぶ商品は Pickup・Ranking などの枠で、検索結果ではない（件数だけ、title の「検索結果◯件」で分かる）。"
           ]
+      , checked = d1126
       }
   , (site "actus" "ACTUS" Interior [KNew] HttpItem)
       { searchNew = Just "https://online.actus-interior.com/search/?q={q}&sortKey=price_asc"
@@ -541,10 +579,17 @@ entries =
           , "検索結果はブラウザで読む。個別 /item/{ID}/ は HTTP でも JSON-LD が読める。"
           ]
       }
-  , (site "unico" "unico" Interior [KNew] HttpItem)
-      { searchNew = Just "https://www.unico-fan.co.jp/search?q={q}&sort_by=price-ascending"
+  , (site "unico" "unico" Interior [KNew] Http)
+      { impersonate = True
+      , searchNew = Just "https://www.unico-fan.co.jp/api/2026-10/graphql.json"
+      , searchPost = Just (graphqlSearch "286a2d01cc453a662e853d1fd92faae9")
       , itemPatterns = ["^https://www\\.unico-fan\\.co\\.jp/products/"]
-      , hints = ["ページが4〜5MBと重い。送料は注文画面まで出ない。予約販売の商品は「在庫あり」でも、発送日が決まっていないことがある。"]
+      , hints =
+          [ "Shopify。Chrome の指紋（curl-impersonate）で読む（2026-11-26 に確かめた）。ページは重い。"
+          , "検索は Storefront GraphQL の search。一覧は、応答から商品名・handle・最初の variant の価格と在庫を読む。"
+          , "個別ページは、JSON-LD の価格を本文の「¥39,600 (税込)」と照らす。送料はお届けエリアごと（実際の金額は注文画面）。予約販売の商品は「在庫あり」でも、発送日が決まっていないことがある。"
+          ]
+      , checked = d1126
       }
   , (site "idee" "IDÉE" Interior [KNew] HttpItem)
       { enc = ShiftJis
@@ -580,13 +625,16 @@ entries =
           , "HTTP で取ったHTMLには「売り切れ」の文言が隠れて入っているので、在庫は画面で見る。"
           ]
       }
-  , (site "monotaro" "モノタロウ" HomeCenter [KNew] BrowserNormal)
-      { searchNew = Just "https://www.monotaro.com/s/?q={q}"
+  , (site "monotaro" "モノタロウ" HomeCenter [KNew] Http)
+      { impersonate = True
+      , searchNew = Just "https://www.monotaro.com/s/?q={q}"
       , itemPatterns = ["^https://www\\.monotaro\\.com/[gp]/"]
       , hints =
-          [ "HTTP・ヘッドレスは Akamai の Access Denied だが、通常のブラウザなら開く。"
-          , "個別 /g/{番号}/ で、税込価格・出荷目安・「バスケットに入れる」・大きい画像（/pi/full/）が読める。"
+          [ "Chrome の指紋（curl-impersonate）で読む（2026-11-26 に確かめた。素のUAでは Akamai の Access Denied）。"
+          , "一覧は li の data-ee-* の属性のカード。価格は「税込￥2,968～」のように品番ごとの最小額（税別の最小額は li の data-ee-price）。0件のページは「検索に一致する商品はありませんでした」。"
+          , "個別 /g/{番号}/ は品番の一覧ページ。最初の行（data-e2e=\"item_info\"）の品番を読む（税別の欄と、「（税込）」の付いた額）。クラス名はビルドごとに変わるので、TaxIncluded・TaxExcluded の後半で照らす。"
           ]
+      , checked = d1126
       }
   , (site "askul" "ASKUL" HomeCenter [KNew] BrowserJs)
       { searchNew = Just "https://www.askul.co.jp/ksearch/?searchWord={q}&sortDir=1"
@@ -716,15 +764,18 @@ entries =
       , itemPatterns = ["^https://shopping\\.bookoff\\.co\\.jp/(used|new)/[0-9]+"]
       , hints = ["家電は扱っていない。在庫なしの商品も混ざるので、「在庫あり」の表示を見る。"]
       }
-  , (site "geo" "ゲオオンラインストア" Reuse [KUsed] BrowserNormal)
+  , (site "geo" "ゲオオンラインストア" Reuse [KUsed] Http)
       { enc = ShiftJis
+      , impersonate = True
       , searchUsed = Just "https://ec.geo-online.co.jp/shop/goods/search.aspx?search=x&keyword={q}&sort=sp"
       , itemPatterns = ["^https://ec\\.geo-online\\.co\\.jp/shop/g/"]
       , hints =
-          [ "HTTP・ヘッドレスは Akamai に拒否されるが、通常のブラウザなら開く。検索語は Shift_JIS（UTF-8 だと文字化けする）。"
-          , "個別 /shop/g/g{番号}/ で、状態ランク・税込価格・送料の条件・保証・カートが読める。"
+          [ "Chrome の指紋（curl-impersonate）で読む（2026-11-26 に確かめた。素のUAでは Akamai に拒否される）。検索語は Shift_JIS（UTF-8 だと文字化けして0件になる）。"
+          , "一覧は ul.itemList の li のカード（sendDatalayer のリンク）。新品・中古のラベルは商品名にも付く。0件のページは ul.itemList が無い（「～の検索結果」の表示だけ）。"
+          , "個別 /shop/g/g{番号}/ は Akamai の bm-verify の待ちページ（ブラウザで開くと自動確認を待って通過する）。HTTP では読めないので「停止」と返す。状態ランク・税込価格・送料はブラウザで確かめる。"
           , "2026-11-21：画面ありの agent-browser（ログインなし）では「ただいまサイトが大変込み合っております」の案内が出て、検索を開けなかった。"
           ]
+      , checked = d1126
       }
   , (site "komehyo" "KOMEHYO" Reuse [KUsed] BrowserNormal)
       { searchUsed = Just "https://komehyo.jp/search/?q={q}"
@@ -736,17 +787,27 @@ entries =
           ]
       }
   , (site "okoku" "買取王国" Reuse [KUsed] Http)
-      { searchUsed = Just "https://www.okoku.jp/search?q={q}&sort_by=price-ascending&filter.v.availability=1"
+      { impersonate = True
+      , searchUsed = Just "https://www.okoku.jp/search?q={q}&sort_by=price-ascending&filter.v.availability=1"
       , itemPatterns = ["^https://(www\\.)?okoku\\.jp/products/"]
       , hints =
           [ "Shopify。個別ページの JSON-LD に、価格・在庫がある。"
           , "2026-11-21：ランクは本文（c_main-product__rank-line）。送料は商品ページに無い。"
+          , "2026-11-26：素のUAでは403になるので、Chrome の指紋（curl-impersonate）で取る。www の URL は 301 で本家（okoku.jp）に転送される。"
           ]
+      , checked = d1126
       }
   , (site "wonderrex" "ワンダーレックス" Reuse [KUsed] Http)
-      { searchUsed = Just "https://wonderrex-online.com/search?q={q}&sort_by=price-ascending"
+      { impersonate = True
+      , searchUsed = Just "https://wonderrex-online.com/api/2026-10/graphql.json"
+      , searchPost = Just (graphqlSearch "0640db1ed7caeb080c815c19a8382c0a")
       , itemPatterns = ["^https://wonderrex-online\\.com/products/"]
-      , hints = ["wonderrex.jp は会社のサイト。送料表は /policies/shipping-policy にある。売り切れの商品も混ざる。"]
+      , hints =
+          [ "Shopify。Chrome の指紋（curl-impersonate）で読む（2026-11-26 に確かめた）。wonderrex.jp は会社のサイト。"
+          , "検索は Storefront GraphQL の search。一覧は、応答から商品名・handle・最初の variant の価格と在庫を読む。売り切れの商品も混ざる。"
+          , "個別ページは、JSON-LD の価格（日本の Shopify の価格は税込として読む）と状態ランク（本文の商品説明の表）がある。送料表は /policies/shipping-policy にある。"
+          ]
+      , checked = d1126
       }
   , (site "recyclemart" "リサイクルマート" Reuse [KUsed] TierOutOfScope)
       { hints = ["店頭だけで、ネット販売は無い。"]
@@ -845,13 +906,16 @@ entries =
           , "0件のときは、件数の欄（result-info-hitnum）が 0 になる。中古の絞り込みの s4[0] は、% エンコードして渡す。"
           ]
       }
-  , (site "digimart" "デジマート" ItemSpecific [KNew, KUsed] BrowserNormal)
-      { searchNew = Just "https://www.digimart.net/search?keywordAnd={q}"
+  , (site "digimart" "デジマート" ItemSpecific [KNew, KUsed] Http)
+      { impersonate = True
+      , searchNew = Just "https://www.digimart.net/search?keywordAnd={q}"
       , itemPatterns = ["^https://www\\.digimart\\.net/cat[0-9]+/shop[0-9]+/"]
       , hints =
-          [ "HTTP・ヘッドレスは Cloudflare の確認画面だが、通常のブラウザなら開く。"
-          , "個別 /cat01/shop{n}/DS{n}/ で、税込価格・送料・状態・出品店が読める。"
+          [ "Chrome の指紋（curl-impersonate）で読む（2026-11-26 に確かめた。素のUAでは Cloudflare の確認画面）。検索語は UTF-8。"
+          , "一覧は itemSearchBlock のカード。出品店は itemShopInfo、状態は state（「状態：B+」）、価格は「¥59,400 税込」の形。0件のページは「該当する商品が見つかりませんでした」。"
+          , "個別 /cat01/shop{n}/DS{n}/ で、税込価格（price・taxMark「税込」）・状態・出品店・カート（track-cart-add-button）が読める。送料は「送料を確認する」の案内だけで、額はページに無い。"
           ]
+      , checked = d1126
       }
   , (site "babiesrus" "ベビーザらス" ItemSpecific [KNew] BrowserNormal)
       { searchNew = Just "https://www.toysrus.co.jp/ja-jp/search/?q={q}"

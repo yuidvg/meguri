@@ -8,8 +8,13 @@ module Meguri.Sites
 import Meguri.Catalog
 import Meguri.Site.BookOff qualified as BookOff
 import Meguri.Site.Common (Adapter, noAdapter)
+import Meguri.Site.Digimart qualified as Digimart
 import Meguri.Site.DirectStores qualified as DirectStores
+import Meguri.Site.Geo qualified as Geo
 import Meguri.Site.HardOff qualified as HardOff
+import Meguri.Site.Monotaro qualified as Monotaro
+import Meguri.Site.Nojima qualified as Nojima
+import Meguri.Site.Shopify qualified as Shopify
 import Meguri.Site.Jmty qualified as Jmty
 import Meguri.Site.Kakaku qualified as Kakaku
 import Meguri.Site.Malls qualified as Malls
@@ -34,8 +39,13 @@ adapterFor s = case s.adapter of
   "treasure-factory" -> TreasureFactory.adapter
   "jmty" -> Jmty.adapter
   "bookoff" -> BookOff.adapter
+  "monotaro" -> Monotaro.adapter
+  "nojima" -> Nojima.adapter
+  "geo" -> Geo.adapter
+  "digimart" -> Digimart.adapter
   "loft" -> DirectStores.loft
   "francfranc" -> DirectStores.francfranc
+  "unico" -> DirectStores.unico
   "kohnan" -> DirectStores.kohnan
   "dinos" -> DirectStores.dinos
   "japanet" -> DirectStores.japanet
@@ -52,6 +62,7 @@ adapterFor s = case s.adapter of
   "locondo" -> Malls.locondo
   "cado" -> DirectStores.cado
   "okoku" -> DirectStores.okoku
+  "wonderrex" -> Shopify.wonderrex
   "akachan" -> DirectStores.akachan
   _ -> noAdapter
 
