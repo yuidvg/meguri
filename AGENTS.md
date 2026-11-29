@@ -138,6 +138,7 @@ Request
   - UA は Chrome 136 と同じものを名乗る。カタログで指紋の決まり（`impersonate`）を立てた販路は、Chrome 136 相当の TLS・HTTP の指紋を持つ curl-impersonate をサブプロセスで動かして取る（`impOnce`）。curl の実行ファイルは、`MEGURI_IMPERSONATE_BIN` → PATH → meguri の実行ファイルと同じ場所の順で選ぶ（nix の包みに同じ bin で入っている）。指紋で取る販路の 403・429 は、2秒置いて2回まで取り直す（ときどき 403 を出す販路がある。取り直しても同じならブロック）。プロキシは `MEGURI_PROXY`（指紋で取るときだけ通る）。
   - Akamai の bm-verify の待ちページ（個別ページで、ブラウザの自動確認を待たないと開けない。geo）は、停止として返す。
   - 検索を POST で送る販路（Shopify の Storefront GraphQL など）は、カタログの `searchPost`（`PostSpec`）の本文の「{q}」に検索語（JSON の文字列に直したもの）を入れて送る。
+  - 自動アクセス制限への当たり方（何の層に何が効いたか、効かなかったか、curl-impersonate の選び方）は、確かめた日つきで `docs/penetrate.md` にまとめる。
 - フィールド名がぶつかるので `NoFieldSelectors` を使っている。値は `x.field` で読む。
 
 ## アダプタを足すとき
