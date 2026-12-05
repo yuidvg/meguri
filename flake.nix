@@ -1,6 +1,12 @@
 {
   description = "meguri: 購入調査の決まった作業を受け持つ CLI";
 
+  # CI（.github/workflows/cache.yml）が master をビルドして置くキャッシュ。使う側の手順は README の「キャッシュを使う」
+  nixConfig = {
+    extra-substituters = [ "https://meguri.cachix.org" ];
+    extra-trusted-public-keys = [ "meguri.cachix.org-1:POuG+8PtwL8jl33h8o645dGOBU1g17w7iGa9EL1nid0=" ];
+  };
+
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     flake-parts.url = "github:hercules-ci/flake-parts";

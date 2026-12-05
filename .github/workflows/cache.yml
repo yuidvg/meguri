@@ -1,0 +1,32 @@
+# master に入ったものを3つのプラットフォームでビルドし、テストを通したものを Cachix（meguri.cachix.org）に置く。
+# `nix run github:yuidvg/meguri` は、ここで置いたものを取ってくるので手元でビルドしない（flake.nix の nixConfig）。
+# 実際のサイトには当てない（テストはオフライン）。
+name: cache
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner:
+          - macos-latest # aarch64-darwin
+          - ubuntu-latest # x86_64-linux
+          - ubuntu-24.04-arm # aarch64-linux
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: cachix/install-nix-action@v31
+      - uses: cachix/cachix-action@v17
+        with:
+          name: meguri
+          authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
+      # そのランナーのプラットフォームの分だけ作る（nix flake check は他のプラットフォームも評価し、IFD で止まる）。
+      # checks.tests は meguri 本体のビルド（テストを含む）、checks.channels-md は docs/channels.md が古くないかの確認
+      - run: |
+          system=$(nix eval --raw --impure --expr builtins.currentSystem)
+          nix build -L --no-link .#default ".#checks.$system.tests" ".#checks.$system.channels-md"

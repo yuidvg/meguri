@@ -21,6 +21,7 @@ nix flake check                     # テストと、docs/channels.md が古く�
 - 依存は、開発シェルが用意した版だけを使う（`cabal.project` の `active-repositories: :none`）。依存を足したら `meguri.cabal` に書いて、シェルに入り直す。
 - nix は sdist からビルドする。fixture と golden は `meguri.cabal` の `extra-source-files` に載っている。
 - 実際のサイトに当てるのは、手でコマンドを走らせたときだけ。テストと CI では当てない。
+- CI（`.github/workflows/cache.yml`）は、master への push ごとに3つのプラットフォームでビルドとテストをして、Cachix の `meguri` に置く（token は GitHub の secret `CACHIX_AUTH_TOKEN`）。キャッシュの URL と公開鍵は `flake.nix` の `nixConfig` と README の「キャッシュを使う」の2か所にある。
 
 ## 使い方
 

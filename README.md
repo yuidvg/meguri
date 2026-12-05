@@ -12,7 +12,7 @@ Apple Silicon の Mac か Linux に Nix（flakes が有効なもの）があれ�
 nix run github:yuidvg/meguri -- search "WH-1000XM5" --min-price 12000 --has XM5
 ```
 
-- 初回は依存を取ってきて meguri をビルドするので、結果が出るまでに時間がかかる。
+- master に入ったものは、CI がビルドして [meguri.cachix.org](https://meguri.cachix.org) に置いている。初回に `extra-substituters` などを使うか聞かれたら、`y` と答える（ずっと信用するかも `y`）。ビルドせずに取ってくるだけになる。下の「キャッシュを使う」も見る。
 - 検索そのものは1分ほどで返る。
 - flakes を有効にしていない Nix なら、`nix` のすぐ後ろに `--extra-experimental-features 'nix-command flakes'` を足す。Nix が無ければ、[nixos.org の手順](https://nixos.org/download/)で入れる。
 - Intel の Mac 向けのビルドは無い。Linux は aarch64 でビルドとテストが通ることを確かめた。x86_64 では確かめていない。
@@ -59,6 +59,27 @@ nix profile add github:yuidvg/meguri
 
 - 新しいバージョンにするときは `nix profile upgrade meguri`、消すときは `nix profile remove meguri`。
 - `nix profile add` が無い古い Nix では、`nix profile install` と書く。
+
+### キャッシュを使う
+
+CI がビルドしたものを [meguri.cachix.org](https://meguri.cachix.org) に置いている。使えば手元ではビルドしない。使えないときは、手元でビルドする（結果は同じ）。push の直後は、CI が終わるまでキャッシュに無い。
+
+- **trusted user の Nix で `nix run`・`nix profile add` するとき**：flake の `nixConfig` が申告するので、初回に聞かれたら `y` と答えるだけ（答えは `~/.local/share/nix/trusted-settings.json` に残る）。聞かれたくなければ `--accept-flake-config` を付ける。
+- **trusted user でないとき**：Nix は、flake が申告したキャッシュを、root が許したものしか使わない。root で `/etc/nix/nix.conf` に足して、nix-daemon を再起動する。
+
+  ```
+  extra-trusted-substituters = https://meguri.cachix.org
+  extra-trusted-public-keys = meguri.cachix.org-1:POuG+8PtwL8jl33h8o645dGOBU1g17w7iGa9EL1nid0=
+  ```
+
+- **nix-darwin の入力として入れるとき**：入力の flake の `nixConfig` は効かない。システムの設定に足す。
+
+  ```nix
+  nix.settings = {
+    extra-substituters = [ "https://meguri.cachix.org" ];
+    extra-trusted-public-keys = [ "meguri.cachix.org-1:POuG+8PtwL8jl33h8o645dGOBU1g17w7iGa9EL1nid0=" ];
+  };
+  ```
 
 以下では `meguri` と書く。
 
