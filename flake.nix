@@ -74,6 +74,32 @@
             program = "${self'.packages.default}/bin/meguri";
           };
 
+          # 実際のサイトに当てて診断し、結果（Health.hs と channels.md）が変わっていたらコミットして push する。
+          # ネットワークに出るので check には入れない。リポジトリの直下で、手で走らせる。git は使う人のものを使う
+          apps.refresh = {
+            type = "app";
+            program = lib.getExe (
+              pkgs.writeShellApplication {
+                name = "meguri-refresh";
+                runtimeInputs = [ self'.packages.default ];
+                text = ''
+                  files=(src/Meguri/Catalog/Health.hs docs/channels.md)
+                  if [ ! -f meguri.cabal ] || [ ! -f "''${files[0]}" ]; then
+                    echo "meguri-refresh: meguri のリポジトリの直下で走らせる" >&2
+                    exit 2
+                  fi
+                  meguri check --write
+                  if git diff --quiet -- "''${files[@]}"; then
+                    echo "meguri-refresh: 診断の記録は変わらなかった" >&2
+                    exit 0
+                  fi
+                  git commit -m "診断（$(date +%F)）：meguri check --write の結果" -- "''${files[@]}"
+                  git push
+                '';
+              }
+            );
+          };
+
           # テストは、パッケージのビルドの中で走る
           checks.tests = self'.packages.meguri;
 

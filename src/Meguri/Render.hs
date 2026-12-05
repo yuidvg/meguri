@@ -30,6 +30,8 @@ import Data.Map.Strict qualified as Map
 import Data.Text qualified as T
 import Meguri.Catalog
 import Meguri.Health (Health (..), healthOf)
+import Meguri.Site.Common (Adapter (..))
+import Meguri.Sites (adapterFor)
 import Meguri.Arrange (Finding (..), Frame (..), frameLabel, lowerBound)
 import Meguri.Text (clean, shortStamp)
 import Meguri.Types
@@ -455,7 +457,9 @@ sitesMd health =
     , "- 403・ボット確認が出る販路のうち、カタログで指紋の決まりを立てたものは、Chrome 136 と同じ指紋（curl-impersonate）で取る。それでも開けないサイトは「通常のブラウザ要」の段にして、人とエージェントがブラウザで開く。"
     , "- 価格比較サイトやモール支店で見た値は、その店のページを見たことにならない（未確認として扱う）。"
     , "- 「診断」は、`meguri check` の直近の結果（Chrome と同じ指紋・UAで、検索1回・個別1件を当てたもの）。「要確認」は、カタログの段と合わなかったサイト。"
-    , ""
+    ]
+      <> readable health
+      <> [ ""
     , "## 見えないときの見分け方"
     , ""
     , "| 見え方 | よくある原因 | 試すこと |"
@@ -466,7 +470,7 @@ sitesMd health =
     , "| 検索結果が文字化けする、または0件や無関係な結果になる | 検索語の文字コードの違い | Shift_JIS でエンコードし直す |"
     , "| 件数が不自然に多い | パラメータの名前の間違い | 名前を直す（例：トレジャーファクトリーの word=） |"
     , "| 「該当なし」の表示、0件ページ（サイトによっては404） | 本当の0件 | 別の型番・日本語名で探し、それでも無ければ0件と書く |"
-    ]
+         ]
       <> concatMap section [minBound .. maxBound]
       <> ["", "## 一覧から外したもの", "", excludedNote]
  where
@@ -498,6 +502,61 @@ sitesMd health =
     ShiftJis -> "・検索語は Shift_JIS"
     Cp932 -> "・検索語は cp932"
     EucJp -> "・検索語は EUC-JP"
+
+-- | meguri が HTTP でどこまで読むか。カタログの段と、アダプタが持つ抽出から決まる
+data Reach
+  = -- | 検索も個別ページも読む
+    ReachBoth
+  | -- | 検索（一覧）だけ読む
+    ReachList
+  | -- | 個別ページだけ読む（検索はブラウザ）
+    ReachItem
+  | -- | アダプタが無い。個別ページを汎用の抽出で読む
+    ReachGeneric
+  deriving stock (Eq, Ord, Show, Enum, Bounded)
+
+reachLabel :: Reach -> Text
+reachLabel = \case
+  ReachBoth -> "検索も個別ページも"
+  ReachList -> "検索だけ"
+  ReachItem -> "個別ページだけ（`--url` で渡す）"
+  ReachGeneric -> "汎用の抽出だけ（個別ページを読める項目だけ読み、「一部」にとどめる）"
+
+-- | 買う販路のうち、HTTP で読むもの。ほかの段（ブラウザ・停止中・不可・対象外）と、情報だけの販路は Nothing
+reachOf :: Channel -> Maybe Reach
+reachOf s
+  | s.kinds == [KInfo] = Nothing
+  | otherwise =
+      let a = adapterFor s
+       in case (s.tier, isJust a.listX, isJust a.itemX) of
+            (Http, True, True) -> Just ReachBoth
+            (Http, True, False) -> Just ReachList
+            (Http, False, True) -> Just ReachItem
+            (HttpItem, _, True) -> Just ReachItem
+            (Http, False, False) -> Just ReachGeneric
+            (HttpItem, _, False) -> Just ReachGeneric
+            _ -> Nothing
+
+-- | 「読めるサイト」の節。読み方はカタログとアダプタから、診断は `meguri check --write` の記録から作る
+readable :: [Health] -> [Text]
+readable health =
+  [ ""
+  , "## 読めるサイト"
+  , ""
+  , "meguri が HTTP で読む販路。「読み方」はカタログの段とアダプタから、「診断」は `meguri check --write` が実際のサイトに当てた直近の結果から作る。ほかの販路は、開くべき検索URLを「ブラウザで開く」の行として出す。"
+  ]
+    <> concat
+      [ ["", "**" <> reachLabel r <> "**", "", "| 販路 | id | 取り方 | 診断 |", "|---|---|---|---|"]
+          <> ["| " <> T.intercalate " | " [s.label, "`" <> s.sid <> "`", if s.impersonate then "Chrome の指紋" else "Chrome の UA", diagnosis s] <> " |" | s <- ss]
+      | r <- [minBound .. maxBound]
+      , let ss = filter ((== Just r) . reachOf) catalog
+      , not (null ss)
+      ]
+ where
+  diagnosis s = case healthOf health s.sid of
+    Nothing -> "—"
+    Just h -> h.day <> "　" <> cell h.search <> "／" <> cell h.item <> (if h.asExpected then "" else "　**要確認**")
+  cell = T.replace "|" "｜"
 
 -- | sites の表（1サイト1行）
 sitesTable :: Text

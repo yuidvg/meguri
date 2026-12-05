@@ -13,6 +13,7 @@ cabal test                          # オフラインのテスト（fixture → 
 cabal test --test-options=--accept  # 抽出を変えたとき：golden を作り直す（差分を目で確かめる）
 cabal run meguri -- sites --format md > docs/channels.md   # カタログを変えたら必ず作り直す
 cabal run meguri -- check --write   # 健康診断。結果を src/Meguri/Catalog/Health.hs と docs/channels.md に書く
+nix run .#refresh                   # 健康診断をして、変わっていたら、その2つのファイルをコミットして push する（手で走らせる）
 nix build                           # packages.default
 nix flake check                     # テストと、docs/channels.md が古くないかの確認（オフライン）
 ```
@@ -153,13 +154,11 @@ Request
 
 ## いまの範囲
 
-- 検索と個別ページ：楽天（支店：ジョーシン・エディオン・2nd STREET）、Yahoo!ショッピング（2nd STREET の Yahoo!店）、ヤフオク（検索・落札相場・個別）、Yahoo!フリマ、ラクマ、ハードオフ、トレジャーファクトリー、ジモティー、ブックオフ、ロフト、ハンズ、コーナン、ディノス、ジャパネット、イオシス、イシバシ楽器、カインズ、モノタロウ、ノジマオンライン、デジマート、cado、買取王国、ワンダーレックス、赤ちゃん本舗、BUYMA、francfranc、unico。価格.com は検索とショップ一覧（個別ページとしては読まない）。
-- Chrome 136 相当の指紋（curl-impersonate）で取る（2026-11-26 に確かめた。素のUAでは 403 やボット確認が出る）：ノジマオンライン、モノタロウ、geo の一覧、デジマート、francfranc、unico、ワンダーレックス、cado、買取王国。ほかの HTTP可の販路は、Chrome と同じ UA で取る。
-- 一覧だけ読める（個別ページは Akamai の bm-verify の待ちページ）：geo。
-- 個別ページだけ：コストコ、IKEA、ソフマップ（新品）、LOHACO、au PAY マーケット、ロコンド。
+- どの販路を、検索まで読むか・個別ページだけ読むか・汎用の抽出だけか・Chrome の指紋で取るかは、`docs/channels.md` の「読めるサイト」の表にある。この表は、カタログの段・アダプタの登録簿（`Meguri.Sites`）・診断の記録（`Meguri.Catalog.Health`）から `Meguri.Render.sitesMd` が作る。販路の一覧を、README やこのファイルに手で書かない。
+- 一覧だけ読める販路（個別ページは Akamai の bm-verify の待ちページ）：geo。
 - ほかのサイトは、開くべきURLの行として「どこまで探したか」に出る。`item` は汎用の抽出で読める分だけ読み、`partial` にとどめる。
 - まだ無いもの：
-  - HTTP の段で、まだ汎用の抽出だけのサイト：ショップチャンネル、BALMUDA、plywood、ACTUS、IDÉE、ビバホーム、たのめーる、カウネット、モバオク、Rentio、CLAS、honto、紀伊國屋書店（`check` の「汎用の抽出」の行）。
+  - HTTP の段で、まだ汎用の抽出だけのサイト（「読めるサイト」の表の「汎用の抽出だけ」）。
   - au PAY マーケットの送料とカートのボタン（JSで描画される）は読めない。
   - 公式API（Yahoo!ショッピング 商品検索 v3 など）と、meguri がブラウザを動かす取得（指示書の 2.5 の Phase 2。任意）。
   - 送料の計算は2サイトだけ。価格.com の転送URL（アフィリエイトの中継を通るもの）は、自動では開かない（`Meguri.Read.tracked`）。「ブラウザで開く」として出す。
