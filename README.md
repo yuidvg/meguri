@@ -64,6 +64,8 @@ nix profile add github:yuidvg/meguri
 
 CI がビルドしたものを [meguri.cachix.org](https://meguri.cachix.org) に置いている。使えば手元ではビルドしない。使えないときは、手元でビルドする（結果は同じ）。push の直後は、CI が終わるまでキャッシュに無い。
 
+自分が trusted user かどうかは、`nix store info` の `Trusted:` で分かる（`1` なら trusted user）。
+
 - **trusted user の Nix で `nix run`・`nix profile add` するとき**：flake の `nixConfig` が申告するので、初回に聞かれたら `y` と答えるだけ（答えは `~/.local/share/nix/trusted-settings.json` に残る）。聞かれたくなければ `--accept-flake-config` を付ける。
 - **trusted user でないとき**：Nix は、flake が申告したキャッシュを、root が許したものしか使わない。root で `/etc/nix/nix.conf` に足して、nix-daemon を再起動する。
 
