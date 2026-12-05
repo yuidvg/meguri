@@ -75,6 +75,7 @@ checkSite f day everything s = case s.tier of
   browserTier t = t `elem` [BrowserJs, BrowserNormal, TierBlocked]
   http = s.tier == Http
   adapter = adapterFor s
+  listOnly = isJust adapter.listX && isNothing adapter.itemX
   kind = if isJust s.searchNew then New else Used
   target = searchUrl s.enc <$> (s.searchNew <|> s.searchUsed) <*> Just s.sample
 
@@ -121,7 +122,8 @@ checkSite f day everything s = case s.tier of
                   )
             Unconfirmed -> ("個別：何も読めない", False)
           ItemSkipped _ -> ("個別：HTTPでは読まない", True)
-          ItemUnread as -> ("個別：" <> maybe "読めない" said (head as), browserTier s.tier)
+          -- 一覧だけ読む販路（アダプタが個別ページを持たない。geo）は、個別ページが読めなくても段のとおり
+          ItemUnread as -> ("個別：" <> maybe "読めない" said (head as), browserTier s.tier || listOnly)
     pure (h searchText itemText (searchOk && itemOk))
 
 -- | 診断の表：1サイト1行
