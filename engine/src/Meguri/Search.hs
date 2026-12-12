@@ -13,11 +13,15 @@
 module Meguri.Search
   ( Request (..)
   , Effort (..)
+  , defaultEffort
   , Report (..)
+  , Event (..)
   , search
+  , searchWith
   , assemble
   ) where
 
+import Control.Concurrent.Async (mapConcurrently)
 import Data.List (nubBy, partition)
 import Data.Map.Strict qualified as Map
 import Data.Set qualified as Set
@@ -25,7 +29,7 @@ import Data.Time (addUTCTime, getCurrentTime)
 import Meguri.Arrange (Finding (..), arrange)
 import Meguri.Catalog (Channel)
 import Meguri.Fetch.Http (Fetcher)
-import Meguri.List (listThen, lookups)
+import Meguri.List (Lookup, listThen, lookups)
 import Meguri.Query
 import Meguri.Read
 import Meguri.Render (troubleNote)
@@ -51,6 +55,10 @@ data Effort = Effort
     within :: Int
   }
 
+-- | 既定：個別ページは3件ずつ、全体で60秒まで
+defaultEffort :: Effort
+defaultEffort = Effort {readsPerLookup = 3, within = 60}
+
 data Report = Report
   { -- | 当たった販路と、選び方が外した数
     channels :: Selected Channel
@@ -70,12 +78,40 @@ data Report = Report
     findings :: [Finding]
   }
 
+-- | 途中でできた、結果の部品。'Report' を作る 'assemble' の引数と同じもので、できた順に出る。
+-- 途中の結果がほしい側は、部品をためて 'assemble' にかける（まとめ方を、もう1組書かない）。
+--
+-- 出る順：'Chosen' が最初。検索1回については 'Looked' → 'Accepted' → 'Picked' → そのページの
+-- 'PageChecked'・'PageUnread'。判定があるときは、'Accepted' と 'Picked' は全部の一覧がそろってから1回。
+data Event
+  = -- | 当たる販路と、する検索が決まった
+    Chosen (Selected Channel) [Lookup]
+  | -- | 検索1回が終わった（取りに行かなかった販路の行も、ここに出る）
+    Looked Coverage [Sighting]
+  | -- | 見かけた売り物のうち、探している物と認めたもの
+    Accepted (Selected Sighting)
+  | -- | 個別ページを読むことにしたもの
+    Picked [Page]
+  | -- | 個別ページを1つ読めた
+    PageChecked Checked
+  | -- | 個別ページを1つ読めなかった
+    PageUnread Unread
+
+-- | 途中の部品を受け取らない 'searchWith'
+search :: Ask -> Fetcher -> Maybe Pref -> Request -> IO (Either Text Report)
+search = searchWith (const (pure ()))
+
 -- | 判定（外のコマンド・jev）が失敗したら 'Left'（かけたことにして先へ進まない）。
 --
 -- 判定が無ければ、一覧が取れた販路から順に、条件をかけて個別ページを読み始める（遅い販路の一覧を待たない）。
 -- 判定があるときは、全部の一覧がそろってから、まとめてかける。
-search :: Ask -> Fetcher -> Maybe Pref -> Request -> IO (Either Text Report)
-search ask f pref req = do
+--
+-- 1番目の引数は、途中の部品（'Event'）の受け口。同時には呼ばない（1つずつ、順に呼ぶ）。
+-- 受け口が例外を投げたら、取りに行くのをやめて、その例外を投げる（受け取る側がいなくなったら、検索も止まる）。
+searchWith :: (Event -> IO ()) -> Ask -> Fetcher -> Maybe Pref -> Request -> IO (Either Text Report)
+searchWith sink ask f pref req = do
+  turn <- newMVar ()
+  let emit e = withMVar turn (\() -> sink e)
   chosen <- channelsIn ask req.query.terms req.scope
   case chosen of
     Left e -> pure (Left e)
@@ -84,27 +120,34 @@ search ask f pref req = do
       let deadline = Just (addUTCTime (fromIntegral req.effort.within) start)
           todo = lookups req.query.terms req.scope.markets channels.chosen
           accept = req.query.accept
-          readNamed = readPages f pref deadline req.scope.pages
-          readCheapest = readPages f pref deadline . cheapest req.effort.readsPerLookup
+          readAll pages = do
+            unless (null pages) (emit (Picked pages))
+            partitionEithers <$> mapConcurrently readOne pages
+          readOne p = do
+            r <- readPage f pref deadline p
+            emit (either PageChecked PageUnread r)
+            pure r
+          readNamed = readAll req.scope.pages
+          readCheapest = readAll . cheapest req.effort.readsPerLookup
           done accepted reads coverage sightings = Right (assemble accept channels accepted reads coverage sightings)
+      emit (Chosen channels todo)
       if null accept.judges
         then do
-          let perLookup seen = do
+          let perLookup cov seen = do
+                emit (Looked cov seen)
                 let accepted = sift accept.criteria ofSighting seen
+                emit (Accepted accepted)
                 reads <- readCheapest accepted.chosen
                 pure (accepted, reads)
           ((coverage, sightings, each), fromNamed) <- concurrently (listThen f deadline todo perLookup) readNamed
-          let accepted =
-                Selected
-                  (concatMap (\(a, _) -> a.chosen) each)
-                  (foldl' addExcluded [Excluded l 0 | l <- labels accept] (map (\(a, _) -> a.excluded) each))
-          pure (done accepted (fromNamed <> mconcat (map snd each)) coverage sightings)
+          pure (done (gather accept (map fst each)) (fromNamed <> mconcat (map snd each)) coverage sightings)
         else do
-          ((coverage, sightings, _), fromNamed) <- concurrently (listThen f deadline todo (const (pure ()))) readNamed
+          ((coverage, sightings, _), fromNamed) <- concurrently (listThen f deadline todo (\cov seen -> emit (Looked cov seen))) readNamed
           selected <- select ask seenRows accept ofSighting sightings
           case selected of
             Left e -> pure (Left e)
             Right accepted -> do
+              emit (Accepted accepted)
               reads <- readCheapest accepted.chosen
               pure (done accepted (fromNamed <> reads) coverage sightings)
 

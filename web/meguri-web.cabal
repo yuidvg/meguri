@@ -1,0 +1,104 @@
+cabal-version:      3.0
+name:               meguri-web
+version:            0.1.0
+synopsis:           meguri の Web 画面：文を検索の計画にして engine に渡し、全販路の売り物を1つの一覧で出す
+license:            MIT
+author:             Yui Nishimura
+build-type:         Simple
+extra-source-files: eval/prompt.txt
+
+common shared
+  default-language:   GHC2021
+  default-extensions:
+    DataKinds
+    DerivingStrategies
+    DuplicateRecordFields
+    GADTs
+    LambdaCase
+    MultiWayIf
+    NoFieldSelectors
+    NoImplicitPrelude
+    OverloadedRecordDot
+    OverloadedStrings
+    PolyKinds
+    RecordWildCards
+    TupleSections
+    TypeFamilies
+    TypeOperators
+  ghc-options:        -Wall -Wno-name-shadowing
+  build-depends:
+    , aeson
+    , base           >=4.14 && <5
+    , bytestring
+    , containers
+    , meguri-engine
+    , protolude
+    , text
+
+library
+  import:          shared
+  hs-source-dirs:  src
+  exposed-modules:
+    Meguri.Web.Api
+    Meguri.Web.Effects
+    Meguri.Web.Interpret
+    Meguri.Web.Plan
+    Meguri.Web.Prompt
+    Meguri.Web.Server
+    Meguri.Web.Stream
+    Meguri.Web.Types
+    Meguri.Web.View
+  build-depends:
+    , async
+    , elm-bridge
+    , http-client
+    , http-client-tls
+    , http-types
+    , polysemy
+    , servant
+    , servant-server
+    , stm
+    , time
+    , wai
+    , wai-app-static
+
+-- flock を待つあいだも、ほかのスレッドが動けるようにする（-threaded が無いと、同じプロセスの中で止まる）
+executable meguri-web
+  import:         shared
+  hs-source-dirs: app
+  main-is:        Main.hs
+  ghc-options:    -threaded -rtsopts "-with-rtsopts=-N"
+  build-depends:
+    , directory
+    , filepath
+    , meguri-web
+    , optparse-applicative
+    , warp
+
+-- Elm の型・デコーダ・/api/plan のクライアント（web/frontend/src/Api/Generated.elm）を作る
+executable meguri-web-codegen
+  import:         shared
+  hs-source-dirs: codegen
+  main-is:        Main.hs
+  build-depends:
+    , meguri-web
+    , servant-elm
+
+test-suite meguri-web-test
+  import:         shared
+  type:           exitcode-stdio-1.0
+  hs-source-dirs: test
+  main-is:        Main.hs
+  ghc-options:    -threaded
+  build-depends:
+    , aeson
+    , async
+    , bytestring
+    , protolude
+    , text
+    , meguri-web
+    , polysemy
+    , servant
+    , stm
+    , tasty
+    , tasty-hunit

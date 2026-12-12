@@ -26,7 +26,8 @@ jobs:
           name: meguri
           authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
       # そのランナーのプラットフォームの分だけ作る（nix flake check は他のプラットフォームも評価し、IFD で止まる）。
-      # checks.tests は meguri 本体のビルド（テストを含む）、checks.channels-md は docs/channels.md が古くないかの確認
+      # checks.tests は engine のビルド（テストを含む）、checks.web は web のビルド（テストを含む）、
+      # checks.channels-md は docs/channels.md が、checks.codegen は Elm の型（Api/Generated.elm）が古くないかの確認
       - run: |
           system=$(nix eval --raw --impure --expr builtins.currentSystem)
-          nix build -L --no-link .#default ".#checks.$system.tests" ".#checks.$system.channels-md"
+          nix build -L --no-link .#default .#web ".#checks.$system.tests" ".#checks.$system.web" ".#checks.$system.channels-md" ".#checks.$system.codegen"

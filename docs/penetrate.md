@@ -23,10 +23,10 @@ meguri は HTTP で検索結果と個別ページを取る。そのままだと 
 
 | 決まり | 場所 |
 |---|---|
-| 指紋で取る販路（`impersonate`）・POST で検索する販路（`searchPost`・`PostSpec`） | `src/Meguri/Catalog.hs`（サイトごとの定義） |
-| Chrome 136 相当の指紋（`impName`）・UA（`userAgent`）・取り直し・bm-verify の分類・curl のサブプロセス | `src/Meguri/Fetch/Http.hs`（`impOnce`・`impFetch`・`impHeaders`・`classify`） |
+| 指紋で取る販路（`impersonate`）・POST で検索する販路（`searchPost`・`PostSpec`） | `engine/src/Meguri/Catalog.hs`（サイトごとの定義） |
+| Chrome 136 相当の指紋（`impName`）・UA（`userAgent`）・取り直し・bm-verify の分類・curl のサブプロセス | `engine/src/Meguri/Fetch/Http.hs`（`impOnce`・`impFetch`・`impHeaders`・`classify`） |
 | 検索URLに `{q}` が無く POST の本文に `{q}` が入る販路 | `Meguri.List` の `load` が `searchReq`（`Http`）で組み立てる。個別ページは `readItem` が `pageFor`（`Item`）で組み立てる |
-| Storefront GraphQL の一覧の読み取り（応答の JSON → 候補） | `src/Meguri/Site/Shopify.hs` |
+| Storefront GraphQL の一覧の読み取り（応答の JSON → 候補） | `engine/src/Meguri/Site/Shopify.hs` |
 
 アダプタを足す手順・注意（0件のページにもおすすめを並べるサイト、難読化クラス名、など）は `AGENTS.md` の「アダプタを足すとき」。
 

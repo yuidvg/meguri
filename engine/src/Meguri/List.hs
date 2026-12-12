@@ -117,12 +117,13 @@ lookups terms markets = concatMap siteJobs
 
 listAll :: Fetcher -> [Lookup] -> IO ([Coverage], [Sighting])
 listAll f jobs = do
-  (cov, cands, _) <- listThen f Nothing jobs (const (pure ()))
+  (cov, cands, _) <- listThen f Nothing jobs (\_ _ -> pure ())
   pure (cov, cands)
 
--- | 仕事を並列に走らせ、一覧が取れた仕事から順に、その候補で続きの作業（個別ページの確認など）をする。
+-- | 仕事を並列に走らせ、終わった仕事から順に、その結果（どこまで探したかの1行と、見かけた売り物）で
+-- 続きの作業（個別ページの確認など）をする。取りに行かない販路の行も、ここを通る。
 -- 期限を過ぎたら、取りに行くのをそこでやめる。それまでに取れた分は残り、やめた取得は「時間切れ」と残る。
-listThen :: Fetcher -> Maybe UTCTime -> [Lookup] -> ([Sighting] -> IO a) -> IO ([Coverage], [Sighting], [a])
+listThen :: Fetcher -> Maybe UTCTime -> [Lookup] -> (Coverage -> [Sighting] -> IO a) -> IO ([Coverage], [Sighting], [a])
 listThen f deadline jobs next = do
   blocked <- newTVarIO Map.empty
   results <- mapConcurrently (one blocked) jobs
@@ -130,7 +131,7 @@ listThen f deadline jobs next = do
  where
   one blocked j = do
     (cov, cands) <- runJob f deadline blocked j
-    a <- next cands
+    a <- next cov cands
     pure (cov, cands, a)
 
 -- | 検索1回。取りに行かない販路は、その理由を返す。取りに行く販路は、取得の並びと、残した売り物を返す

@@ -9,6 +9,7 @@ module Meguri.Render
   , coverageSummary
   , statusShort
   , blockShort
+  , linksOf
   , roleLabel
   , troubleText
   , troubleShort
@@ -444,7 +445,7 @@ sitesMd health =
   T.unlines $
     [ "# 販路の一覧"
     , ""
-    , "このファイルは `meguri sites --format md` の出力。直すときは `src/Meguri/Catalog.hs` を直して、作り直す。"
+    , "このファイルは `meguri sites --format md` の出力。直すときは `engine/src/Meguri/Catalog.hs` を直して、作り直す。"
     , ""
     , "- 注記は、確かめた日に実際に開いて分かったことをもとにしたヒントで、決まった手順ではない。"
     , "- 見出しの（ ）は、個別ページまで読めた方法。"

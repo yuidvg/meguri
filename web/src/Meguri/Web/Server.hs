@@ -1,0 +1,80 @@
+-- | サーバ。ハンドラは、要求を effect の呼び出しに直すだけ。
+module Meguri.Web.Server
+  ( Env (..)
+  , app
+  ) where
+
+import Data.Text qualified as T
+import Meguri.Fetch.Http (Fetcher)
+import Meguri.Ship (Pref)
+import Meguri.Web.Api
+import Meguri.Web.Effects
+import Meguri.Web.Interpret (Interpreter, runEngine, runInterpret)
+import Meguri.Web.Plan (checked)
+import Meguri.Web.Stream (source)
+import Meguri.Web.Types
+import Network.HTTP.Types (ResponseHeaders, status411, status413)
+import Network.Wai (Middleware, RequestBodyLength (..), mapResponseHeaders, requestBodyLength, requestMethod, responseLBS)
+import Polysemy (Embed, Sem, runM)
+import Protolude hiding (Handler)
+import Servant
+import WaiAppStatic.Storage.Filesystem (defaultWebAppSettings)
+import WaiAppStatic.Types (MaxAge (..), StaticSettings (..), unsafeToPiece)
+
+data Env = Env
+  { interpreter :: Interpreter
+  , -- | プロセスで1つ。接続と、同時に取りに行く数（8本）を、全部の検索で分け合う
+    fetcher :: Fetcher
+  , -- | 配送先（MEGURI_PREF）
+    pref :: Maybe Pref
+  , -- | 画面（index.html・main.js）のあるフォルダ
+    static :: FilePath
+  }
+
+type Effects = '[Interpret, Engine, Embed IO]
+
+run :: Env -> Sem Effects a -> IO a
+run env = runM . runEngine env.fetcher env.pref . runInterpret env.interpreter
+
+app :: Env -> Application
+app env = secure . bounded $ (serve (Proxy :: Proxy Api) (plan :<|> search :<|> files))
+ where
+  plan :: PlanReq -> Handler Interpretation
+  plan req
+    | T.null (T.strip req.text) = throwError err400 {errBody = "探す物を書く"}
+    | T.length req.text > 300 = throwError err400 {errBody = "文が長すぎる（300字まで）"}
+    | otherwise = liftIO (run env (interpretText (T.strip req.text)))
+  search :: Plan -> Handler (SourceIO SearchEvent)
+  search p = case checked p of
+    Left why -> throwError err400 {errBody = toS (encodeUtf8 why)}
+    Right ok -> pure (source (\x sink -> run env (runSearch x sink)) ok)
+  files = serveDirectoryWith ((defaultWebAppSettings env.static) {ssIndices = [unsafeToPiece "index.html"], ssMaxAge = NoMaxAge})
+
+-- | 要求の本文は 64KB まで（計画は数百バイト）。長さを言わない POST は受けない。
+bounded :: Middleware
+bounded inner req respond = case requestBodyLength req of
+  KnownLength n
+    | n > 65536 -> respond (responseLBS status413 [] "本文が大きすぎる")
+    | otherwise -> inner req respond
+  ChunkedBody
+    | requestMethod req == "POST" -> respond (responseLBS status411 [] "本文の長さ（Content-Length）が要る")
+    | otherwise -> inner req respond
+
+-- | 応答に付けるヘッダ。
+--
+-- * 画像は https だけ（ページの書き手が決めたURLで、平文や内部のホストを読みに行かない）。
+-- * 画像やリンクの先に、このサーバのURLを参照元として渡さない。
+-- * API は、このページからだけ呼べる（connect-src 'self'）。本文は JSON だけを受けるので、
+--   ほかのサイトのページのスクリプトからは、ブラウザの事前の確認（CORS）を通らない。
+--   ただし、?q= を付けた URL を開くと、その文で検索が始まる（リンクを踏ませれば、検索を1回起こせる）。
+secure :: Middleware
+secure inner req respond = inner req (respond . mapResponseHeaders (headers <>))
+ where
+  headers :: ResponseHeaders
+  headers =
+    [ ("Content-Security-Policy", "default-src 'self'; img-src https: data:; style-src 'self' 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'")
+    , ("Referrer-Policy", "no-referrer")
+    , -- 画面のファイルは、毎回サーバに確かめてから使う（入れ替えたあとに、古い画面が残らない）
+      ("Cache-Control", "no-cache")
+    , ("X-Content-Type-Options", "nosniff")
+    ]

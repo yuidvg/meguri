@@ -24,6 +24,7 @@ module Meguri.Selection
   , sift
   , select
   , addExcluded
+  , gather
   ) where
 
 import Data.Aeson (ToJSON, Value)
@@ -117,3 +118,10 @@ select ask rows sel view xs0 = go sel.judges (sift sel.criteria view xs0)
 -- | 同じ選び方を、分けてかけた結果の「外した数」を足す
 addExcluded :: [Excluded] -> [Excluded] -> [Excluded]
 addExcluded = zipWith (\a b -> a {count = a.count + b.count})
+
+-- | 同じ選び方を、分けてかけた結果を、1つにまとめる。1つも無くても、選び方の名前は外した数 0 で並ぶ
+gather :: Selection s -> [Selected a] -> Selected a
+gather sel parts =
+  Selected
+    (concatMap (.chosen) parts)
+    (foldl' addExcluded [Excluded l 0 | l <- labels sel] (map (.excluded) parts))

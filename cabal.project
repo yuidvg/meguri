@@ -1,5 +1,8 @@
+-- engine：販路・検索・取得・抽出（画面を持たない）。cli と web は、engine を使う画面
 packages:
-  ./.
+  engine
+  cli
+  web
 
 -- 依存は、nix の開発シェルが用意した版だけを使う（Hackage から別の版を取りに行かない）
 active-repositories: :none

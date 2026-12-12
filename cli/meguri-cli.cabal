@@ -1,0 +1,37 @@
+cabal-version:      3.0
+name:               meguri-cli
+version:            0.1.0
+synopsis:           meguri の CLI：引数を engine の Request にして、結果を表・JSON Lines・Markdown で出す
+license:            MIT
+author:             Yui Nishimura
+build-type:         Simple
+
+executable meguri
+  default-language:   GHC2021
+  default-extensions:
+    DataKinds
+    TupleSections
+    DeriveAnyClass
+    DerivingStrategies
+    DuplicateRecordFields
+    LambdaCase
+    MultiWayIf
+    NoFieldSelectors
+    NoImplicitPrelude
+    OverloadedRecordDot
+    OverloadedStrings
+    RecordWildCards
+  hs-source-dirs:     app
+  main-is:            Main.hs
+  ghc-options:        -Wall -Wno-name-shadowing -threaded -rtsopts "-with-rtsopts=-N"
+  build-depends:
+    , aeson
+    , async
+    , base                  >=4.14 && <5
+    , bytestring
+    , directory
+    , filepath
+    , meguri-engine
+    , optparse-applicative
+    , protolude
+    , text

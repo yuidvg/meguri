@@ -6,6 +6,7 @@ module Meguri.Read
   , Unread (..)
   , cheapest
   , tracked
+  , readPage
   , readPages
   , driftFrom
   ) where
@@ -66,20 +67,22 @@ cheapest n = go Map.empty . cheapestFirst
 tracked :: Text -> Bool
 tracked u = any (`T.isPrefixOf` u) ["https://c.kakaku.com/forwarder/", "http://c.kakaku.com/forwarder/", "https://kakaku.com/ksearch/jump/"]
 
+-- | 個別ページを1つ読む。期限までに読めなければ、その取得が「時間切れ」になる
+readPage :: Fetcher -> Maybe Pref -> Maybe UTCTime -> Page -> IO (Either Checked Unread)
+readPage f pref deadline p
+  | tracked p.url =
+      pure (Right (Unread p (Skipped (NeedsBrowser "価格.com の転送URL（アフィリエイトの中継を通る）なので、取りに行かない"))))
+  | otherwise = do
+      r <- readItemShipped f deadline pref p.url
+      pure $ case r of
+        ItemRead reading as -> Left (Checked p reading (maybe [] (`driftFrom` reading) p.sighting) as)
+        ItemSkipped why -> Right (Unread p (Skipped why))
+        ItemUnread as -> Right (Unread p (Tried as))
+
 -- | 対象の個別ページを、並列に読む（同じホストへは1本ずつ・2秒おき。"Meguri.Fetch.Http" が守る）。
--- 同じホストの中は、渡した順（安い順）に読む。期限までに読めなかったものは、その取得が「時間切れ」になる。
+-- 同じホストの中は、渡した順（安い順）に読む。
 readPages :: Fetcher -> Maybe Pref -> Maybe UTCTime -> [Page] -> IO ([Checked], [Unread])
-readPages f pref deadline pages = partitionEithers <$> mapConcurrently one pages
- where
-  one p
-    | tracked p.url =
-        pure (Right (Unread p (Skipped (NeedsBrowser "価格.com の転送URL（アフィリエイトの中継を通る）なので、取りに行かない"))))
-    | otherwise = do
-        r <- readItemShipped f deadline pref p.url
-        pure $ case r of
-          ItemRead reading as -> Left (Checked p reading (maybe [] (`driftFrom` reading) p.sighting) as)
-          ItemSkipped why -> Right (Unread p (Skipped why))
-          ItemUnread as -> Right (Unread p (Tried as))
+readPages f pref deadline pages = partitionEithers <$> mapConcurrently (readPage f pref deadline) pages
 
 -- | 一覧の値と、個別ページの値の違い（個別ページの方を採る）
 driftFrom :: Sighting -> Reading -> [Text]

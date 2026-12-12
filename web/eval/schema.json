@@ -1,0 +1,34 @@
+{
+  "type": "object",
+  "properties": {
+    "terms": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "各販路の検索窓にそのまま入れる語。1〜2個。"
+    },
+    "market": {
+      "type": "string",
+      "enum": ["any", "new", "used"]
+    },
+    "min_price": {
+      "type": ["integer", "null"],
+      "description": "下限（円）。無ければ null。"
+    },
+    "max_price": {
+      "type": ["integer", "null"],
+      "description": "上限（円）。無ければ null。"
+    },
+    "has": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "出品の題に必ず含まれるべき語。0〜2個。"
+    },
+    "lacks": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "出品の題に含まれていたら外す語。0〜3個。"
+    }
+  },
+  "required": ["terms", "market", "min_price", "max_price", "has", "lacks"],
+  "additionalProperties": false
+}

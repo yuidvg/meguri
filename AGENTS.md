@@ -1,26 +1,40 @@
 # meguri
 
-購入調査（purchase-research スキル）の決まった作業を受け持つ CLI。販路の一覧を持ち、検索URLを組み立て、ページを取り、値を抜き出して揃え、「どこまで探したか」の表を埋める。判断（同じ物か、状態、本命選び）と、ブラウザでしか見られないサイトを開く作業は、エージェントと人に残す。
+購入調査（purchase-research スキル）の決まった作業を受け持つ engine と、その2つの入口（CLI の `meguri`、ブラウザの画面の `meguri-web`）。販路の一覧を持ち、検索URLを組み立て、ページを取り、値を抜き出して揃え、「どこまで探したか」の表を埋める。判断（同じ物か、状態、本命選び）と、ブラウザでしか見られないサイトを開く作業は、エージェントと人に残す。
 
-自分では判断しない（「探している物か」の判定は、頼まれたときだけ、判定モデル jev か外のコマンドに渡す。文章を作る LLM は呼ばない）。
+engine は自分では判断しない（「探している物か」の判定は、頼まれたときだけ、判定モデル jev か外のコマンドに渡す。文章を作る LLM は呼ばない）。LLM を呼ぶのは、web が利用者の文を検索の計画に直すところだけ（`Meguri.Web.Interpret`）。
+
+## 構成
+
+| フォルダ | パッケージ | 中身 |
+|---|---|---|
+| `engine/` | `meguri-engine` | ライブラリ。カタログ・取得・抽出・`search`（`Request → Report`）。テストと fixture もここ |
+| `cli/` | `meguri-cli` | 実行ファイル `meguri`。引数を `Request` にして、結果を表・JSON Lines・Markdown で出す |
+| `web/` | `meguri-web` | 実行ファイル `meguri-web`（Servant のサーバ）と `meguri-web-codegen`。`web/frontend/` に Elm の画面 |
+
+engine は cli も web も知らない。cli と web は、互いを知らない。web の作りは `docs/web.md` にある。
 
 ## 開発のコマンド
 
 ```bash
 nix develop                         # ghc・cabal・hls が入ったシェル
-cabal build exe:meguri              # ビルド
-cabal test                          # オフラインのテスト（fixture → golden、部品のテスト）
-cabal test --test-options=--accept  # 抽出を変えたとき：golden を作り直す（差分を目で確かめる）
-cabal run meguri -- sites --format md > docs/channels.md   # カタログを変えたら必ず作り直す
-cabal run meguri -- check --write   # 健康診断。結果を src/Meguri/Catalog/Health.hs と docs/channels.md に書く
+cabal build all                     # ビルド（engine・cli・web）
+cabal test all                      # オフラインのテスト（fixture → golden、部品のテスト、web の流れ）
+cabal test meguri-engine --test-options=--accept  # 抽出を変えたとき：golden を作り直す（差分を目で確かめる）
+cabal run exe:meguri -- sites --format md > docs/channels.md   # カタログを変えたら必ず作り直す
+cabal run exe:meguri -- check --write   # 健康診断。結果を engine/src/Meguri/Catalog/Health.hs と docs/channels.md に書く
 nix run .#refresh                   # 健康診断をして、変わっていたら、その2つのファイルをコミットして push する（手で走らせる）
-nix build                           # packages.default
-nix flake check                     # テストと、docs/channels.md が古くないかの確認（オフライン）
+nix build                           # packages.default（CLI）
+nix build .#web                     # bin/meguri-web と static/（画面）
+nix flake check                     # テストと、docs/channels.md・Api/Generated.elm が古くないかの確認（オフライン）
+cabal run exe:meguri-web -- --static web/frontend/static   # web を手元で動かす（http://127.0.0.1:8790/）
+(cd web/frontend && elm make src/Main.elm --output=static/main.js)   # 画面を作り直す（main.js は git に入れない）
+nix run .#codegen                   # web/src/Meguri/Web/Types.hs・Api.hs を変えたら、Elm の型を作り直す
 ```
 
 - flake は git が追っているファイルしか見ない。新しいファイルは `git add` してから `nix build` する。
-- 依存は、開発シェルが用意した版だけを使う（`cabal.project` の `active-repositories: :none`）。依存を足したら `meguri.cabal` に書いて、シェルに入り直す。
-- nix は sdist からビルドする。fixture と golden は `meguri.cabal` の `extra-source-files` に載っている。
+- 依存は、開発シェルが用意した版だけを使う（`cabal.project` の `active-repositories: :none`）。依存を足したら、そのパッケージの `.cabal` に書いて、シェルに入り直す。Elm の依存を足したら、`web/frontend` で `elm2nix convert > elm-srcs.nix` と `elm2nix snapshot` を走らせる。
+- nix は sdist からビルドする。fixture と golden は `engine/meguri-engine.cabal` の `extra-source-files` に載っている。
 - 実際のサイトに当てるのは、手でコマンドを走らせたときだけ。テストと CI では当てない。
 - CI（`.github/workflows/cache.yml`）は、master への push ごとに3つのプラットフォームでビルドとテストをして、Cachix の `meguri` に置く（token は GitHub の secret `CACHIX_AUTH_TOKEN`）。キャッシュの URL と公開鍵は `flake.nix` の `nixConfig` と README の「キャッシュを使う」の2か所にある。
 
@@ -114,7 +128,7 @@ Request
   | `Seen` | 選び方が見る、売り物の見え方（`Sighting` からも `Reading` からも作る） |
 
 - **モジュール**：
-  - `Meguri.Search`：`search` の全体（`Request`・`Effort`・`Report`）。判定が無ければ、一覧が取れた販路から順に個別ページを読み始める。結果をまとめる `assemble` は純粋。
+  - `Meguri.Search`：`search` の全体（`Request`・`Effort`・`Report`）。判定が無ければ、一覧が取れた販路から順に個別ページを読み始める。結果をまとめる `assemble` は純粋。 途中の部品を外へ渡す `searchWith`（`Event`）があり、web はこれで途中の結果を流す。`search` は、部品を捨てる `searchWith`。
   - `Meguri.Selection`：選び方（`Selection`・`Criterion`・`Judge`・`Selected`・`Excluded`）。何を選ぶかによらない。
   - `Meguri.Judge`：判定の頼み先。外のコマンドと jev。
   - `Meguri.Query`：何を探すか（`Query`・`Seen`、価格と商品名の条件）。
@@ -124,8 +138,8 @@ Request
   - `Meguri.Arrange`：重複を除き、枠に分けて並べる。
   - `Meguri.Report`：`search` の出力（表・JSON Lines・Markdown）。
 
-- **サイトの知識の出どころは `src/Meguri/Catalog.hs` だけ。** `docs/channels.md` はそこから作る。注記を docs に直接書かない。健康診断の結果だけは `src/Meguri/Catalog/Health.hs` にあり、`meguri check --write` が書く（手で直さない）。
-- **取得と抽出を分ける。** 抽出は「HTMLの文字列 → 値」の純粋な関数（`Meguri.Extract.*`・`Meguri.Site.*`）。HTTP で取ったページにも、fixture にも同じ関数を使う。取得・時刻・ファイルの読み書きは `Meguri.Fetch.*`・`Meguri.Run`・`app/Main.hs` に置く。
+- **サイトの知識の出どころは `engine/src/Meguri/Catalog.hs` だけ。** `docs/channels.md` はそこから作る。注記を docs に直接書かない。健康診断の結果だけは `engine/src/Meguri/Catalog/Health.hs` にあり、`meguri check --write` が書く（手で直さない）。
+- **取得と抽出を分ける。** 抽出は「HTMLの文字列 → 値」の純粋な関数（`Meguri.Extract.*`・`Meguri.Site.*`）。HTTP で取ったページにも、fixture にも同じ関数を使う。取得・時刻・ファイルの読み書きは `Meguri.Fetch.*`・`Meguri.Run`・`cli/app/Main.hs` に置く。
 - **値ごとに出どころを持たせる**（`Field s a`）。読めなかった値は `null` にして `note` に理由を書く。数字は作らない：税抜しか無ければ税込は `null`、本文で税込と確かめられない額も `null`、送料が配送先しだいなら支払額は `null`。
   - 価格の欄に「税込」の文字が無い店（コストコ）は、確かめた日つきの「サイトの決まり」として税込と読み、そのことを `note` に書く。
   - BUYMA は、「関税負担なし」の印があるときだけ、表示価格を支払う額として読む。
@@ -145,10 +159,10 @@ Request
 
 ## アダプタを足すとき
 
-1. `Catalog.hs` のサイトの定義を確かめる（段・検索URL・個別ページのURLの形・注記・確かめた日・健康診断の見本の語）。個別ページのURLの形は、商品のページだけに当たるよう狭く書く（`check` が最初に当たったリンクを読む）。
+1. `engine/src/Meguri/Catalog.hs` のサイトの定義を確かめる（段・検索URL・個別ページのURLの形・注記・確かめた日・健康診断の見本の語）。個別ページのURLの形は、商品のページだけに当たるよう狭く書く（`check` が最初に当たったリンクを読む）。
 2. 個別ページの要点を調べる：JSON-LD の中身、カートのボタンの目印、送料・税込・在庫の表示。直販の店なら `DirectStores` に店の決まりを足す。
-3. ログインしていない状態で取ったページを、要る部分だけに切り詰めて `test/fixtures/<site>/` に置く。出品者などの個人の名前と、配達先の地名・郵便番号は入れない。
-4. `test/Main.hs` の `goldenTests` に足し、`cabal test --test-options=--accept` で golden を作って、中身を目で確かめる。`--accept` は既存の golden も黙って書き換えるので、`git diff test/golden` で変わったものを見る。
+3. ログインしていない状態で取ったページを、要る部分だけに切り詰めて `engine/test/fixtures/<site>/` に置く。出品者などの個人の名前と、配達先の地名・郵便番号は入れない。
+4. `engine/test/Main.hs` の `goldenTests` に足し、`cabal test meguri-engine --test-options=--accept` で golden を作って、中身を目で確かめる。`--accept` は既存の golden も黙って書き換えるので、`git diff engine/test/golden` で変わったものを見る。
 5. `meguri check --only <site>` で、実際のサイトでも同じように読めるかを見る。
 6. 一覧のアダプタは、その店に無い語（型番など）でも `meguri search "<語>" --only <site>` を走らせて、0件になるかを見る。検索結果の後ろや、該当なしのページに、おすすめ・ランキング・最近売れた商品の枠を並べるサイトがある（ハンズ、ディノス、BUYMA、ノジマオンラインの0件ページ）。読む範囲を検索結果の入れ物（カード）に限る（`CardOpts` の `regionId`・`emptyMarks`、ノジマの shouhinlist のカード切り）。検索そのものをJSで描画するサイトは、検索を POST（Storefront GraphQL など）で取る（カタログの `searchPost` にひな形を書き、一覧はアダプタが応答の JSON から読む。francfranc・unico・ワンダーレックス）。
 

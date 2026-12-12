@@ -1,3 +1,8 @@
 result*
 dist-newstyle/
 .direnv/
+web/frontend/elm-stuff/
+web/frontend/static/main.js
+web/eval/models.json
+web/eval/results/
+web/eval/__pycache__/

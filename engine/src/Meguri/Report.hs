@@ -4,6 +4,8 @@ module Meguri.Report
   , resultLine
   , jsonLines
   , markdown
+  , Why (..)
+  , unreadWhy
   ) where
 
 import Data.Aeson (ToJSON, Value (..), object, toJSON, (.=))

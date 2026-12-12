@@ -143,9 +143,9 @@ searchP =
       (long "market" <> metavar "new|used|all" <> value [] <> help "どこを：新品・中古・両方（既定は all）")
     -- 「どこを」と「何を」の選び方は、どの順に混ぜて書いてもよい
     <*> many ((Left <$> channelP) <|> (Right <$> acceptP))
-    <*> option auto (long "read" <> metavar "N" <> value 3 <> help "どこまで：探している物と認めたもののうち、販路と新品・中古の組ごとに安い順で N 件の個別ページを読む（既定は 3。0 なら一覧だけ）")
+    <*> option auto (long "read" <> metavar "N" <> value Search.defaultEffort.readsPerLookup <> help "どこまで：探している物と認めたもののうち、販路と新品・中古の組ごとに安い順で N 件の個別ページを読む（既定は 3。0 なら一覧だけ）")
     <*> many (strOption (long "url" <> metavar "URL" <> help "どこを：この個別ページも読んで、結果に入れる（検索がJSで描画される販路で、ブラウザで見つけた商品など）"))
-    <*> option auto (long "time" <> metavar "秒" <> value 60 <> help "どこまで：全体にかける時間の上限（既定は 60）。過ぎたら、読めた分だけで返し、読めなかったものを「時間切れ」として出す")
+    <*> option auto (long "time" <> metavar "秒" <> value Search.defaultEffort.within <> help "どこまで：全体にかける時間の上限（既定は 60）。過ぎたら、読めた分だけで返し、読めなかったものを「時間切れ」として出す")
     <*> option auto (long "limit" <> metavar "N" <> value 15 <> help "枠ごとに標準出力に出す数（既定は 15）")
  where
   readMarket = \case
@@ -170,7 +170,7 @@ commands =
   checkP =
     CmdCheck
       <$> common
-      <*> switch (long "write" <> help "結果を src/Meguri/Catalog/Health.hs と docs/channels.md に書く（リポジトリの中で走らせる）")
+      <*> switch (long "write" <> help "結果を engine/src/Meguri/Catalog/Health.hs と docs/channels.md に書く（リポジトリの中で走らせる）")
       <*> switch (long "all" <> help "ブラウザの段のサイトにも、検索URLを1回だけ当てる（HTTPで読めるようになっていないかを見る）")
       <*> commaList (long "only" <> metavar "SITE" <> help "このサイトだけ診断する")
   shipP = CmdShip <$> common <*> strArgument (metavar "URL" <> help "個別ページのURL")
@@ -273,17 +273,17 @@ dispatch = \case
       FJsonl -> traverse_ (\h -> putStrLn (T.intercalate "\t" [h.sid, h.day, h.search, h.item, show h.asExpected])) results
       _ -> TIO.putStr (Check.report results)
     when write $ do
-      inRepo <- (&&) <$> doesFileExist "meguri.cabal" <*> doesFileExist "src/Meguri/Catalog/Health.hs"
+      inRepo <- (&&) <$> doesFileExist "cabal.project" <*> doesFileExist healthPath
       if not inRepo
-        then usage "--write は、meguri のリポジトリの中で走らせる（meguri.cabal のあるフォルダ）"
+        then usage "--write は、meguri のリポジトリの中で走らせる（cabal.project のあるフォルダ）"
         else do
           -- 一部のサイトだけ診断したときは、ほかのサイトの記録を残す。並びはカタログの順
-          onDisk <- parseModule <$> TIO.readFile "src/Meguri/Catalog/Health.hs"
+          onDisk <- parseModule <$> TIO.readFile healthPath
           let merged = merge results (if null onDisk then recorded else onDisk)
               ordered = [h | s <- catalog, h <- merged, h.sid == s.sid]
-          TIO.writeFile "src/Meguri/Catalog/Health.hs" (moduleSource ordered)
+          TIO.writeFile healthPath (moduleSource ordered)
           TIO.writeFile "docs/channels.md" (sitesMd ordered)
-          hPutStrLn stderr ("meguri: src/Meguri/Catalog/Health.hs と docs/channels.md に書いた。ビルドし直すと、meguri sites にも入る" :: Text)
+          hPutStrLn stderr ("meguri: engine/src/Meguri/Catalog/Health.hs と docs/channels.md に書いた。ビルドし直すと、meguri sites にも入る" :: Text)
   CmdShip c url -> do
     pref <- getPref
     case (pref, pref >>= (`shipPlan` url)) of
@@ -389,6 +389,10 @@ getPref = do
     Just v -> case parsePref (toS v) of
       Just p -> pure (Just p)
       Nothing -> hPutStrLn stderr ("meguri: MEGURI_PREF は都道府県コード（01〜47）か都道府県名で書く" :: Text) >> exitWith (ExitFailure 2)
+
+-- | 健康診断の記録（リポジトリの直下から見た場所）
+healthPath :: FilePath
+healthPath = "engine/src/Meguri/Catalog/Health.hs"
 
 -- | 1回の search の標準出力の上限（バイト）
 maxStdout :: Int
