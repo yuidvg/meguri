@@ -41,24 +41,30 @@ app env = secure . bounded $ (serve (Proxy :: Proxy Api) (plan :<|> search :<|> 
  where
   plan :: PlanReq -> Handler Interpretation
   plan req
-    | T.null (T.strip req.text) = throwError err400 {errBody = "探す物を書く"}
-    | T.length req.text > 300 = throwError err400 {errBody = "文が長すぎる（300字まで）"}
+    | T.null (T.strip req.text) = refuse "探す物を書く"
+    | T.length req.text > 300 = refuse "文が長すぎる（300字まで）"
     | otherwise = liftIO (run env (interpretText (T.strip req.text)))
   search :: Plan -> Handler (SourceIO SearchEvent)
   search p = case checked p of
-    Left why -> throwError err400 {errBody = toS (encodeUtf8 why)}
+    Left why -> refuse why
     Right ok -> pure (source (\x sink -> run env (runSearch x sink)) ok)
+  -- 断る理由は UTF-8 の本文で返す（文字列をそのまま ByteString にすると、日本語が壊れる）
+  refuse :: Text -> Handler a
+  refuse why = throwError err400 {errBody = toS (encodeUtf8 why), errHeaders = [("Content-Type", "text/plain; charset=utf-8")]}
   files = serveDirectoryWith ((defaultWebAppSettings env.static) {ssIndices = [unsafeToPiece "index.html"], ssMaxAge = NoMaxAge})
 
 -- | 要求の本文は 64KB まで（計画は数百バイト）。長さを言わない POST は受けない。
 bounded :: Middleware
 bounded inner req respond = case requestBodyLength req of
   KnownLength n
-    | n > 65536 -> respond (responseLBS status413 [] "本文が大きすぎる")
+    | n > 65536 -> respond (responseLBS status413 plain (toS (encodeUtf8 ("本文が大きすぎる" :: Text))))
     | otherwise -> inner req respond
   ChunkedBody
-    | requestMethod req == "POST" -> respond (responseLBS status411 [] "本文の長さ（Content-Length）が要る")
+    | requestMethod req == "POST" -> respond (responseLBS status411 plain (toS (encodeUtf8 ("本文の長さ（Content-Length）が要る" :: Text))))
     | otherwise -> inner req respond
+
+plain :: ResponseHeaders
+plain = [("Content-Type", "text/plain; charset=utf-8")]
 
 -- | 応答に付けるヘッダ。
 --
