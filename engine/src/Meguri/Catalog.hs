@@ -643,13 +643,15 @@ entries =
       , hints = ["安い順は seq=gp（sort=price は効かない）。「店舗受取のみ」「メーカー直送」の注意書きを読む。"]
       }
   , (site "dcm" "DCM" HomeCenter [KNew] (TierStopped "全面休止（再開日は未定）"))
-  , (site "vivahome" "ビバホーム" HomeCenter [KNew] HttpItem)
+  , (site "vivahome" "ビバホーム" HomeCenter [KNew] Http)
       { searchNew = Just "https://www.vivahome.com/search/?q={q}&srule=price-low-to-high"
       , itemPatterns = ["^https://www\\.vivahome\\.com/[a-z0-9-]+/.+/[0-9]+\\.html"]
       , hints =
           [ "通販は「ビバムサシオンライン」。JSON-LD の価格は税抜なので、税込は本文の「Web販売価格」を使う。"
           , "HTTP で取ったHTMLには「売り切れ」の文言が隠れて入っているので、在庫は画面で見る。"
+          , "一覧は div.product[data-pid]（data-pid は JAN）のタイル。額は「◯円（税込）」。色やサイズで額が違うタイルは「◯～◯円」で、価格としては読まない。「店舗でのみ取り扱い商品」の札は、通販では買えない。0件のページは「ご指定の条件に一致する商品が見つかりませんでした」。検索は緩く、でたらめな語にも似た綴りの商品を返すことがある。"
           ]
+      , checked = d1213
       }
   , (site "monotaro" "モノタロウ" HomeCenter [KNew] Http)
       { impersonate = True

@@ -1,0 +1,841 @@
+{
+    "follow": [],
+    "offers": [
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://www.vivahome.com/on/demandware.static/-/Sites-vivahome_product_master/default/dw9430fa9a/images/medium/4973658086732_0003.jpg"
+            },
+            "keys": {
+                "jan": "4973658086732",
+                "model": null,
+                "sharedStockId": null,
+                "siteItemId": "4973658086732"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "パイプ脚立用ゴムキャップ 24mmクロ FR-141"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": null,
+                "raw": "129 円（税込）",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 129
+            },
+            "seller": {
+                "note": "直販（販売者は店そのもの）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "ビバホーム"
+            },
+            "shipping": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "site": "vivahome",
+            "stock": {
+                "note": "通販では買えない",
+                "raw": "店舗でのみ取り扱い商品",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": {
+                    "tag": "OutOfStock"
+                }
+            },
+            "url": "https://www.vivahome.com/hardware-security-safety/hardware-security-safety-3/hardware-security-safety-3-5/4973658086732.html"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://www.vivahome.com/on/demandware.static/-/Sites-vivahome_product_master/default/dw788efa7a/images/medium/4973658086749_0003.jpg"
+            },
+            "keys": {
+                "jan": "4973658086749",
+                "model": null,
+                "sharedStockId": null,
+                "siteItemId": "4973658086749"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "パイプ脚立用ゴムキャップ 27mmクロ FR-142"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": null,
+                "raw": "159 円（税込）",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 159
+            },
+            "seller": {
+                "note": "直販（販売者は店そのもの）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "ビバホーム"
+            },
+            "shipping": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "site": "vivahome",
+            "stock": {
+                "note": "通販では買えない",
+                "raw": "店舗でのみ取り扱い商品",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": {
+                    "tag": "OutOfStock"
+                }
+            },
+            "url": "https://www.vivahome.com/hardware-security-safety/hardware-security-safety-3/hardware-security-safety-3-5/4973658086749.html"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://www.vivahome.com/on/demandware.static/-/Sites-vivahome_product_master/default/dwd4c5fa06/images/medium/4964585022696_0003.jpg"
+            },
+            "keys": {
+                "jan": "4964585022696",
+                "model": null,
+                "sharedStockId": null,
+                "siteItemId": "4964585022696"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "脚立用ゴム足 大 角 40×23"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": null,
+                "raw": "671 円（税込）",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 671
+            },
+            "seller": {
+                "note": "直販（販売者は店そのもの）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "ビバホーム"
+            },
+            "shipping": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "site": "vivahome",
+            "stock": {
+                "note": "通販では買えない",
+                "raw": "店舗でのみ取り扱い商品",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": {
+                    "tag": "OutOfStock"
+                }
+            },
+            "url": "https://www.vivahome.com/hardware-security-safety/hardware-security-safety-3/hardware-security-safety-3-5/4964585022696.html"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://www.vivahome.com/on/demandware.static/-/Sites-vivahome_product_master/default/dw600d63a8/images/medium/4964585022702_0003.jpg"
+            },
+            "keys": {
+                "jan": "4964585022702",
+                "model": null,
+                "sharedStockId": null,
+                "siteItemId": "4964585022702"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "脚立用ゴム足 小 角 38×25"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": null,
+                "raw": "671 円（税込）",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 671
+            },
+            "seller": {
+                "note": "直販（販売者は店そのもの）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "ビバホーム"
+            },
+            "shipping": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "site": "vivahome",
+            "stock": {
+                "note": "通販では買えない",
+                "raw": "店舗でのみ取り扱い商品",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": {
+                    "tag": "OutOfStock"
+                }
+            },
+            "url": "https://www.vivahome.com/hardware-security-safety/hardware-security-safety-3/hardware-security-safety-3-5/4964585022702.html"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://www.vivahome.com/on/demandware.static/-/Sites-vivahome_product_master/default/dw6ab2018d/images/medium/4903768644669_0001.jpg"
+            },
+            "keys": {
+                "jan": "4903768644669",
+                "model": null,
+                "sharedStockId": null,
+                "siteItemId": "4903768644669"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "若井産業 ディアウォールＳ ２×４用 ブラック"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": null,
+                "raw": "1,097 円（税込）",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 1097
+            },
+            "seller": {
+                "note": "直販（販売者は店そのもの）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "ビバホーム"
+            },
+            "shipping": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "site": "vivahome",
+            "stock": {
+                "note": "通販では買えない",
+                "raw": "店舗でのみ取り扱い商品",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": {
+                    "tag": "OutOfStock"
+                }
+            },
+            "url": "https://www.vivahome.com/hardware-security-safety/hardware-security-safety-3/hardware-security-safety-3-1/4903768644669.html"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://www.vivahome.com/on/demandware.static/-/Sites-vivahome_product_master/default/dwac44001c/images/medium/4903768635278_0001.jpg"
+            },
+            "keys": {
+                "jan": "4903768635278",
+                "model": null,
+                "sharedStockId": null,
+                "siteItemId": "4903768635278"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "ＷＡＫＡＩ ２×４ ディアウォールＲ"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": null,
+                "raw": "1,097 円（税込）",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 1097
+            },
+            "seller": {
+                "note": "直販（販売者は店そのもの）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "ビバホーム"
+            },
+            "shipping": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "site": "vivahome",
+            "stock": {
+                "note": "通販では買えない",
+                "raw": "店舗でのみ取り扱い商品",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": {
+                    "tag": "OutOfStock"
+                }
+            },
+            "url": "https://www.vivahome.com/hardware-security-safety/hardware-security-safety-3/hardware-security-safety-3-1/4903768635278.html"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://www.vivahome.com/on/demandware.static/-/Sites-vivahome_product_master/default/dwca2a1cd2/images/medium/4903768644645_0046.jpg"
+            },
+            "keys": {
+                "jan": "4903768644645",
+                "model": null,
+                "sharedStockId": null,
+                "siteItemId": "4903768644645"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "若井産業 ディアウォールＳ ２×４用 ライトブラウン"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": null,
+                "raw": "1,097 円（税込）",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 1097
+            },
+            "seller": {
+                "note": "直販（販売者は店そのもの）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "ビバホーム"
+            },
+            "shipping": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "site": "vivahome",
+            "stock": {
+                "note": "通販では買えない",
+                "raw": "店舗でのみ取り扱い商品",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": {
+                    "tag": "OutOfStock"
+                }
+            },
+            "url": "https://www.vivahome.com/hardware-security-safety/hardware-security-safety-3/hardware-security-safety-3-1/4903768644645.html"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://www.vivahome.com/on/demandware.static/-/Sites-vivahome_product_master/default/dw7664a2c2/images/medium/4903768555392_0002.jpg"
+            },
+            "keys": {
+                "jan": "4903768555392",
+                "model": null,
+                "sharedStockId": null,
+                "siteItemId": "4903768555392"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "ＷＡＫＡＩ ２×４ ディアウォールＲ"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": null,
+                "raw": "1,097 円（税込）",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 1097
+            },
+            "seller": {
+                "note": "直販（販売者は店そのもの）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "ビバホーム"
+            },
+            "shipping": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "site": "vivahome",
+            "stock": {
+                "note": "通販では買えない",
+                "raw": "店舗でのみ取り扱い商品",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": {
+                    "tag": "OutOfStock"
+                }
+            },
+            "url": "https://www.vivahome.com/hardware-security-safety/hardware-security-safety-3/hardware-security-safety-3-1/4903768555392.html"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://www.vivahome.com/on/demandware.static/-/Sites-vivahome_product_master/default/dwa4e43070/images/medium/4954458311347_X001.jpg"
+            },
+            "keys": {
+                "jan": "4954458311347",
+                "model": null,
+                "sharedStockId": null,
+                "siteItemId": "4954458311347"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "DBLTACT マルチカップロング DT-BCXL"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": "色やサイズで額が違うタイルで、額は幅で出る。どの品の額かは一覧では決まらない",
+                "raw": "1,298 ～ 1,408 円 （税込）",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "seller": {
+                "note": "直販（販売者は店そのもの）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "ビバホーム"
+            },
+            "shipping": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "site": "vivahome",
+            "stock": {
+                "note": "一覧に在庫の表示なし",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "url": "https://www.vivahome.com/tools/tools-4/tools-4-8/4954458311347.html"
+        }
+    ],
+    "zero": false
+}

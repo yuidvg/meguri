@@ -194,6 +194,8 @@ goldenTests =
     , listGolden "askul" "search-zero" "https://www.askul.co.jp/ksearch/?searchWord=QZX-99817K&sortDir=1" 200
     , listGolden "mbok" "search" (searchUrl ShiftJis "https://www.mbok.jp/_l?q={q}&o=1" "ヘッドホン") 200
     , listGolden "mbok" "search-zero" (searchUrl ShiftJis "https://www.mbok.jp/_l?q={q}&o=1" "QZX-99817K") 200
+    , listGolden "vivahome" "search" "https://www.vivahome.com/search/?q=%E8%84%9A%E7%AB%8B&srule=price-low-to-high" 200
+    , listGolden "vivahome" "search-zero" "https://www.vivahome.com/search/?q=zzqqxxjjkk&srule=price-low-to-high" 200
     , listGolden "tanomail" "search" "https://www.tanomail.com/search/res/%E3%83%98%E3%83%83%E3%83%89%E3%83%9B%E3%83%B3/" 200
     , listGolden "tanomail" "search-zero" "https://www.tanomail.com/search/res/QZX-99817K/" 200
     , listGolden "yodobashi" "search" "https://www.yodobashi.com/?word=WH-1000XM5&sorttyp=SELL_PRICE_ASC&discontinued=false" 200

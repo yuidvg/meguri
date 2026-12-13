@@ -22,6 +22,7 @@ import Meguri.Site.Askul qualified as Askul
 import Meguri.Site.KsDenki qualified as KsDenki
 import Meguri.Site.Mbok qualified as Mbok
 import Meguri.Site.Tanomail qualified as Tanomail
+import Meguri.Site.Vivahome qualified as Vivahome
 import Meguri.Site.Malls qualified as Malls
 import Meguri.Site.PayPayFleamarket qualified as PayPayFleamarket
 import Meguri.Site.Rakuma qualified as Rakuma
@@ -52,6 +53,7 @@ adapterFor s = case s.adapter of
   "mbok" -> Mbok.adapter
   "askul" -> Askul.adapter
   "tanomail" -> Tanomail.adapter
+  "vivahome" -> Vivahome.adapter
   "yodobashi" -> Yodobashi.adapter
   "rakuten-books" -> RakutenBooks.adapter
   "geo" -> Geo.adapter
