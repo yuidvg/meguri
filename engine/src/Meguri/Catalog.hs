@@ -662,10 +662,15 @@ entries =
           ]
       , checked = d1126
       }
-  , (site "askul" "ASKUL" HomeCenter [KNew] BrowserJs)
+  , (site "askul" "ASKUL" HomeCenter [KNew] HttpList)
       { searchNew = Just "https://www.askul.co.jp/ksearch/?searchWord={q}&sortDir=1"
-      , itemPatterns = ["^https://www\\.askul\\.co\\.jp/p/"]
-      , hints = ["HTTP は403だが、ヘッドレスなら読める。ログインなしで税込価格と在庫が見える。個人が買えるかは確かめていない。"]
+      , itemPatterns = ["^https://www\\.askul\\.co\\.jp/[pv]/"]
+      , hints =
+          [ "検索の一覧は HTTP で読める。個別ページ /p/ は HTTP だと403（Azure Application Gateway）で、ヘッドレスなら読める（2026-12-13 に確かめた）。ログインなしで税込価格と在庫が見える。個人が買えるかは確かめていない。"
+          , "一覧は、検索結果の入れ物（#itemRefineSearch-searchResultBody）の m-itemcard のカード。価格は「￥◯（税込）」。バリエーションのカード（/v/ へのリンク）は「￥◯~」で、いちばん安いものの額なので価格としては読まない。在庫は「現在ご注文いただけません」だけが出る。0件のページは「検索結果は0件でした。」"
+          , "検索は緩い。型番で探すと、関係のない商品が数十件返ることがある（「WH-1000XM5」で64商品）。"
+          ]
+      , checked = d1213
       }
   , (site "tanomail" "たのめーる" HomeCenter [KNew] Http)
       { searchNew = Just "https://www.tanomail.com/search/res/{q}/"

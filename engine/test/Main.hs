@@ -190,6 +190,8 @@ goldenTests =
     , listGolden "nojima" "search-zero" "https://online.nojima.co.jp/app/catalog/list/init?searchWord=ZZQQXX99" 404
     , listGolden "ksdenki" "search" "https://www.ksdenki.com/search?keyword=WH-1000XM5&sort=4" 200
     , listGolden "ksdenki" "search-zero" "https://www.ksdenki.com/search?keyword=QZX-99817K&sort=4" 200
+    , listGolden "askul" "search" "https://www.askul.co.jp/ksearch/?searchWord=%E3%82%B3%E3%83%94%E3%83%BC%E7%94%A8%E7%B4%99&sortDir=1" 200
+    , listGolden "askul" "search-zero" "https://www.askul.co.jp/ksearch/?searchWord=QZX-99817K&sortDir=1" 200
     , listGolden "tanomail" "search" "https://www.tanomail.com/search/res/%E3%83%98%E3%83%83%E3%83%89%E3%83%9B%E3%83%B3/" 200
     , listGolden "tanomail" "search-zero" "https://www.tanomail.com/search/res/QZX-99817K/" 200
     , listGolden "yodobashi" "search" "https://www.yodobashi.com/?word=WH-1000XM5&sorttyp=SELL_PRICE_ASC&discontinued=false" 200

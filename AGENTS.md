@@ -179,10 +179,10 @@ Request
 ## いまの範囲
 
 - どの販路を、検索まで読むか・個別ページだけ読むか・汎用の抽出だけか・Chrome の指紋で取るかは、`docs/channels.md` の「読めるサイト」の表にある。この表は、カタログの段・アダプタの登録簿（`Meguri.Sites`）・診断の記録（`Meguri.Catalog.Health`）から `Meguri.Render.sitesMd` が作る。販路の一覧を、README やこのファイルに手で書かない。
-- 一覧だけ読める販路（個別ページは Akamai の bm-verify の待ちページ）：geo。カタログの段は「一覧だけHTTP可」（`HttpList`）。一覧を HTTP で読めると確かめてある段かは `Meguri.Catalog.listByHttp`（`Http` と `HttpList`）で見る。
+- 一覧だけ読める販路：geo（個別ページは Akamai の bm-verify の待ちページ）・askul（個別ページは HTTP 403）。カタログの段は「一覧だけHTTP可」（`HttpList`）。一覧を HTTP で読めると確かめてある段かは `Meguri.Catalog.listByHttp`（`Http` と `HttpList`）で見る。
 - Referer を送らないと個別ページを返さない販路（遮断くん）：kinokuniya。カタログの `referer` に書いた値を、その販路のページを取るとき（`pageFor`）に Referer として送る。
 - ほかのサイトにも、検索URLがあれば取りに行く。読み方が無いので、多くは「読めず」（ページは取れた）か「ブロック」になり、その結果と検索URLが「どこまで探したか」に出る。`item` は汎用の抽出で読める分だけ読み、`partial` にとどめる。
-- ページは取れるのに読み方が無い販路（2026-12-13 に「WH-1000XM5」で当てたとき、検索結果の入ったページが返ったもの）：Amazon.co.jp・Amazon整備済み品・モバオク・オークファン・アスクル・ビバホーム・Rentio・KOMEHYO・ソフマップ・LOHACO・au PAY マーケット。一覧のアダプタを足せば読める見込み。
+- ページは取れるのに読み方が無い販路（2026-12-13 に「WH-1000XM5」で当てたとき、検索結果の入ったページが返ったもの）：Amazon.co.jp・Amazon整備済み品・モバオク・オークファン・ビバホーム・Rentio・KOMEHYO・ソフマップ・LOHACO・au PAY マーケット。一覧のアダプタを足せば読める見込み。
 - まだ無いもの：
   - HTTP の段で、まだ汎用の抽出だけのサイト（「読めるサイト」の表の「汎用の抽出だけ」）。
   - au PAY マーケットの送料とカートのボタン（JSで描画される）は読めない。
