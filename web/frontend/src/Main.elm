@@ -955,7 +955,7 @@ sortControl current =
                 { onPress = Just (SortChosen s), label = text label }
     in
     row [ padding 2, spacing 2, Background.color Theme.panel, Border.rounded 7, Region.description "並べ替え" ]
-        [ option Cheapest "安い順", option Dearest "高い順" ]
+        [ option Cheapest "安い順", option Effective "実質の安い順", option Dearest "高い順" ]
 
 
 grid : Model -> Int -> List Api.Finding -> Element Msg

@@ -23,6 +23,7 @@ import Meguri.Render (linksOf, shippingShort, statusShort, stockShort)
 import Meguri.Report (Why (..), unreadWhy)
 import Meguri.Sanitize (publicUrl)
 import Meguri.Search qualified as S
+import Meguri.Site.Common (pointsNote)
 import Meguri.Selection qualified as Sel
 import Meguri.Types qualified as E
 import Meguri.Web.Types
@@ -111,6 +112,8 @@ finding waiting unread f
           , priceIncl = E.unYen <$> f.priceIncl
           , priceExcl = E.unYen <$> f.priceExcl
           , atLeast = E.unYen <$> A.lowerBound f
+          , points = f.points
+          , pointsSignedIn = isJust f.points && f.pointsNote == Just (pointsNote True)
           , shipping = shippingShort f.shipping
           , stock = stockShort f.stock
           , condition = f.condition

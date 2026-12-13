@@ -15,6 +15,8 @@
 module Meguri.Fetch.Http
   ( Fetcher
   , newFetcher
+  , withCookies
+  , signedIn
   , takeTurn
   , cooldown
   , Fetched (..)
@@ -47,6 +49,7 @@ import Data.Text.Encoding qualified as TE
 import Data.Time (UTCTime, diffUTCTime, getCurrentTime)
 import Meguri.Catalog (Channel (..), PostSpec (..))
 import Meguri.Extract.Html (parse, titleText)
+import Meguri.Fetch.Cookies (Cookies (..), appliesTo, noCookies)
 import Meguri.Fetch.Encoding (decodeBody)
 import Meguri.Sanitize (publicUrl)
 import Meguri.Text (clean, jstStamp)
@@ -71,7 +74,9 @@ import System.Timeout (timeout)
 -- | Chrome と同じ身なりで名乗る。ブラウザと同様の UA で、curl-impersonate の販路と同じ顔になる
 userAgent :: Text
 userAgent =
-  "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36"
+  -- curl-impersonate（curl_chrome136）が名乗るものと同じ。Windows の Chrome を名乗ると、
+  -- Yahoo!ショッピングの検索が HTTP 500 を返した（2026-12-13 に確かめた）
+  "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36"
 
 -- | curl-impersonate の、Chrome 136 相当の指紋（2026-11-26 に、403 が出ていた販路で確かめた）
 impName :: Text
@@ -89,6 +94,8 @@ data Fetcher = Fetcher
     locksDir :: FilePath
   , -- | 取ったページを置く場所（実行の記録）
     pagesDir :: Maybe FilePath
+  , -- | ログインした状態で読むための Cookie（利用者が置いたファイル。無ければ空）
+    cookies :: Cookies
   }
 
 newFetcher :: FilePath -> Maybe FilePath -> IO Fetcher
@@ -100,7 +107,15 @@ newFetcher locksDir pagesDir = do
   hosts <- newTVarIO Map.empty
   slots <- newQSem 32
   cooling <- newTVarIO 0
-  pure Fetcher {..}
+  pure Fetcher {cookies = noCookies, ..}
+
+-- | Cookie を持たせる。ドメインの合うホストへの取得に付く
+withCookies :: Cookies -> Fetcher -> Fetcher
+withCookies c f = f {cookies = c}
+
+-- | そのURLへの取得に、Cookie が付くことがあるか（ログインした状態の表示かもしれない）
+signedIn :: Fetcher -> Text -> Bool
+signedIn f u = appliesTo f.cookies (hostOf u)
 
 data Fetched = Fetched
   { url :: Text
@@ -230,7 +245,8 @@ fetchPublic f req = do
         Just imp -> impFetch f imp req
         Nothing -> once503 (bracket_ (waitQSem f.slots) (signalQSem f.slots) (request f req))
   r <- takeTurn f (hostOf req.url) act
-  unless req.private $ for_ r $ \p -> for_ f.pagesDir $ \d -> do
+  -- Cookie を付けて取ったページ（ログインした人の表示）は、実行の記録に残さない
+  unless (req.private || signedIn f req.url) $ for_ r $ \p -> for_ f.pagesDir $ \d -> do
     createDirectoryIfMissing True d
     BS.writeFile (d </> pageName req <> ".html") p.body
   pure $ case r of
@@ -243,14 +259,14 @@ impFetch :: Fetcher -> Text -> Req -> IO (Either Text Fetched)
 impFetch f _ req = bracket_ (waitQSem f.slots) (signalQSem f.slots) (go (2 :: Int))
  where
   go n = do
-    r <- impOnce req
+    r <- impOnce f.cookies req
     case r of
       Right p | p.status `elem` [403, 429], n > 0 -> threadDelay (minInterval * 1000000) >> go (n - 1)
       _ -> pure r
 
 -- | curl-impersonate のサブプロセス1回
-impOnce :: Req -> IO (Either Text Fetched)
-impOnce req = do
+impOnce :: Cookies -> Req -> IO (Either Text Fetched)
+impOnce cookies req = do
   env <- getEnvironment
   mbin <- case lookup "MEGURI_IMPERSONATE_BIN" (env :: [(String, String)]) of
     Just b | not (null b) -> pure (Just b)
@@ -273,6 +289,9 @@ impOnce req = do
   runCurl env b hdrs postFile bodyFile = do
     let proxy :: [String]
         proxy = maybe [] (\x -> ["-x", x]) (lookup "MEGURI_PROXY" env)
+        -- Cookie はファイルのまま渡す。curl が、ドメインの合う Cookie だけを付ける（転送先でも見直す）
+        cookieArgs :: [String]
+        cookieArgs = maybe [] (\p -> ["-b", p]) cookies.file
         postArgs = case req.post of
           Nothing -> []
           Just p ->
@@ -290,6 +309,7 @@ impOnce req = do
           ]
             <> postArgs
             <> proxy
+            <> cookieArgs
             <> [toS req.url]
     (code, out, err) <- readProcessWithExitCode b args ""
     now <- getCurrentTime
@@ -436,6 +456,8 @@ request f r = case parseRequest (toS r.url) of
                 , ("Accept-Language", "ja,en;q=0.5")
                 ]
             , responseTimeout = responseTimeoutMicro 20000000
+            , -- ドメインの合う Cookie だけが付く（http-client が、転送のたびに見直す）
+              cookieJar = Just f.cookies.jar
             }
     r <- try (httpLbs req f.manager)
     now <- getCurrentTime

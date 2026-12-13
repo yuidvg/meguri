@@ -3,6 +3,7 @@ module Meguri.Site.Common
   ( ListCtx (..)
   , ListOut (..)
   , ItemCtx (..)
+  , pointsNote
   , Adapter (..)
   , Draft
   , noAdapter
@@ -30,6 +31,8 @@ data ListCtx = ListCtx
   , pageUrl :: Text
   , httpStatus :: Int
   , stamp :: Text
+  , -- | Cookie を付けて取ったページか（ログインした人の表示かもしれない）
+    signedIn :: Bool
   }
 
 data ListOut = ListOut
@@ -44,7 +47,16 @@ data ItemCtx = ItemCtx
   { pageUrl :: Text
   , tags :: Tags
   , html :: Text
+  , -- | Cookie を付けて取ったページか
+    signedIn :: Bool
   }
+
+-- | ポイントの値の注記。ポイントは、ログインした人ごとに変わる。
+-- Cookie を付けて取ったページでも、ログインが切れていれば、ログインなしの表示と同じになる
+pointsNote :: Bool -> Text
+pointsNote signedIn
+  | signedIn = "Cookie を付けて取った表示"
+  | otherwise = "ログインなしの表示（参考）"
 
 data Adapter = Adapter
   { listX :: Maybe (ListCtx -> Tags -> Text -> ListOut)

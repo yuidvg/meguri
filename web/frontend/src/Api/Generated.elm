@@ -169,6 +169,8 @@ type alias Finding  =
    , priceIncl: (Maybe Int)
    , priceExcl: (Maybe Int)
    , atLeast: (Maybe Int)
+   , points: (Maybe Int)
+   , pointsSignedIn: Bool
    , shipping: String
    , stock: String
    , condition: (Maybe String)
@@ -196,6 +198,8 @@ jsonDecFinding =
    |> fnullable "priceIncl" (Json.Decode.int)
    |> fnullable "priceExcl" (Json.Decode.int)
    |> fnullable "atLeast" (Json.Decode.int)
+   |> fnullable "points" (Json.Decode.int)
+   |> required "pointsSignedIn" (Json.Decode.bool)
    |> required "shipping" (Json.Decode.string)
    |> required "stock" (Json.Decode.string)
    |> fnullable "condition" (Json.Decode.string)
@@ -222,6 +226,8 @@ jsonEncFinding  val =
    , ("priceIncl", (maybeEncode (Json.Encode.int)) val.priceIncl)
    , ("priceExcl", (maybeEncode (Json.Encode.int)) val.priceExcl)
    , ("atLeast", (maybeEncode (Json.Encode.int)) val.atLeast)
+   , ("points", (maybeEncode (Json.Encode.int)) val.points)
+   , ("pointsSignedIn", Json.Encode.bool val.pointsSignedIn)
    , ("shipping", Json.Encode.string val.shipping)
    , ("stock", Json.Encode.string val.stock)
    , ("condition", (maybeEncode (Json.Encode.string)) val.condition)

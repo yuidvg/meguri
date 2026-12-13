@@ -144,7 +144,7 @@ price x =
             el [ Font.size Theme.size.xs, Font.color Theme.ink2, Theme.numbers, width fill, clip ] (text s)
     in
     column [ width fill, spacing 3 ]
-        (case ( x.payable, x.priceIncl ) of
+        ((case ( x.payable, x.priceIncl ) of
             ( Just total, Just incl ) ->
                 [ big total "送料込"
                 , small
@@ -166,7 +166,41 @@ price x =
                 [ el [ Font.size Theme.size.lg, Font.color Theme.ink2, Element.height (px 24) ] (text "価格を読めなかった")
                 , small x.shipping
                 ]
+         )
+            ++ [ earned x ]
         )
+
+
+{-| 付くポイントと、それを引いた額（実質）。ログインなしの表示なら「参考」と添える。
+ポイントが無い売り物でも、行の高さは取る（カードの高さをそろえる）
+-}
+earned : Finding -> Element msg
+earned x =
+    let
+        line =
+            case ( x.points, x.atLeast ) of
+                ( Just p, Just n ) ->
+                    if p > 0 then
+                        "実質 "
+                            ++ Format.yen (n - p)
+                            ++ "（"
+                            ++ Format.grouped p
+                            ++ " pt"
+                            ++ (if x.pointsSignedIn then
+                                    ""
+
+                                else
+                                    "・参考"
+                               )
+                            ++ "）"
+
+                    else
+                        ""
+
+                _ ->
+                    ""
+    in
+    el [ Font.size Theme.size.xs, Font.color Theme.ink2, Theme.numbers, width fill, clip, Element.height (px 14) ] (text line)
 
 
 {-| 状態・売り手。オークションと売り切れは、在庫の言い方（入札数・終了の時刻）を出す

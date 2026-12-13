@@ -32,6 +32,8 @@ type Phase
 type Sort
     = Cheapest
     | Dearest
+      -- ポイントを引いた額の安い順
+    | Effective
 
 
 {-| 結論（どれを買うのがよいか）。検索が終わったら頼む
@@ -282,6 +284,9 @@ ordered sort model =
 
                 ( Just n, Dearest ) ->
                     ( 0, negate n )
+
+                ( Just n, Effective ) ->
+                    ( 0, n - Maybe.withDefault 0 x.points )
 
                 ( Nothing, _ ) ->
                     ( 1, 0 )

@@ -50,6 +50,7 @@ library
     Meguri.Extract.NextData
     Meguri.Extract.OpenGraph
     Meguri.Extract.Price
+    Meguri.Fetch.Cookies
     Meguri.Fetch.Encoding
     Meguri.Fetch.Http
     Meguri.Selection

@@ -1,4 +1,4 @@
-module Format exposing (toAmount, yen)
+module Format exposing (grouped, toAmount, yen)
 
 {-| 額の書き方と読み方。
 -}
@@ -7,6 +7,13 @@ module Format exposing (toAmount, yen)
 yen : Int -> String
 yen n =
     "¥" ++ group (String.fromInt (abs n))
+
+
+{-| 3桁ごとに区切った数
+-}
+grouped : Int -> String
+grouped n =
+    group (String.fromInt (abs n))
 
 
 group : String -> String

@@ -51,7 +51,7 @@ listPage ctx ts html =
         , shipping = missing SearchList "一覧からは読めない（個別ページで確かめる）"
         , seller = withNote "店ID（店名は個別ページで読む）" (slMaybe "店IDが読めなかった" store)
         , image = slMaybe "画像が読めなかった" ((\s c -> "https://item-shopping.c.yimg.jp/i/n/" <> s <> "_" <> c) <$> store <*> code)
-        , points = withNote "ログインなしの表示（参考）" (slMaybe "ポイントの表示なし" (readMaybe =<< lookup "point" kv))
+        , points = withNote (pointsNote ctx.signedIn) (slMaybe "ポイントの表示なし" (readMaybe =<< lookup "point" kv))
         , condition = if maybe False (`elem` usedPositions) (lookup "_cl_position" kv) then sl "中古" else missing SearchList "中古の印なし"
         , keys =
             noKeys
@@ -97,7 +97,7 @@ itemPage ctx d = case pageProps ctx.tags of
               (Just "Active", t) -> got NextData (BuyActive (fromMaybe "カートに入れる" t))
               (Just _, t) -> got NextData (BuyDisabled (fromMaybe "カートに入れる" t))
               _ -> missing NextData "cartButton が無い"
-          , points = withNote "ログインなしの表示（参考）" (f "point.totalPoint が無い" (int =<< p ["point", "totalPoint"]))
+          , points = withNote (pointsNote ctx.signedIn) (f "point.totalPoint が無い" (int =<< p ["point", "totalPoint"]))
           , condition = f "状態の表示なし" ((str =<< p ["item", "usedConditionText"]) <|> (str =<< p ["item", "usedCondition"])) `orField` d.condition
           , keys =
               d.keys

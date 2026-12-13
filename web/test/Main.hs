@@ -154,6 +154,8 @@ finding url name =
     , endsAt = Nothing
     , duplicates = []
     , notes = []
+    , points = Nothing
+    , pointsSignedIn = False
     , at = "2026-12-13T20:00:00+09:00"
     }
 

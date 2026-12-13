@@ -93,7 +93,7 @@ checkSite f day everything s = case s.tier of
                 missing = a.outcome == NotFound
              in case adapter.listX of
                   Just ex | http ->
-                    let out = ex (ListCtx s.sid s.sample kind u p.status p.at) ts p.text
+                    let out = ex (ListCtx s.sid s.sample kind u p.status p.at (signedIn f u)) ts p.text
                         urls = [o.url | o <- out.offers]
                      in if
                           | not (null urls) -> ("検索：取得" <> show (length urls) <> "件", urls, True)

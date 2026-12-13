@@ -9,6 +9,7 @@ import Meguri.Check qualified as Check
 import Data.Aeson (Value (..), toJSON)
 import Data.Aeson.KeyMap qualified as KM
 import Meguri.Extract.Html (parse)
+import Meguri.Fetch.Cookies (readCookies)
 import Meguri.Fetch.Http
 import Meguri.Judge (asker, newJev)
 import Meguri.Query (Query (..), Seen)
@@ -214,7 +215,13 @@ main = do
 -- | 取得の口を作って、終わりに 'cooldown' するものとして覚える
 opened :: IORef [Fetcher] -> FilePath -> Maybe FilePath -> IO Fetcher
 opened held locks pages = do
-  f <- newFetcher locks pages
+  -- ログインした状態で読むための Cookie のファイル（MEGURI_COOKIES）。値は出さない
+  cookies <-
+    lookupEnv "MEGURI_COOKIES" >>= \case
+      Nothing -> pure Nothing
+      Just "" -> pure Nothing
+      Just path -> readCookies path >>= either (\e -> hPutStrLn stderr ("meguri: MEGURI_COOKIES：" <> e) >> exitWith (ExitFailure 2)) (pure . Just)
+  f <- maybe identity withCookies cookies <$> newFetcher locks pages
   modifyIORef' held (f :)
   pure f
 

@@ -90,11 +90,14 @@ listing :: [Finding] -> Text
 listing fs = T.unlines (zipWith line [1 :: Int ..] (take most fs))
  where
   line n f =
-    "[" <> show n <> "] " <> T.intercalate "｜" (filter (not . T.null) [clip 40 f.siteName, "名前：「" <> clip 90 (fromMaybe "（読めなかった）" f.name) <> "」", amount f, "在庫：" <> clip 40 f.stock, maybe "" (("状態：" <>) . clip 40) f.condition, kind f, seen f, notes f])
+    "[" <> show n <> "] " <> T.intercalate "｜" (filter (not . T.null) [clip 40 f.siteName, "名前：「" <> clip 90 (fromMaybe "（読めなかった）" f.name) <> "」", amount f, earned f, "在庫：" <> clip 40 f.stock, maybe "" (("状態：" <>) . clip 40) f.condition, kind f, seen f, notes f])
   amount f = case (f.payable, f.priceIncl) of
     (Just total, _) -> "支払額 " <> yen total <> "（税込・送料込み）"
     (Nothing, Just incl) -> "価格 " <> yen incl <> "（税込）・" <> clip 40 f.shipping
     (Nothing, Nothing) -> "価格は読めなかった・" <> clip 40 f.shipping
+  earned f = case f.points of
+    Just p | p > 0 -> "付くポイント " <> show p <> (if f.pointsSignedIn then "（ログインした状態の表示）" else "（ログインなしの表示。参考）")
+    _ -> ""
   kind f = case f.frame of
     BuyNow -> "すぐ買える"
     Secondhand -> "中古"

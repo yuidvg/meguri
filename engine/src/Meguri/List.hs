@@ -230,7 +230,7 @@ fetchList f deadline blocked j u ex = do
       _ -> pure ()
     pure . (a,) $ do
       p <- loaded
-      let ctx = ListCtx {siteId = j.channel.sid, term = j.term, market = j.market, pageUrl = target, httpStatus = p.status, stamp = p.at}
+      let ctx = ListCtx {siteId = j.channel.sid, term = j.term, market = j.market, pageUrl = target, httpStatus = p.status, stamp = p.at, signedIn = signedIn f target}
           out = ex ctx (parse p.text) p.text
       -- 404 のページは、サイトが「該当なし」と返したときだけ読む
       guard (a.outcome == Got || out.zero)

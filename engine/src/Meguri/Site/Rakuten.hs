@@ -44,7 +44,7 @@ listPage ctx ts html =
             Nothing -> missing SearchList "一覧に送料の表示なし（個別ページで確かめる）"
         , seller = slMaybe "店名が読めなかった" shop
         , image = slMaybe "画像が読めなかった" img
-        , points = withNote "ログインなしの表示（参考）" (slMaybe "ポイントの表示なし" pts)
+        , points = withNote (pointsNote ctx.signedIn) (slMaybe "ポイントの表示なし" pts)
         , keys = noKeys {siteItemId = find (isJust . attr "data-track-itemid") el >>= attr "data-track-itemid", sharedStockId = secondStreet href}
         }
   shortTexts el = filter (\s -> T.length s < 30) (map squish (T.lines (innerText el)))

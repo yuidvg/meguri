@@ -108,6 +108,10 @@ data Finding = Finding
   , priceExcl :: Maybe Int
   , -- | 少なくとも払う額（支払額、無ければ価格）。並べるときに使う
     atLeast :: Maybe Int
+  , -- | 付くポイント。サイトの表示のまま（円に直していない）
+    points :: Maybe Int
+  , -- | ポイントが、Cookie を付けて取ったページの表示か。False なら、ログインなしの表示（参考）
+    pointsSignedIn :: Bool
   , -- | 送料の言い方（「送料無料」「送料は配送先しだい」など）
     shipping :: Text
   , -- | 在庫の言い方

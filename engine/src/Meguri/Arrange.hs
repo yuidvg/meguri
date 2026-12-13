@@ -63,6 +63,8 @@ data Finding = Finding
   , seller :: Maybe Text
   , image :: Maybe Text
   , points :: Maybe Int
+  , -- | ポイントの値の出どころ（「ログインなしの表示（参考）」など）
+    pointsNote :: Maybe Text
   , condition :: Maybe Text
   , -- | 購入の入口（カートや購入のボタン）。押さない
     buy :: Maybe BuyEntry
@@ -124,6 +126,7 @@ entry confirmation fromPage usedSearch o =
     , seller = o.seller.value
     , image = o.image.value
     , points = o.points.value
+    , pointsNote = o.points.value *> o.points.note
     , condition = o.condition.value
     , buy = o.buy.value
     , keys = o.keys

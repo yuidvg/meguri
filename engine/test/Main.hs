@@ -21,6 +21,7 @@ import Meguri.Confirm
 import Meguri.Extract.Html (parse)
 import Meguri.Extract.Microdata (itemprop)
 import Meguri.Extract.Price
+import Meguri.Fetch.Cookies (Cookies (..), appliesTo, cookiesFrom, noCookies, sentTo)
 import Meguri.Fetch.Encoding
 import Meguri.Fetch.Http (Fetched (..), PageClass (..), blockOf, blockSign, classify, newFetcher, cooldown, takeTurn)
 import Meguri.Item (extractItem)
@@ -63,6 +64,7 @@ main =
     testGroup
       "meguri"
       [ goldenTests
+      , cookieTests
       , priceTests
       , shippingTests
       , encodingTests
@@ -99,7 +101,7 @@ listGolden siteId file url status =
     html <- readFixture (toS siteId <> "/" <> file <> ".html")
     let def = fromMaybe (panic "カタログに無い") (lookupSite siteId)
         ex = fromMaybe (panic "一覧のアダプタが無い") (adapterFor def).listX
-        out = ex (ListCtx siteId "WH-1000XM5" Used url status stamp) (parse html) html
+        out = ex (ListCtx siteId "WH-1000XM5" Used url status stamp False) (parse html) html
     pure (pretty (object ["offers" .= out.offers, "zero" .= out.zero, "follow" .= out.follow]))
 
 -- | 個別ページの fixture → 記録（判定つき）
@@ -452,14 +454,14 @@ attemptTests =
         (bestEffort (chan "rakuten")).impersonate @?= (chan "rakuten").impersonate
     , testCase "汎用の一覧の読み取り：JSON-LD の ItemList と Product から、題に検索語を全部含むものだけを残す" $ do
         let ld = "<script type=\"application/ld+json\">{\"@type\":\"ItemList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"item\":{\"@type\":\"Product\",\"name\":\"SONY WH-1000XM5 ブラック\",\"url\":\"/item/1\",\"image\":\"/img/1.jpg\",\"offers\":{\"price\":\"32000\"}}},{\"@type\":\"ListItem\",\"item\":{\"@type\":\"Product\",\"name\":\"おすすめのスニーカー\",\"url\":\"/item/2\",\"offers\":{\"price\":\"5000\"}}}]}</script><script type=\"application/ld+json\">{\"@type\":\"Product\",\"name\":\"wh1000xm5 中古\",\"offers\":{\"price\":28000,\"url\":\"https://shop.example.test/item/3\"}}</script><script type=\"application/ld+json\">{\"@type\":\"Product\",\"name\":\"WH-1000XM5 の検索結果\",\"url\":\"https://shop.example.test/search?q=x\"}</script>"
-            ctx = ListCtx {siteId = "x", term = "WH-1000XM5", market = New, pageUrl = "https://shop.example.test/search?q=WH-1000XM5", httpStatus = 200, stamp}
+            ctx = ListCtx {siteId = "x", term = "WH-1000XM5", market = New, pageUrl = "https://shop.example.test/search?q=WH-1000XM5", httpStatus = 200, stamp, signedIn = False}
             out = Generic.listPage ctx (parse ld) ld
         map (.url) out.offers @?= ["https://shop.example.test/item/1", "https://shop.example.test/item/3"]
         map (\x -> x.priceIncl.value) out.offers @?= [Just (Yen 32000), Just (Yen 28000)]
         out.zero @?= False
     , testCase "汎用の一覧の読み取り：円でない価格は、円の額として入れない" $ do
         let ld = "<script type=\"application/ld+json\">{\"@type\":\"Product\",\"name\":\"WH-1000XM5\",\"url\":\"/itm/1\",\"offers\":{\"price\":\"248.00\",\"priceCurrency\":\"USD\"}}</script><script type=\"application/ld+json\">{\"@type\":\"Product\",\"name\":\"WH-1000XM5 B\",\"url\":\"/itm/2\",\"offers\":{\"price\":\"30000\",\"priceCurrency\":\"jpy\"}}</script>"
-            ctx = ListCtx {siteId = "x", term = "WH-1000XM5", market = New, pageUrl = "https://shop.example.test/sch?q=1", httpStatus = 200, stamp}
+            ctx = ListCtx {siteId = "x", term = "WH-1000XM5", market = New, pageUrl = "https://shop.example.test/sch?q=1", httpStatus = 200, stamp, signedIn = False}
             out = Generic.listPage ctx (parse ld) ld
         map (\x -> x.priceIncl.value) out.offers @?= [Nothing, Just (Yen 30000)]
     , testCase "404 は失敗。ただし、サイトが「該当なし」と返した 404 は 0件" $ do
@@ -535,7 +537,7 @@ widenTests =
         html <- readFixture "yahuoku/closedsearch-wide.html"
         let def = fromMaybe (panic "カタログに無い") (lookupSite "yahuoku")
             ex = fromMaybe (panic "一覧のアダプタが無い") (adapterFor def).listX
-            ctx = ListCtx "yahuoku" "NA-LX127C" Used "https://auctions.yahoo.co.jp/closedsearch/closedsearch?p=NA-LX127&n=100" 200 stamp
+            ctx = ListCtx "yahuoku" "NA-LX127C" Used "https://auctions.yahoo.co.jp/closedsearch/closedsearch?p=NA-LX127&n=100" 200 stamp False
             out = ex ctx (parse html) html
         length out.offers @?= 5
         map (.url) (filter (hasAll ["NA-LX127C"]) out.offers)
@@ -690,7 +692,7 @@ listOf siteId file url status = do
   html <- readFixture (toS siteId <> "/" <> file <> ".html")
   let def = fromMaybe (panic "カタログに無い") (lookupSite siteId)
       ex = fromMaybe (panic "一覧のアダプタが無い") (adapterFor def).listX
-  pure (ex (ListCtx siteId "WH-1000XM5" New url status stamp) (parse html) html)
+  pure (ex (ListCtx siteId "WH-1000XM5" New url status stamp False) (parse html) html)
 
 -- | 店やモールのページの読み取り
 storeTests :: TestTree
@@ -1043,3 +1045,44 @@ checkTests =
             new = [Health "b" "2026-11-21" "s2" "i2" False]
         map (\h -> (h.sid, h.day)) (merge new old) @?= [("b", "2026-11-21"), ("a", "2026-11-20")]
     ]
+
+cookieTests :: TestTree
+cookieTests =
+  testGroup
+    "Cookie のファイル"
+    [ testCase "Netscape の形を読む。注記の行・期限切れ・形の違う行は捨て、#HttpOnly_ の行は読む" $ do
+        let c = cookiesFrom now Nothing file
+        fmap (sort . (.domains)) c @?= Just ["shopping.yahoo.co.jp", "yahoo.co.jp"]
+    , testCase "ドメインが同じか、その下のホストにだけ当てはまる" $ do
+        let Just c = cookiesFrom now Nothing file
+        map (appliesTo c) ["yahoo.co.jp", "shopping.yahoo.co.jp", "STORE.shopping.yahoo.co.jp", "evilyahoo.co.jp", "yahoo.co.jp.example.test", "rakuten.co.jp", "co.jp"]
+          @?= [True, True, True, False, False, False, False]
+    , testCase "付くのは、ドメイン・下のホストにも付けるか・https だけか、の合う取得だけ" $ do
+        let Just c = cookiesFrom now Nothing file
+            to = sentTo now c
+        -- A・B は yahoo.co.jp とその下のホストに、https のときだけ。C は shopping.yahoo.co.jp そのものにだけ
+        fmap (sort . T.splitOn ";") (to "https://shopping.yahoo.co.jp/search?p=x") @?= Just ["A=v1", "B=v2", "C=v3"]
+        fmap (sort . T.splitOn ";") (to "https://store.shopping.yahoo.co.jp/x/y.html") @?= Just ["A=v1", "B=v2"]
+        to "http://shopping.yahoo.co.jp/search?p=x" @?= Just "C=v3"
+        to "http://store.shopping.yahoo.co.jp/" @?= Nothing
+        to "https://evilyahoo.co.jp/" @?= Nothing
+        to "https://search.rakuten.co.jp/search/mall/x/" @?= Nothing
+    , testCase "使える Cookie が無ければ、無いと返す" $ do
+        isNothing (cookiesFrom now Nothing "# Netscape HTTP Cookie File\nただの文\n") @?= True
+        appliesTo noCookies "yahoo.co.jp" @?= False
+    , testCase "ポイントの注記は、Cookie を付けて取ったかで変わる" $
+        (pointsNote False == pointsNote True) @?= False
+    ]
+ where
+  now = UTCTime (fromGregorian 2026 12 13) 0
+  -- 期限は秒。4102444800 は 2100 年、1000000000 は 2001 年、0 はブラウザを閉じるまで
+  file =
+    T.unlines
+      [ "# Netscape HTTP Cookie File"
+      , ".yahoo.co.jp\tTRUE\t/\tTRUE\t4102444800\tA\tv1"
+      , "#HttpOnly_.Yahoo.co.jp\tTRUE\t/\tTRUE\t0\tB\tv2"
+      , "shopping.yahoo.co.jp\tFALSE\t/\tFALSE\t4102444800\tC\tv3"
+      , ".rakuten.co.jp\tTRUE\t/\tTRUE\t1000000000\told\tv4"
+      , "形の違う行"
+      , ""
+      ]

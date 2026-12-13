@@ -1,7 +1,8 @@
 -- | meguri-web：meguri の Web 画面のサーバ
 module Main (main) where
 
-import Meguri.Fetch.Http (newFetcher)
+import Meguri.Fetch.Cookies (Cookies (..), readCookies)
+import Meguri.Fetch.Http (newFetcher, withCookies)
 import Meguri.Run (Paths (..), getPaths, purgeOld)
 import Meguri.Ship (parsePref)
 import Meguri.Web.Interpret (Interpreter (..), newInterpreter)
@@ -44,16 +45,23 @@ main = do
   paths <- getPaths
   purgeOld paths
   -- 実行の記録（取ったページ）は書かない
-  fetcher <- newFetcher paths.locksDir Nothing
+  cookies <- getCookies
+  fetcher <- maybe identity withCookies cookies <$> newFetcher paths.locksDir Nothing
   savedEnv <- lookupEnv "MEGURI_WEB_SAVED"
   savedDir <- maybe ((</> "saved") <$> getXdgDirectory XdgData "meguri") pure (o.saved <|> mfilter (not . null) savedEnv)
   shelf <- newShelf savedDir
   let settings = Warp.setHost (fromString (toS o.host)) (Warp.setPort o.port Warp.defaultSettings)
-  hPutStrLn stderr ("meguri-web: http://" <> o.host <> ":" <> show o.port <> "/ で待ち受ける（画面：" <> toS static <> "、文の解釈：" <> maybe "しない（OPENROUTER_API_KEY が無い）" (const interpreter.model) interpreter.key <> "、保存：" <> toS savedDir <> "）")
+  hPutStrLn stderr ("meguri-web: http://" <> o.host <> ":" <> show o.port <> "/ で待ち受ける（画面：" <> toS static <> "、文の解釈：" <> maybe "しない（OPENROUTER_API_KEY が無い）" (const interpreter.model) interpreter.key <> "、保存：" <> toS savedDir <> "、Cookie：" <> maybe "なし" (\c -> show (length c.domains) <> " ドメイン") cookies <> "）")
   Warp.runSettings settings (app Env {interpreter, fetcher, pref, static, shelf})
  where
   fail' :: Text -> IO a
   fail' msg = hPutStrLn stderr ("meguri-web: " <> msg) >> exitWith (ExitFailure 2)
+  -- ログインした状態で読むための Cookie のファイル（MEGURI_COOKIES）。値は出さない
+  getCookies =
+    lookupEnv "MEGURI_COOKIES" >>= \case
+      Nothing -> pure Nothing
+      Just "" -> pure Nothing
+      Just path -> readCookies path >>= either (\e -> fail' ("MEGURI_COOKIES：" <> e)) (pure . Just)
   getPref =
     lookupEnv "MEGURI_PREF" >>= \case
       Nothing -> pure Nothing
