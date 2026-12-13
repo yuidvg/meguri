@@ -818,14 +818,17 @@ entries =
           ]
       , checked = d1126
       }
-  , (site "komehyo" "KOMEHYO" Reuse [KUsed] BrowserNormal)
-      { searchUsed = Just "https://komehyo.jp/search/?q={q}"
+  , (site "komehyo" "KOMEHYO" Reuse [KUsed] Http)
+      { impersonate = True
+      , searchUsed = Just "https://komehyo.jp/search/?q={q}"
       , itemPatterns = ["^https://komehyo\\.jp/product/"]
       , hints =
-          [ "HTTP・ヘッドレスはエラーページに飛ばされるが、通常のブラウザなら開く。"
+          [ "Chrome の指紋（curl-impersonate）で、検索も個別ページも取れる（2026-12-13 に確かめた）。素の HTTP・ヘッドレスはエラーページに飛ばされる。"
+          , "一覧は ul.result-list の中のカード（a.p-link--card）。商品名・ランク・在庫店舗・「￥◯(税込)」を持つ。0件のページは、空の一覧と「商品が見つかりません。」。個別ページの読み方は無い（汎用の抽出では価格を読めない）。"
           , "個別 /product/{番号}/ で、税込価格・商品ランク・在庫店舗・付属品・カートが読める。"
           , "2026-11-21：画面ありの agent-browser（ログインなし）では、検索は開けたが、個別ページは「セッションが無効となっています」のエラーページになった。"
           ]
+      , checked = d1213
       }
   , (site "okoku" "買取王国" Reuse [KUsed] Http)
       { impersonate = True

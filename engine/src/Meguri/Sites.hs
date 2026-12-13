@@ -19,6 +19,7 @@ import Meguri.Site.Shopify qualified as Shopify
 import Meguri.Site.Jmty qualified as Jmty
 import Meguri.Site.Kakaku qualified as Kakaku
 import Meguri.Site.Askul qualified as Askul
+import Meguri.Site.Komehyo qualified as Komehyo
 import Meguri.Site.KsDenki qualified as KsDenki
 import Meguri.Site.Mbok qualified as Mbok
 import Meguri.Site.Tanomail qualified as Tanomail
@@ -50,6 +51,7 @@ adapterFor s = case s.adapter of
   "monotaro" -> Monotaro.adapter
   "nojima" -> Nojima.adapter
   "ksdenki" -> KsDenki.adapter
+  "komehyo" -> Komehyo.adapter
   "mbok" -> Mbok.adapter
   "askul" -> Askul.adapter
   "tanomail" -> Tanomail.adapter

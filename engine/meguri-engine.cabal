@@ -78,6 +78,7 @@ library
     Meguri.Site.Jmty
     Meguri.Site.Kakaku
     Meguri.Site.Askul
+    Meguri.Site.Komehyo
     Meguri.Site.KsDenki
     Meguri.Site.Tanomail
     Meguri.Site.Vivahome
