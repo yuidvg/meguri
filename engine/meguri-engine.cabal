@@ -89,6 +89,7 @@ library
     Meguri.Site.Store
     Meguri.Site.TreasureFactory
     Meguri.Site.YahooShopping
+    Meguri.Site.Yodobashi
     Meguri.Site.Yahuoku
     Meguri.Sites
     Meguri.Sites.Match

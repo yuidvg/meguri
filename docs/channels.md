@@ -60,6 +60,7 @@ meguri が HTTP で読む販路。「読み方」はカタログの段とアダ�
 | 販路 | id | 取り方 | 診断 |
 |---|---|---|---|
 | 価格.com | `kakaku` | Chrome の UA | 2026-12-05　検索：取得2件／個別：一部（足りない：送料・在庫・販売者・購入の入口）・汎用の抽出 |
+| ヨドバシ.com | `yodobashi` | Chrome の指紋 | 2026-12-05　ブラウザの段（HTTPでは当てない）／— |
 | ケーズデンキ | `ksdenki` | Chrome の指紋 | 2026-12-05　ブラウザの段（HTTPでは当てない）／— |
 | ゲオオンラインストア | `geo` | Chrome の指紋 | 2026-12-05　検索：取得40件／個別：停止中（自動確認の待ちページ（Akamai bm-verify。ブラウザで開くと自動で通過する）） |
 | 楽天ブックス | `rakuten-books` | Chrome の UA | 2026-12-05　ブラウザの段（HTTPでは当てない）／— |
@@ -331,13 +332,14 @@ meguri が HTTP で読む販路。「読み方」はカタログの段とアダ�
 
 ## 家電量販
 
-### ヨドバシ.com（通常のブラウザ要）
+### ヨドバシ.com（HTTP可）
 
-- id：`yodobashi`　扱う種類：新品　確かめた日：2026-11-20
+- id：`yodobashi`　扱う種類：新品　確かめた日：2026-12-13
 - 診断（2026-12-05）：ブラウザの段（HTTPでは当てない）／—
 - 検索：`https://www.yodobashi.com/?word={q}&sorttyp=SELL_PRICE_ASC&discontinued=false`
 - 個別ページのURLの形：`^https://www\.yodobashi\.com/product/[0-9]+`
-- ＊HTTP・ヘッドレスは HTTP/2 エラーで開かないが、通常のブラウザなら開く。
+- ＊Chrome の指紋（curl-impersonate）で読む（2026-12-13 に確かめた。素の HTTP・ヘッドレスは HTTP/2 エラーで開かない）。
+- ＊一覧は srcResultItem_block のカード（data-sku が商品番号）。価格は productPrice の「￥◯」で「税込」の文字は無い（表示価格は税込）。在庫は緑か赤の文字（在庫あり・在庫残少・お取り寄せ）。「店頭でのみ販売しています」のカードには価格が無い。0件のページは「の検索に一致する商品は見つかりませんでした」。
 - ＊個別 /product/{番号}/ で、価格・ポイント・配達料・在庫・カートが読める。画像は og:image にある。
 - ＊ページには、おすすめや閲覧履歴の枠が混ざる。主の商品の欄は、id が products_maintitle・js_scl_unitPrice・salesInfoTxt・js_deliveryPriceTD・js_m_submitRelated の要素。
 - ＊2026-11-21：画面ありの agent-browser（ログインなし）で開けた。ページには、配達先の地名が出る。

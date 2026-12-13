@@ -190,6 +190,8 @@ goldenTests =
     , listGolden "nojima" "search-zero" "https://online.nojima.co.jp/app/catalog/list/init?searchWord=ZZQQXX99" 404
     , listGolden "ksdenki" "search" "https://www.ksdenki.com/search?keyword=WH-1000XM5&sort=4" 200
     , listGolden "ksdenki" "search-zero" "https://www.ksdenki.com/search?keyword=QZX-99817K&sort=4" 200
+    , listGolden "yodobashi" "search" "https://www.yodobashi.com/?word=WH-1000XM5&sorttyp=SELL_PRICE_ASC&discontinued=false" 200
+    , listGolden "yodobashi" "search-zero" "https://www.yodobashi.com/?word=QZX-99817K&sorttyp=SELL_PRICE_ASC&discontinued=false" 200
     , listGolden "rakuten-books" "search" "https://books.rakuten.co.jp/search?sitem=%E3%83%8F%E3%83%AA%E3%83%BC%E3%83%9D%E3%83%83%E3%82%BF%E3%83%BC&s=4" 200
     , listGolden "rakuten-books" "search-related" "https://books.rakuten.co.jp/search?sitem=WH-1000XM5&s=4" 200
     , listGolden "rakuten-books" "search-zero" "https://books.rakuten.co.jp/search?sitem=QZX-99817K&s=4" 200
@@ -441,12 +443,12 @@ attemptTests =
         tierOf "geo" @?= HttpList
         wayOf (Lookup (chan "geo") "q" Used (Just "https://example.test/s") Nothing Nothing) @?= Go "https://example.test/s" "HTTP"
         -- 通常のブラウザが要ると確かめた販路・JS描画の販路・個別だけ HTTP の販路にも、取りに行く
-        tierOf "yodobashi" @?= BrowserNormal
+        tierOf "biccamera" @?= BrowserNormal
         listByHttp <$> [Http, HttpList, HttpItem, BrowserJs, BrowserNormal] @?= [True, True, False, False, False]
-        for_ ["yodobashi", "amazon", "mercari", "costco"] $ \sid ->
+        for_ ["biccamera", "amazon", "mercari", "costco"] $ \sid ->
           wayOf (job sid (Just "https://example.test/s")) @?= Go "https://example.test/s" trialMethod
         -- 検索URLが無ければ、取りに行かない
-        case wayOf (job "yodobashi" Nothing) of
+        case wayOf (job "biccamera" Nothing) of
           Leave (NeedsBrowser _) "通常のブラウザで開く" -> pure ()
           other -> assertFailure (show other)
         case wayOf (job "keepa" Nothing) of
@@ -459,7 +461,7 @@ attemptTests =
             other -> assertFailure (show other)
     , testCase "「通常のブラウザが要る」と確かめた販路には、ブラウザと同じ指紋で当たる" $ do
         let chan sid = fromMaybe (panic sid) (lookupSite sid)
-        (bestEffort (chan "yodobashi")).impersonate @?= True
+        (bestEffort (chan "biccamera")).impersonate @?= True
         (bestEffort (chan "rakuten")).impersonate @?= (chan "rakuten").impersonate
     , testCase "汎用の一覧の読み取り：JSON-LD の ItemList と Product から、題に検索語を全部含むものだけを残す" $ do
         let ld = "<script type=\"application/ld+json\">{\"@type\":\"ItemList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"item\":{\"@type\":\"Product\",\"name\":\"SONY WH-1000XM5 ブラック\",\"url\":\"/item/1\",\"image\":\"/img/1.jpg\",\"offers\":{\"price\":\"32000\"}}},{\"@type\":\"ListItem\",\"item\":{\"@type\":\"Product\",\"name\":\"おすすめのスニーカー\",\"url\":\"/item/2\",\"offers\":{\"price\":\"5000\"}}}]}</script><script type=\"application/ld+json\">{\"@type\":\"Product\",\"name\":\"wh1000xm5 中古\",\"offers\":{\"price\":28000,\"url\":\"https://shop.example.test/item/3\"}}</script><script type=\"application/ld+json\">{\"@type\":\"Product\",\"name\":\"WH-1000XM5 の検索結果\",\"url\":\"https://shop.example.test/search?q=x\"}</script>"

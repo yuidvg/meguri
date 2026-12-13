@@ -26,6 +26,7 @@ import Meguri.Site.Rakuten qualified as Rakuten
 import Meguri.Site.RakutenBooks qualified as RakutenBooks
 import Meguri.Site.TreasureFactory qualified as TreasureFactory
 import Meguri.Site.YahooShopping qualified as YahooShopping
+import Meguri.Site.Yodobashi qualified as Yodobashi
 import Meguri.Site.Yahuoku qualified as Yahuoku
 import Protolude
 import Meguri.Sites.Match (matchesItem)
@@ -45,6 +46,7 @@ adapterFor s = case s.adapter of
   "monotaro" -> Monotaro.adapter
   "nojima" -> Nojima.adapter
   "ksdenki" -> KsDenki.adapter
+  "yodobashi" -> Yodobashi.adapter
   "rakuten-books" -> RakutenBooks.adapter
   "geo" -> Geo.adapter
   "digimart" -> Digimart.adapter

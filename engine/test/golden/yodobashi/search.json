@@ -1,0 +1,1025 @@
+{
+    "follow": [],
+    "offers": [
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://image.yodobashi.com/product/100/000/001/008/725/456/100000001008725456_10205.jpg"
+            },
+            "keys": {
+                "jan": null,
+                "model": null,
+                "sharedStockId": null,
+                "siteItemId": "100000001008725456"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "ソニー(海外仕様) ワイヤレスノイズキャンセリングステレオヘッドセット スモーキーピンク 海外仕様 WH-1000XM5 P E"
+            },
+            "points": {
+                "note": "ポイントの表示なし／ログインなしの表示（参考）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": "一覧に価格なし（店頭でのみ販売）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "seller": {
+                "note": "直販（販売者は店そのもの）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "ヨドバシ.com"
+            },
+            "shipping": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "site": "yodobashi",
+            "stock": {
+                "note": "店頭でのみ販売（通販では買えない）",
+                "raw": "店頭でのみ販売しています",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": {
+                    "tag": "OutOfStock"
+                }
+            },
+            "url": "https://www.yodobashi.com/product/100000001008725456/"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://image.yodobashi.com/product/100/000/001/009/711/544/100000001009711544_10205.jpg"
+            },
+            "keys": {
+                "jan": null,
+                "model": null,
+                "sharedStockId": null,
+                "siteItemId": "100000001009711544"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "ソニー(海外仕様) ワイヤレスノイズキャンセリングステレオヘッドセット サンドピンク 海外仕様 WH-1000XM6 P E"
+            },
+            "points": {
+                "note": "ポイントの表示なし／ログインなしの表示（参考）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": "一覧に価格なし（店頭でのみ販売）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "seller": {
+                "note": "直販（販売者は店そのもの）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "ヨドバシ.com"
+            },
+            "shipping": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "site": "yodobashi",
+            "stock": {
+                "note": "店頭でのみ販売（通販では買えない）",
+                "raw": "店頭でのみ販売しています",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": {
+                    "tag": "OutOfStock"
+                }
+            },
+            "url": "https://www.yodobashi.com/product/100000001009711544/"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://image.yodobashi.com/product/100/000/086/601/638/311/100000086601638311_10205.jpg"
+            },
+            "keys": {
+                "jan": null,
+                "model": null,
+                "sharedStockId": null,
+                "siteItemId": "100000086601638311"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "プレミアムヘッドホンガイドマガジン vol.18（音元出版） [電子書籍]"
+            },
+            "points": {
+                "note": "ログインなしの表示（参考）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 100
+            },
+            "priceExcl": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": "一覧に「税込」の表示は無い。ヨドバシ.com の表示価格は税込（2026-12-13 に確かめたサイトの決まり）",
+                "raw": "￥500",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 500
+            },
+            "seller": {
+                "note": "直販（販売者は店そのもの）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "ヨドバシ.com"
+            },
+            "shipping": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "site": "yodobashi",
+            "stock": {
+                "note": "在庫の表示を解釈できなかった",
+                "raw": "すぐ読めます",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "url": "https://www.yodobashi.com/product/100000086601638311/"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://image.yodobashi.com/product/100/000/086/601/161/960/100000086601161960_10205.jpg"
+            },
+            "keys": {
+                "jan": null,
+                "model": null,
+                "sharedStockId": null,
+                "siteItemId": "100000086601161960"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "日経トレンディ 2020年11月号（日経BP社） [電子書籍]"
+            },
+            "points": {
+                "note": "ログインなしの表示（参考）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 138
+            },
+            "priceExcl": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": "一覧に「税込」の表示は無い。ヨドバシ.com の表示価格は税込（2026-12-13 に確かめたサイトの決まり）",
+                "raw": "￥689",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 689
+            },
+            "seller": {
+                "note": "直販（販売者は店そのもの）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "ヨドバシ.com"
+            },
+            "shipping": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "site": "yodobashi",
+            "stock": {
+                "note": "在庫の表示を解釈できなかった",
+                "raw": "すぐ読めます",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "url": "https://www.yodobashi.com/product/100000086601161960/"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://image.yodobashi.com/product/100/000/001/008/036/911/100000001008036911_10205.jpg"
+            },
+            "keys": {
+                "jan": null,
+                "model": null,
+                "sharedStockId": null,
+                "siteItemId": "100000001008036911"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "musashino LABEL ムサシノレーベル WF-1000XM5用 シリコンカバー WH CP-WF10XM5C1/W"
+            },
+            "points": {
+                "note": "ログインなしの表示（参考）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 118
+            },
+            "priceExcl": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": "一覧に「税込」の表示は無い。ヨドバシ.com の表示価格は税込（2026-12-13 に確かめたサイトの決まり）",
+                "raw": "￥1,180",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 1180
+            },
+            "seller": {
+                "note": "直販（販売者は店そのもの）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "ヨドバシ.com"
+            },
+            "shipping": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "site": "yodobashi",
+            "stock": {
+                "note": null,
+                "raw": "在庫残少 ご注文はお早めに！",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": {
+                    "tag": "InStock"
+                }
+            },
+            "url": "https://www.yodobashi.com/product/100000001008036911/"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://image.yodobashi.com/product/100/000/001/008/050/064/100000001008050064_10205.jpg"
+            },
+            "keys": {
+                "jan": null,
+                "model": null,
+                "sharedStockId": null,
+                "siteItemId": "100000001008050064"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "UI ソニー WF-1000XM5用 シリコンケース ホワイト UI-1000XM5-WH"
+            },
+            "points": {
+                "note": "ログインなしの表示（参考）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 158
+            },
+            "priceExcl": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": "一覧に「税込」の表示は無い。ヨドバシ.com の表示価格は税込（2026-12-13 に確かめたサイトの決まり）",
+                "raw": "￥1,580",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 1580
+            },
+            "seller": {
+                "note": "直販（販売者は店そのもの）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "ヨドバシ.com"
+            },
+            "shipping": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "site": "yodobashi",
+            "stock": {
+                "note": null,
+                "raw": "在庫残少 ご注文はお早めに！",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": {
+                    "tag": "InStock"
+                }
+            },
+            "url": "https://www.yodobashi.com/product/100000001008050064/"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://image.yodobashi.com/product/100/000/001/009/508/548/100000001009508548_10205.jpg"
+            },
+            "keys": {
+                "jan": null,
+                "model": null,
+                "sharedStockId": null,
+                "siteItemId": "100000001009508548"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "ソニー SONY WH-1000XM5用 イヤーパッド（左側 1個） プラチナシルバー ZZ-WHXM5 EAR LS"
+            },
+            "points": {
+                "note": "ログインなしの表示（参考）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 220
+            },
+            "priceExcl": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": "一覧に「税込」の表示は無い。ヨドバシ.com の表示価格は税込（2026-12-13 に確かめたサイトの決まり）",
+                "raw": "￥2,200",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 2200
+            },
+            "seller": {
+                "note": "直販（販売者は店そのもの）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "ヨドバシ.com"
+            },
+            "shipping": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "site": "yodobashi",
+            "stock": {
+                "note": null,
+                "raw": "お取り寄せ",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": {
+                    "tag": "Backorder"
+                }
+            },
+            "url": "https://www.yodobashi.com/product/100000001009508548/"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://image.yodobashi.com/product/100/000/001/009/508/549/100000001009508549_10205.jpg"
+            },
+            "keys": {
+                "jan": null,
+                "model": null,
+                "sharedStockId": null,
+                "siteItemId": "100000001009508549"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "ソニー SONY WH-1000XM5用 イヤーパッド（右側 1個） プラチナシルバー ZZ-WHXM5 EAR RS"
+            },
+            "points": {
+                "note": "ログインなしの表示（参考）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 220
+            },
+            "priceExcl": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": "一覧に「税込」の表示は無い。ヨドバシ.com の表示価格は税込（2026-12-13 に確かめたサイトの決まり）",
+                "raw": "￥2,200",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 2200
+            },
+            "seller": {
+                "note": "直販（販売者は店そのもの）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "ヨドバシ.com"
+            },
+            "shipping": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "site": "yodobashi",
+            "stock": {
+                "note": null,
+                "raw": "お取り寄せ",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": {
+                    "tag": "Backorder"
+                }
+            },
+            "url": "https://www.yodobashi.com/product/100000001009508549/"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://image.yodobashi.com/product/100/000/001/010/159/363/100000001010159363_10205_001.jpg"
+            },
+            "keys": {
+                "jan": null,
+                "model": null,
+                "sharedStockId": null,
+                "siteItemId": "100000001010159363"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "ソニー SONY ワイヤレスステレオヘッドセット Bluetooth対応 充電式 クイック充電対応 ハンズフリー通話対応 2台マルチポイント接続対応 ブラック WH-CH530 B"
+            },
+            "points": {
+                "note": "ログインなしの表示（参考）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 608
+            },
+            "priceExcl": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": "一覧に「税込」の表示は無い。ヨドバシ.com の表示価格は税込（2026-12-13 に確かめたサイトの決まり）",
+                "raw": "￥6,080",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 6080
+            },
+            "seller": {
+                "note": "直販（販売者は店そのもの）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "ヨドバシ.com"
+            },
+            "shipping": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "site": "yodobashi",
+            "stock": {
+                "note": null,
+                "raw": "在庫あり",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": {
+                    "tag": "InStock"
+                }
+            },
+            "url": "https://www.yodobashi.com/product/100000001010159363/"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://image.yodobashi.com/product/100/000/001/010/159/366/100000001010159366_10205_001.jpg"
+            },
+            "keys": {
+                "jan": null,
+                "model": null,
+                "sharedStockId": null,
+                "siteItemId": "100000001010159366"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "ソニー SONY ワイヤレスステレオヘッドセット Bluetooth対応 充電式 クイック充電対応 ハンズフリー通話対応 2台マルチポイント接続対応 コーラル WH-CH530 R"
+            },
+            "points": {
+                "note": "ログインなしの表示（参考）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 608
+            },
+            "priceExcl": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": "一覧に「税込」の表示は無い。ヨドバシ.com の表示価格は税込（2026-12-13 に確かめたサイトの決まり）",
+                "raw": "￥6,080",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 6080
+            },
+            "seller": {
+                "note": "直販（販売者は店そのもの）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "ヨドバシ.com"
+            },
+            "shipping": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "site": "yodobashi",
+            "stock": {
+                "note": null,
+                "raw": "在庫あり",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": {
+                    "tag": "InStock"
+                }
+            },
+            "url": "https://www.yodobashi.com/product/100000001010159366/"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://image.yodobashi.com/product/100/000/001/007/090/036/100000001007090036_10205_001.jpg"
+            },
+            "keys": {
+                "jan": null,
+                "model": null,
+                "sharedStockId": null,
+                "siteItemId": "100000001007090036"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "ソニー SONY ワイヤレスノイズキャンセリングステレオヘッドセット プラチナシルバー WH-1000XM5 S"
+            },
+            "points": {
+                "note": "ログインなしの表示（参考）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 4089
+            },
+            "priceExcl": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": "一覧に「税込」の表示は無い。ヨドバシ.com の表示価格は税込（2026-12-13 に確かめたサイトの決まり）",
+                "raw": "￥40,890",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 40890
+            },
+            "seller": {
+                "note": "直販（販売者は店そのもの）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "ヨドバシ.com"
+            },
+            "shipping": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "site": "yodobashi",
+            "stock": {
+                "note": null,
+                "raw": "在庫残少 ご注文はお早めに！",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": {
+                    "tag": "InStock"
+                }
+            },
+            "url": "https://www.yodobashi.com/product/100000001007090036/"
+        }
+    ],
+    "zero": false
+}

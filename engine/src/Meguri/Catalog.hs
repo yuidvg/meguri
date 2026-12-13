@@ -446,15 +446,18 @@ entries =
           ]
       }
   , -- 家電量販 ---------------------------------------------------------------
-    (site "yodobashi" "ヨドバシ.com" Electronics [KNew] BrowserNormal)
-      { searchNew = Just "https://www.yodobashi.com/?word={q}&sorttyp=SELL_PRICE_ASC&discontinued=false"
+    (site "yodobashi" "ヨドバシ.com" Electronics [KNew] Http)
+      { impersonate = True
+      , searchNew = Just "https://www.yodobashi.com/?word={q}&sorttyp=SELL_PRICE_ASC&discontinued=false"
       , itemPatterns = ["^https://www\\.yodobashi\\.com/product/[0-9]+"]
       , hints =
-          [ "HTTP・ヘッドレスは HTTP/2 エラーで開かないが、通常のブラウザなら開く。"
+          [ "Chrome の指紋（curl-impersonate）で読む（2026-12-13 に確かめた。素の HTTP・ヘッドレスは HTTP/2 エラーで開かない）。"
+          , "一覧は srcResultItem_block のカード（data-sku が商品番号）。価格は productPrice の「￥◯」で「税込」の文字は無い（表示価格は税込）。在庫は緑か赤の文字（在庫あり・在庫残少・お取り寄せ）。「店頭でのみ販売しています」のカードには価格が無い。0件のページは「の検索に一致する商品は見つかりませんでした」。"
           , "個別 /product/{番号}/ で、価格・ポイント・配達料・在庫・カートが読める。画像は og:image にある。"
           , "ページには、おすすめや閲覧履歴の枠が混ざる。主の商品の欄は、id が products_maintitle・js_scl_unitPrice・salesInfoTxt・js_deliveryPriceTD・js_m_submitRelated の要素。"
           , "2026-11-21：画面ありの agent-browser（ログインなし）で開けた。ページには、配達先の地名が出る。"
           ]
+      , checked = d1213
       }
   , (site "biccamera" "ビックカメラ.com" Electronics [KNew] BrowserNormal)
       { enc = ShiftJis
