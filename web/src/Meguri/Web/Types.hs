@@ -103,6 +103,8 @@ data Finding = Finding
   , siteName :: Text
   , -- | 販路の区分（大手モール・リユース店 など）
     category :: Text
+  , -- | 販路のアイコン（そのサイトの favicon）。https の、公開のホストのものだけ
+    icon :: Maybe Text
   , name :: Maybe Text
   , -- | 画像。https の、公開のホストのものだけ
     image :: Maybe Text
@@ -164,6 +166,8 @@ data Coverage = Coverage
   { site :: Text
   , siteName :: Text
   , category :: Text
+  , -- | 販路のアイコン（そのサイトの favicon）
+    icon :: Maybe Text
   , term :: Text
   , market :: Market
   , status :: StatusKind

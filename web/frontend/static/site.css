@@ -72,3 +72,109 @@ img {
 .card {
   transition: border-color 150ms cubic-bezier(0.16, 1, 0.3, 1);
 }
+
+/* フォーカスの枠は、キーボードで動かしたときだけ出す（クリックでは出さない） */
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid #1d4fd7;
+  outline-offset: 2px;
+}
+
+input:focus-visible,
+textarea:focus-visible {
+  outline-offset: 0;
+}
+
+/* 探しているあいだの道のり（View.Journey） */
+.site-icon {
+  display: block;
+  width: 16px;
+  height: 16px;
+  border-radius: 3px;
+  object-fit: contain;
+}
+
+/* 進んでいるが、数の分からない1歩 */
+.journey-busy {
+  background: linear-gradient(90deg, #e2e5eb 0%, #1d4fd7 50%, #e2e5eb 100%);
+  background-size: 200% 100%;
+  animation: journey-busy 1.4s linear infinite;
+}
+
+@keyframes journey-busy {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
+.journey-fill {
+  transition: flex-grow 500ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* 売り物が届いた販路が、欄に入ってくる */
+.gather-in {
+  animation: gather-in 460ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes gather-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.94);
+    filter: blur(3px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+/* 集まった数が増えた。同じ動きを2つの名前で持ち、入れ替えてやり直させる */
+.tick-a {
+  animation: tick-a 380ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tick-b {
+  animation: tick-b 380ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes tick-a {
+  from {
+    transform: translateY(6px);
+    color: #1d4fd7;
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes tick-b {
+  from {
+    transform: translateY(6px);
+    color: #1d4fd7;
+  }
+  to {
+    transform: none;
+  }
+}
+
+/* まだ探している販路 */
+.gather-wait {
+  animation: gather-wait 1.8s ease-in-out infinite;
+}
+
+@keyframes gather-wait {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}

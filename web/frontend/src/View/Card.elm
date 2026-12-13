@@ -185,7 +185,7 @@ earned x =
                             ++ Format.yen (n - p)
                             ++ "（"
                             ++ Format.grouped p
-                            ++ " pt"
+                            ++ "pt"
                             ++ (if x.pointsSignedIn then
                                     ""
 
@@ -242,7 +242,7 @@ checking x =
             line Theme.muted none "一覧の値"
 
         Api.Unread ->
-            line Theme.muted none ("購入ページを読めなかった" ++ note)
+            line Theme.muted none ("購入ページは読めず" ++ note)
 
 
 {-| まだ1件も届いていないあいだの骨組み

@@ -17,6 +17,7 @@ import Data.Set qualified as Set
 import Data.Text qualified as T
 import Meguri.Arrange qualified as A
 import Meguri.Catalog (Channel (..), categoryName, lookupSite)
+import Meguri.Fetch.Http (hostOf)
 import Meguri.List (Lookup (..))
 import Meguri.Read qualified as R
 import Meguri.Render (linksOf, shippingShort, statusShort, stockShort)
@@ -49,6 +50,7 @@ pending l =
     { site = l.channel.sid
     , siteName = l.channel.label
     , category = categoryName l.channel.category
+    , icon = siteIcon l.channel
     , term = l.term
     , market = market l.market
     , status = Pending
@@ -106,6 +108,7 @@ finding waiting unread f
           , site = f.site
           , siteName = maybe f.site (.label) channel
           , category = maybe "" (\c -> categoryName c.category) channel
+          , icon = (channel >>= siteIcon) <|> iconAt f.url
           , name = f.name
           , image = f.image >>= safeImage
           , payable = E.unYen <$> f.payable
@@ -146,12 +149,23 @@ finding waiting unread f
 safeImage :: Text -> Maybe Text
 safeImage u = if "https://" `T.isPrefixOf` u && publicUrl u then Just u else Nothing
 
+-- | 販路のアイコン：そのサイトの入口（無ければ検索のURL）のホストの favicon。
+-- 利用者のブラウザが取りに行くので、画像と同じ決まり（https・公開のホスト）でふるう
+siteIcon :: Channel -> Maybe Text
+siteIcon c = (c.home <|> c.searchNew <|> c.searchUsed) >>= iconAt
+
+iconAt :: Text -> Maybe Text
+iconAt u = case hostOf u of
+  "" -> Nothing
+  h -> safeImage ("https://" <> h <> "/favicon.ico")
+
 coverage :: E.Coverage -> Coverage
 coverage c =
   Coverage
     { site = c.site
     , siteName = maybe c.site (.label) channel
     , category = maybe "" (\x -> categoryName x.category) channel
+    , icon = channel >>= siteIcon
     , term = c.term
     , market = market c.market
     , status

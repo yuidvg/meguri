@@ -97,6 +97,10 @@ type alias Model =
       shown : Int
     , filtersOpen : Bool
     , reachOpen : Bool
+    , -- 売り物が届いた販路（id）。届いた順
+      arrived : List String
+    , -- アイコンを読めなかった販路（id）。頭文字で代える
+      iconless : Set String
     , -- スマートフィルター（探している物そのものでない出品を外す）をかけるか。次に探すときから効く
       smart : Bool
     }
@@ -112,6 +116,7 @@ type Msg
     | ExampleChosen String
     | GotPlan String (Result Http.Error Interpretation)
     | GotEvents (List Value)
+    | IconFailed String
     | StreamClosed (Maybe String)
     | ConclusionAsked
     | GotConclusion String (Result Http.Error Conclusion)

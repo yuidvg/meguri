@@ -133,13 +133,13 @@ tidy req =
     { asked = T.take 300 req.asked
     , interpretation = req.interpretation
     , findings
-    , coverage = [(c :: Coverage) {links = filter publicUrl c.links} | c <- req.coverage]
+    , coverage = [(c :: Coverage) {links = filter publicUrl c.links, icon = c.icon >>= safeImage} | c <- req.coverage]
     , tally = req.tally
     , conclusion = pointed <$> req.conclusion
     }
  where
   findings =
-    [ (f :: Finding) {image = f.image >>= safeImage, duplicates = filter publicUrl f.duplicates}
+    [ (f :: Finding) {image = f.image >>= safeImage, icon = f.icon >>= safeImage, duplicates = filter publicUrl f.duplicates}
     | f <- take mostFindings req.findings
     , publicUrl f.url
     ]

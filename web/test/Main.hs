@@ -160,6 +160,7 @@ finding url name =
     , endsAt = Nothing
     , duplicates = []
     , notes = []
+    , icon = Nothing
     , points = Nothing
     , pointsSignedIn = False
     , at = "2026-12-13T20:00:00+09:00"
@@ -202,7 +203,7 @@ saveReq findings =
     { asked = "XM5 中古"
     , interpretation = Interpretation {plan = plan0, by = Just "m", note = Nothing}
     , findings
-    , coverage = [Coverage {site = "x", siteName = "店", category = "", term = "XM5", market = Used, status = Blocked, statusText = "ブロック：HTTP 403", found = 0, links = ["https://a.test/s", "http://localhost/s", "javascript:alert(1)"]}]
+    , coverage = [Coverage {site = "x", siteName = "店", category = "", icon = Nothing, term = "XM5", market = Used, status = Blocked, statusText = "ブロック：HTTP 403", found = 0, links = ["https://a.test/s", "http://localhost/s", "javascript:alert(1)"]}]
     , tally = Nothing
     , conclusion = Just Conclusion {paragraphs = [[Say "本命は ", Mention "https://a.test/1", Say " と ", Mention "https://gone.test/9"]], by = Just "m", note = Nothing}
     }

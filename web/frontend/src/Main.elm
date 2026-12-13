@@ -33,6 +33,7 @@ import Url.Parser.Query
 import View.Card as Card
 import View.Conclusion as Conclusion
 import View.Filters as Filters
+import View.Journey as Journey
 import View.Reach as Reach
 import View.Saved as Saved
 
@@ -49,12 +50,11 @@ main =
         }
 
 
+{-| フォーカスの枠は、ブラウザの側（site.css の :focus-visible）で出す。キーボードで動かしたときだけ出る
+-}
 focus : FocusStyle
 focus =
-    { borderColor = Just Theme.accent
-    , backgroundColor = Nothing
-    , shadow = Just { color = Theme.accentSoft, offset = ( 0, 0 ), blur = 0, size = 3 }
-    }
+    { borderColor = Nothing, backgroundColor = Nothing, shadow = Nothing }
 
 
 title : Model -> String
@@ -97,6 +97,8 @@ init flags url key =
             , shown = Model.pageSize
             , filtersOpen = False
             , reachOpen = False
+            , arrived = []
+            , iconless = Set.empty
             , smart = True
             }
     in
@@ -165,6 +167,7 @@ cleared model =
         , filters = Model.defaultFilters
         , shown = Model.pageSize
         , reachOpen = False
+        , arrived = []
     }
 
 
@@ -450,6 +453,9 @@ update msg model =
                 Err e ->
                     ( { model | forgetting = Nothing, savedProblem = Just ("消せなかった（" ++ httpProblem e ++ "）") }, Cmd.none )
 
+        IconFailed site ->
+            ( { model | iconless = Set.insert site model.iconless }, Cmd.none )
+
         StopPressed ->
             ( { model | phase = Halted }, Ports.searchCancel () )
 
@@ -588,6 +594,17 @@ event ev model =
                     List.foldl (\x -> Dict.insert x.url x) (List.foldl Dict.remove model.findings c.remove) c.upsert
                 , coverage = covered c.coverage
                 , tally = Just c.tally
+                , arrived =
+                    List.foldl
+                        (\x seen ->
+                            if List.member x.site seen then
+                                seen
+
+                            else
+                                seen ++ [ x.site ]
+                        )
+                        model.arrived
+                        c.upsert
             }
 
         Api.EvFinished t ->
@@ -673,7 +690,7 @@ header model =
                 { onChange = SmartToggled
                 , icon = Filters.box
                 , checked = model.smart
-                , label = Input.labelRight [] (text "スマートフィルター（探している物そのものでない出品を外す）")
+                , label = Input.labelRight [ width fill ] (paragraph [ spacing 4 ] [ text "スマートフィルター（探している物そのものでない出品を外す）" ])
                 }
 
         box =
@@ -792,6 +809,7 @@ results model =
     in
     column [ width (maximum 1560 fill), centerX, paddingXY pad 14, spacing Theme.gap.md ]
         [ planLine model
+        , Journey.view model
         , Saved.banner model
         , Conclusion.view model
         , if narrow then
@@ -812,9 +830,6 @@ planLine model =
     case model.interpretation of
         Nothing ->
             case model.phase of
-                Reading ->
-                    el [ Font.size Theme.size.sm, Font.color Theme.ink2, height (px 26) ] (el [ centerY ] (text "文を読んでいる…"))
-
                 Opening _ ->
                     el [ Font.size Theme.size.sm, Font.color Theme.ink2, height (px 26) ] (el [ centerY ] (text "保存した結果を開いている…"))
 
@@ -879,92 +894,66 @@ conditions p =
         ++ List.map (\w -> "名前に「" ++ w ++ "」を含まない") p.lacks
 
 
-{-| 件数・進み具合・並べ替え
+{-| 件数と、絞り込み・保存・並べ替え。進み具合は、上の道のり（View.Journey）に出す
 -}
 status : Model -> Int -> Element Msg
 status model count =
     let
+        narrow =
+            Model.isNarrow model
+
         total =
             Dict.size model.findings
 
-        p =
-            Reach.progress model
-
-        pages =
-            case model.tally of
-                Just t ->
-                    if t.toRead > 0 then
-                        "・購入ページ " ++ String.fromInt t.readDone ++ "/" ++ String.fromInt t.toRead
-
-                    else
-                        ""
-
-                Nothing ->
-                    ""
-
         counted =
-            String.fromInt count
-                ++ " 件"
-                ++ (if count < total then
-                        "（全 " ++ String.fromInt total ++ " 件から絞り込み）"
+            row [ spacing 8, Theme.numbers ]
+                [ el [ Font.medium ] (text (String.fromInt count ++ " 件"))
+                , if count < total then
+                    el [ Font.color Theme.ink2 ] (text ("全 " ++ String.fromInt total ++ " 件から絞り込み"))
 
-                    else
-                        ""
-                   )
-
-        left =
-            case model.phase of
-                Looking ->
-                    wrappedRow [ spacing 12 ]
-                        [ el [ Font.medium ] (text counted)
-                        , el [ Font.color Theme.ink2 ] (text ("探している：販路の検索 " ++ String.fromInt p.done ++ "/" ++ String.fromInt p.total ++ pages))
-                        , quiet "止める" StopPressed
-                        ]
-
-                Reading ->
+                  else
                     none
+                , if model.phase == Halted then
+                    el [ Font.color Theme.ink2 ] (text "途中で止めた")
 
-                Opening _ ->
+                  else
                     none
+                ]
 
-                Complete ->
-                    el [ Font.medium ] (text counted)
+        filterButton =
+            Input.button (quietStyle ++ [ Font.color Theme.ink ])
+                { onPress = Just FiltersOpenToggled, label = row [ spacing 6 ] [ Icon.filter 14, text "絞り込み" ] }
 
-                Halted ->
-                    row [ spacing 12 ] [ el [ Font.medium ] (text counted), el [ Font.color Theme.ink2 ] (text "途中で止めた") ]
-
-                Broke _ ->
-                    el [ Font.medium ] (text counted)
-
-                Idle ->
-                    none
+        shown =
+            not (List.member model.phase [ Reading, Idle ]) && (model.phase /= Looking || total > 0)
     in
-    column [ width fill, spacing Theme.gap.sm ]
+    column [ width fill, spacing Theme.gap.sm, Font.size Theme.size.sm ]
         [ case model.phase of
             Broke why ->
-                row [ width fill, spacing 12, paddingXY 12 10, Background.color Theme.dangerSoft, Font.color Theme.danger, Border.rounded Theme.radius, Font.size Theme.size.sm ]
+                row [ width fill, spacing 12, paddingXY 12 10, Background.color Theme.dangerSoft, Font.color Theme.danger, Border.rounded Theme.radius ]
                     [ paragraph [ spacing 4 ] [ text why ], el [ alignRight ] (quiet "もう一度探す" Retried) ]
 
             _ ->
                 none
-        , wrappedRow [ width fill, spacing 12, Font.size Theme.size.sm, Theme.numbers ]
-            [ left
-            , row [ alignRight, spacing 8 ]
-                [ if Model.isNarrow model then
-                    Input.button (quietStyle ++ [ Font.color Theme.ink ])
-                        { onPress = Just FiltersOpenToggled, label = row [ spacing 6 ] [ Icon.filter 14, text "絞り込み" ] }
+        , if not shown then
+            none
 
-                  else
-                    none
-                , Saved.control model
-                , sortControl model.sort
+          else if narrow then
+            column [ width fill, spacing Theme.gap.sm ]
+                [ row [ width fill, spacing 12 ] [ counted, el [ alignRight ] (Saved.control model) ]
+                , row [ width fill, spacing 8 ] [ filterButton, el [ alignRight ] (sortControl True model.sort) ]
                 ]
-            ]
+
+          else
+            row [ width fill, spacing 12 ]
+                [ counted
+                , row [ alignRight, spacing 8 ] [ Saved.control model, sortControl False model.sort ]
+                ]
         ]
 
 
-sortControl : Sort -> Element Msg
-sortControl current =
+sortControl : Bool -> Sort -> Element Msg
+sortControl narrow current =
     let
         option s label =
             Input.button
@@ -989,7 +978,13 @@ sortControl current =
                 { onPress = Just (SortChosen s), label = text label }
     in
     row [ padding 2, spacing 2, Background.color Theme.panel, Border.rounded 7, Region.description "並べ替え" ]
-        [ option Cheapest "安い順", option Effective "実質の安い順", option Dearest "高い順" ]
+        [ option Cheapest "安い順", option Effective
+            (if narrow then
+                "実質"
+
+             else
+                "実質の安い順"
+            ), option Dearest "高い順" ]
 
 
 grid : Model -> Int -> List Api.Finding -> Element Msg

@@ -1,4 +1,4 @@
-module View.Reach exposing (progress, view)
+module View.Reach exposing (notTried, progress, view)
 
 {-| どこまで探したか：取りに行って読めなかった販路（この検索で返った結果と、自分で開くリンク）、
 取りに行けない販路、条件が外した数。

@@ -166,6 +166,7 @@ type alias Finding  =
    , site: String
    , siteName: String
    , category: String
+   , icon: (Maybe String)
    , name: (Maybe String)
    , image: (Maybe String)
    , payable: (Maybe Int)
@@ -195,6 +196,7 @@ jsonDecFinding =
    |> required "site" (Json.Decode.string)
    |> required "siteName" (Json.Decode.string)
    |> required "category" (Json.Decode.string)
+   |> fnullable "icon" (Json.Decode.string)
    |> fnullable "name" (Json.Decode.string)
    |> fnullable "image" (Json.Decode.string)
    |> fnullable "payable" (Json.Decode.int)
@@ -223,6 +225,7 @@ jsonEncFinding  val =
    , ("site", Json.Encode.string val.site)
    , ("siteName", Json.Encode.string val.siteName)
    , ("category", Json.Encode.string val.category)
+   , ("icon", (maybeEncode (Json.Encode.string)) val.icon)
    , ("name", (maybeEncode (Json.Encode.string)) val.name)
    , ("image", (maybeEncode (Json.Encode.string)) val.image)
    , ("payable", (maybeEncode (Json.Encode.int)) val.payable)
@@ -288,6 +291,7 @@ type alias Coverage  =
    { site: String
    , siteName: String
    , category: String
+   , icon: (Maybe String)
    , term: String
    , market: Market
    , status: StatusKind
@@ -302,6 +306,7 @@ jsonDecCoverage =
    |> required "site" (Json.Decode.string)
    |> required "siteName" (Json.Decode.string)
    |> required "category" (Json.Decode.string)
+   |> fnullable "icon" (Json.Decode.string)
    |> required "term" (Json.Decode.string)
    |> required "market" (jsonDecMarket)
    |> required "status" (jsonDecStatusKind)
@@ -315,6 +320,7 @@ jsonEncCoverage  val =
    [ ("site", Json.Encode.string val.site)
    , ("siteName", Json.Encode.string val.siteName)
    , ("category", Json.Encode.string val.category)
+   , ("icon", (maybeEncode (Json.Encode.string)) val.icon)
    , ("term", Json.Encode.string val.term)
    , ("market", jsonEncMarket val.market)
    , ("status", jsonEncStatusKind val.status)
