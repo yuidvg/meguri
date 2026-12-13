@@ -24,6 +24,9 @@ module Meguri.Web.Types
   , ConcludeReq (..)
   , Part (..)
   , Conclusion (..)
+  , SaveReq (..)
+  , SavedMeta (..)
+  , Saved (..)
   ) where
 
 import Elm.Derive (defaultOptions, deriveBoth)
@@ -254,6 +257,41 @@ data Conclusion = Conclusion
   }
   deriving stock (Eq, Show)
 
+-- | 保存する検索の結果。画面が、いま持っているものを渡す（サーバは検索の結果を持っていない）
+data SaveReq = SaveReq
+  { -- | 利用者が入れた文
+    asked :: Text
+  , interpretation :: Interpretation
+  , -- | 売り物の全部（絞り込みの前）
+    findings :: [Finding]
+  , coverage :: [Coverage]
+  , tally :: Maybe Tally
+  , -- | 結論。書いていなければ無い
+    conclusion :: Maybe Conclusion
+  }
+  deriving stock (Eq, Show)
+
+-- | 保存したものの見出し
+data SavedMeta = SavedMeta
+  { -- | 保存した時刻から作った番号（URL の ?saved= に入る）
+    id :: Text
+  , asked :: Text
+  , -- | 保存した時刻（JST）。額と在庫は、この時点のもの
+    savedAt :: Text
+  , -- | 売り物の数
+    count :: Int
+  , -- | いちばん安い額
+    cheapest :: Maybe Int
+  }
+  deriving stock (Eq, Show)
+
+-- | 保存したもの
+data Saved = Saved
+  { meta :: SavedMeta
+  , search :: SaveReq
+  }
+  deriving stock (Eq, Show)
+
 deriveBoth defaultOptions ''PlanReq
 deriveBoth defaultOptions ''MarketChoice
 deriveBoth defaultOptions ''Plan
@@ -273,3 +311,6 @@ deriveBoth defaultOptions ''SearchEvent
 deriveBoth defaultOptions ''ConcludeReq
 deriveBoth defaultOptions ''Part
 deriveBoth defaultOptions ''Conclusion
+deriveBoth defaultOptions ''SaveReq
+deriveBoth defaultOptions ''SavedMeta
+deriveBoth defaultOptions ''Saved

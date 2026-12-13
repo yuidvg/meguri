@@ -524,6 +524,87 @@ jsonEncConclusion  val =
    ]
 
 
+
+type alias SaveReq  =
+   { asked: String
+   , interpretation: Interpretation
+   , findings: (List Finding)
+   , coverage: (List Coverage)
+   , tally: (Maybe Tally)
+   , conclusion: (Maybe Conclusion)
+   }
+
+jsonDecSaveReq : Json.Decode.Decoder ( SaveReq )
+jsonDecSaveReq =
+   Json.Decode.succeed SaveReq
+   |> required "asked" (Json.Decode.string)
+   |> required "interpretation" (jsonDecInterpretation)
+   |> required "findings" (Json.Decode.list (jsonDecFinding))
+   |> required "coverage" (Json.Decode.list (jsonDecCoverage))
+   |> fnullable "tally" (jsonDecTally)
+   |> fnullable "conclusion" (jsonDecConclusion)
+
+jsonEncSaveReq : SaveReq -> Value
+jsonEncSaveReq  val =
+   Json.Encode.object
+   [ ("asked", Json.Encode.string val.asked)
+   , ("interpretation", jsonEncInterpretation val.interpretation)
+   , ("findings", (Json.Encode.list jsonEncFinding) val.findings)
+   , ("coverage", (Json.Encode.list jsonEncCoverage) val.coverage)
+   , ("tally", (maybeEncode (jsonEncTally)) val.tally)
+   , ("conclusion", (maybeEncode (jsonEncConclusion)) val.conclusion)
+   ]
+
+
+
+type alias SavedMeta  =
+   { id: String
+   , asked: String
+   , savedAt: String
+   , count: Int
+   , cheapest: (Maybe Int)
+   }
+
+jsonDecSavedMeta : Json.Decode.Decoder ( SavedMeta )
+jsonDecSavedMeta =
+   Json.Decode.succeed SavedMeta
+   |> required "id" (Json.Decode.string)
+   |> required "asked" (Json.Decode.string)
+   |> required "savedAt" (Json.Decode.string)
+   |> required "count" (Json.Decode.int)
+   |> fnullable "cheapest" (Json.Decode.int)
+
+jsonEncSavedMeta : SavedMeta -> Value
+jsonEncSavedMeta  val =
+   Json.Encode.object
+   [ ("id", Json.Encode.string val.id)
+   , ("asked", Json.Encode.string val.asked)
+   , ("savedAt", Json.Encode.string val.savedAt)
+   , ("count", Json.Encode.int val.count)
+   , ("cheapest", (maybeEncode (Json.Encode.int)) val.cheapest)
+   ]
+
+
+
+type alias Saved  =
+   { meta: SavedMeta
+   , search: SaveReq
+   }
+
+jsonDecSaved : Json.Decode.Decoder ( Saved )
+jsonDecSaved =
+   Json.Decode.succeed Saved
+   |> required "meta" (jsonDecSavedMeta)
+   |> required "search" (jsonDecSaveReq)
+
+jsonEncSaved : Saved -> Value
+jsonEncSaved  val =
+   Json.Encode.object
+   [ ("meta", jsonEncSavedMeta val.meta)
+   , ("search", jsonEncSaveReq val.search)
+   ]
+
+
 postApiPlan : PlanReq -> (Result Http.Error  (Interpretation)  -> msg) -> Cmd msg
 postApiPlan body toMsg =
     let
@@ -576,6 +657,124 @@ postApiConclude body toMsg =
                 Http.jsonBody (jsonEncConcludeReq body)
             , expect =
                 Http.expectJson toMsg jsonDecConclusion
+            , timeout =
+                Nothing
+            , tracker =
+                Nothing
+            }
+
+postApiSaved : SaveReq -> (Result Http.Error  (SavedMeta)  -> msg) -> Cmd msg
+postApiSaved body toMsg =
+    let
+        params =
+            List.filterMap identity
+            (List.concat
+                [])
+    in
+        Http.request
+            { method =
+                "POST"
+            , headers =
+                []
+            , url =
+                Url.Builder.crossOrigin ""
+                    [ "api"
+                    , "saved"
+                    ]
+                    params
+            , body =
+                Http.jsonBody (jsonEncSaveReq body)
+            , expect =
+                Http.expectJson toMsg jsonDecSavedMeta
+            , timeout =
+                Nothing
+            , tracker =
+                Nothing
+            }
+
+getApiSaved : (Result Http.Error  ((List SavedMeta))  -> msg) -> Cmd msg
+getApiSaved toMsg =
+    let
+        params =
+            List.filterMap identity
+            (List.concat
+                [])
+    in
+        Http.request
+            { method =
+                "GET"
+            , headers =
+                []
+            , url =
+                Url.Builder.crossOrigin ""
+                    [ "api"
+                    , "saved"
+                    ]
+                    params
+            , body =
+                Http.emptyBody
+            , expect =
+                Http.expectJson toMsg (Json.Decode.list (jsonDecSavedMeta))
+            , timeout =
+                Nothing
+            , tracker =
+                Nothing
+            }
+
+getApiSavedById : String -> (Result Http.Error  (Saved)  -> msg) -> Cmd msg
+getApiSavedById capture_id toMsg =
+    let
+        params =
+            List.filterMap identity
+            (List.concat
+                [])
+    in
+        Http.request
+            { method =
+                "GET"
+            , headers =
+                []
+            , url =
+                Url.Builder.crossOrigin ""
+                    [ "api"
+                    , "saved"
+                    , (capture_id)
+                    ]
+                    params
+            , body =
+                Http.emptyBody
+            , expect =
+                Http.expectJson toMsg jsonDecSaved
+            , timeout =
+                Nothing
+            , tracker =
+                Nothing
+            }
+
+deleteApiSavedById : String -> (Result Http.Error  ((List SavedMeta))  -> msg) -> Cmd msg
+deleteApiSavedById capture_id toMsg =
+    let
+        params =
+            List.filterMap identity
+            (List.concat
+                [])
+    in
+        Http.request
+            { method =
+                "DELETE"
+            , headers =
+                []
+            , url =
+                Url.Builder.crossOrigin ""
+                    [ "api"
+                    , "saved"
+                    , (capture_id)
+                    ]
+                    params
+            , body =
+                Http.emptyBody
+            , expect =
+                Http.expectJson toMsg (Json.Decode.list (jsonDecSavedMeta))
             , timeout =
                 Nothing
             , tracker =

@@ -21,9 +21,10 @@ import Format
 import Html.Events
 import Http
 import Json.Decode as Decode
-import Model exposing (Concluding(..), Model, Msg(..), Phase(..), Sort(..))
+import Model exposing (Concluding(..), Keeping(..), Model, Msg(..), Phase(..), Sort(..))
 import Ports
 import Set
+import UI.Button as Button exposing (quiet, quietStyle)
 import UI.Icon as Icon
 import UI.Theme as Theme
 import Url exposing (Url)
@@ -33,6 +34,7 @@ import View.Card as Card
 import View.Conclusion as Conclusion
 import View.Filters as Filters
 import View.Reach as Reach
+import View.Saved as Saved
 
 
 main : Program { width : Int, height : Int } Model Msg
@@ -60,6 +62,9 @@ title model =
     if model.asked == "" then
         "meguri"
 
+    else if model.opened /= Nothing then
+        model.asked ++ "（保存） - meguri"
+
     else
         model.asked ++ " - meguri"
 
@@ -82,6 +87,11 @@ init flags url key =
             , coverage = Dict.empty
             , tally = Nothing
             , conclusion = NotAsked
+            , keeping = NotKept
+            , opened = Nothing
+            , saved = []
+            , savedProblem = Nothing
+            , forgetting = Nothing
             , filters = Model.defaultFilters
             , sort = Cheapest
             , shown = Model.pageSize
@@ -89,48 +99,96 @@ init flags url key =
             , reachOpen = False
             }
     in
-    case asked url of
-        Just q ->
+    case route url of
+        Asked q ->
             start q model
 
-        Nothing ->
-            ( model, Cmd.none )
+        Opened id ->
+            open id model
+
+        Home ->
+            ( model, Api.getApiSaved GotSavedList )
 
 
-{-| URL の ?q= にある文
+{-| URL が指すもの：?q= の文で探す、?saved= の保存した結果を開く、どちらでもない（最初の画面）
 -}
-asked : Url -> Maybe String
-asked url =
-    Url.Parser.parse (Url.Parser.query (Url.Parser.Query.string "q")) { url | path = "" }
-        |> Maybe.andThen identity
-        |> Maybe.map String.trim
-        |> Maybe.andThen
-            (\q ->
-                if q == "" then
-                    Nothing
+type Route
+    = Home
+    | Asked String
+    | Opened String
 
-                else
-                    Just q
-            )
+
+route : Url -> Route
+route url =
+    let
+        param name =
+            Url.Parser.parse (Url.Parser.query (Url.Parser.Query.string name)) { url | path = "" }
+                |> Maybe.andThen identity
+                |> Maybe.map String.trim
+                |> Maybe.andThen
+                    (\v ->
+                        if v == "" then
+                            Nothing
+
+                        else
+                            Just v
+                    )
+    in
+    case ( param "q", param "saved" ) of
+        ( Just q, _ ) ->
+            Asked q
+
+        ( Nothing, Just id ) ->
+            Opened id
+
+        ( Nothing, Nothing ) ->
+            Home
+
+
+{-| 何も出していない状態に戻す（別の検索・保存した結果・最初の画面へ移るとき）
+-}
+cleared : Model -> Model
+cleared model =
+    { model
+        | query = ""
+        , asked = ""
+        , phase = Idle
+        , interpretation = Nothing
+        , findings = Dict.empty
+        , coverage = Dict.empty
+        , tally = Nothing
+        , conclusion = NotAsked
+        , keeping = NotKept
+        , opened = Nothing
+        , forgetting = Nothing
+        , filters = Model.defaultFilters
+        , shown = Model.pageSize
+        , reachOpen = False
+    }
+
+
+{-| 保存した結果を開く。探しているものは止める
+-}
+open : String -> Model -> ( Model, Cmd Msg )
+open id model =
+    let
+        blank =
+            cleared model
+    in
+    ( { blank | phase = Opening id }
+    , Cmd.batch [ Ports.searchCancel (), Api.getApiSavedById id (GotOpened id) ]
+    )
 
 
 {-| 文を計画にするところから、探し始める。前の検索は止める
 -}
 start : String -> Model -> ( Model, Cmd Msg )
 start q model =
-    ( { model
-        | query = q
-        , asked = q
-        , phase = Reading
-        , interpretation = Nothing
-        , findings = Dict.empty
-        , coverage = Dict.empty
-        , tally = Nothing
-        , conclusion = NotAsked
-        , filters = Model.defaultFilters
-        , shown = Model.pageSize
-        , reachOpen = False
-      }
+    let
+        blank =
+            cleared model
+    in
+    ( { blank | query = q, asked = q, phase = Reading }
     , Cmd.batch [ Ports.searchCancel (), Api.postApiPlan q (GotPlan q) ]
     )
 
@@ -159,18 +217,23 @@ update msg model =
             ( model, Nav.load href )
 
         UrlChanged url ->
-            case asked url of
-                Just q ->
-                    if q == model.asked then
+            case route url of
+                Asked q ->
+                    if q == model.asked && model.opened == Nothing then
                         ( model, Cmd.none )
 
                     else
                         start q model
 
-                Nothing ->
-                    ( { model | phase = Idle, asked = "", query = "", findings = Dict.empty, coverage = Dict.empty, tally = Nothing, interpretation = Nothing, conclusion = NotAsked }
-                    , Ports.searchCancel ()
-                    )
+                Opened id ->
+                    if Maybe.map .id model.opened == Just id || model.phase == Opening id then
+                        ( model, Cmd.none )
+
+                    else
+                        open id model
+
+                Home ->
+                    ( cleared model, Cmd.batch [ Ports.searchCancel (), Api.getApiSaved GotSavedList ] )
 
         Resized w ->
             ( { model | width = w }, Cmd.none )
@@ -255,6 +318,122 @@ update msg model =
                 , Cmd.none
                 )
 
+        SavePressed ->
+            case model.interpretation of
+                Just i ->
+                    ( { model | keeping = Keeping }
+                    , Api.postApiSaved
+                        { asked = model.asked
+                        , interpretation = i
+                        , findings = Dict.values model.findings
+                        , coverage = Dict.values model.coverage
+                        , tally = model.tally
+                        , conclusion =
+                            case model.conclusion of
+                                Written c ->
+                                    Just c
+
+                                _ ->
+                                    Nothing
+                        }
+                        (GotKept model.asked)
+                    )
+
+                Nothing ->
+                    ( model, Cmd.none )
+
+        GotKept q result ->
+            if q /= model.asked || model.keeping /= Keeping then
+                ( model, Cmd.none )
+
+            else
+                case result of
+                    Ok m ->
+                        ( { model | keeping = Kept m, saved = m :: model.saved }, Cmd.none )
+
+                    Err e ->
+                        ( { model | keeping = KeepFailed ("保存できなかった（" ++ httpProblem e ++ "）") }, Cmd.none )
+
+        GotSavedList result ->
+            case result of
+                Ok list ->
+                    ( { model | saved = list, savedProblem = Nothing }, Cmd.none )
+
+                Err e ->
+                    ( { model | savedProblem = Just ("保存した検索の一覧を読めなかった（" ++ httpProblem e ++ "）") }, Cmd.none )
+
+        GotOpened id result ->
+            if model.phase /= Opening id then
+                ( model, Cmd.none )
+
+            else
+                case result of
+                    Ok s ->
+                        ( { model
+                            | query = s.search.asked
+                            , asked = s.search.asked
+                            , phase = Complete
+                            , interpretation = Just s.search.interpretation
+                            , findings = Dict.fromList (List.map (\x -> ( x.url, x )) s.search.findings)
+                            , coverage = Dict.fromList (List.map (\c -> ( Model.coverageKey c, c )) s.search.coverage)
+                            , tally = s.search.tally
+                            , conclusion = Maybe.withDefault NotAsked (Maybe.map Written s.search.conclusion)
+                            , keeping = Kept s.meta
+                            , opened = Just s.meta
+                          }
+                        , Cmd.none
+                        )
+
+                    Err e ->
+                        ( { model | phase = Broke ("保存した結果を開けなかった（" ++ httpProblem e ++ "）。消したか、番号が違う。") }, Cmd.none )
+
+        SearchAgain ->
+            if model.asked == "" then
+                ( model, Cmd.none )
+
+            else
+                -- URL を ?q= に移す。そこから探し始める（UrlChanged）
+                ( model, Nav.pushUrl model.key ("/?q=" ++ Url.percentEncode model.asked) )
+
+        ForgetAsked id ->
+            ( { model | forgetting = Just id }, Cmd.none )
+
+        ForgetCancelled ->
+            ( { model | forgetting = Nothing }, Cmd.none )
+
+        ForgetConfirmed id ->
+            ( model, Api.deleteApiSavedById id (GotForgotten id) )
+
+        GotForgotten id result ->
+            case result of
+                Ok list ->
+                    let
+                        next =
+                            { model
+                                | saved = list
+                                , savedProblem = Nothing
+                                , forgetting = Nothing
+                                , keeping =
+                                    if model.keeping == Keeping then
+                                        Keeping
+
+                                    else if Maybe.map .id (kept model) == Just id then
+                                        NotKept
+
+                                    else
+                                        model.keeping
+                            }
+                    in
+                    if Maybe.map .id model.opened == Just id then
+                        -- 開いていたものを消した：最初の画面へ
+                        ( next, Nav.pushUrl model.key "/" )
+
+                    else
+                        ( next, Cmd.none )
+
+                Err e ->
+                    ( { model | forgetting = Nothing, savedProblem = Just ("消せなかった（" ++ httpProblem e ++ "）") }, Cmd.none )
+
         StopPressed ->
             ( { model | phase = Halted }, Ports.searchCancel () )
 
@@ -320,6 +499,16 @@ update msg model =
             ( { model | reachOpen = not model.reachOpen }, Cmd.none )
 
 
+kept : Model -> Maybe Api.SavedMeta
+kept model =
+    case model.keeping of
+        Kept m ->
+            Just m
+
+        _ ->
+            Nothing
+
+
 {-| いま見せている売り物（絞り込みのあと。安い順に40件まで）から、結論を頼む
 -}
 conclude : Model -> ( Model, Cmd Msg )
@@ -346,16 +535,18 @@ submit q model =
 
     else if String.length q > 300 then
         -- サーバの上限（Meguri.Web.Server の plan）と同じ
-        ( { model | phase = Broke "文が長すぎる（300字まで）。", findings = Dict.empty, coverage = Dict.empty, tally = Nothing, interpretation = Nothing, conclusion = NotAsked }
-        , Ports.searchCancel ()
-        )
+        let
+            blank =
+                cleared model
+        in
+        ( { blank | query = q, phase = Broke "文が長すぎる（300字まで）。" }, Ports.searchCancel () )
 
     else
         let
             ( next, cmd ) =
                 start q model
         in
-        if q == model.asked then
+        if q == model.asked && model.opened == Nothing then
             -- 同じ文の探し直しは、履歴を重ねない
             ( next, cmd )
 
@@ -533,6 +724,7 @@ welcome model =
                     )
                     [ "ソニー WH-1000XM5 中古 3万以下", "iPad mini 第6世代 64GB", "ダイソン V12 新品で安いところ" ]
             )
+        , Saved.list model
         ]
 
 
@@ -573,6 +765,7 @@ results model =
     in
     column [ width (maximum 1560 fill), centerX, paddingXY pad 14, spacing Theme.gap.md ]
         [ planLine model
+        , Saved.banner model
         , Conclusion.view model
         , if narrow then
             main_
@@ -591,11 +784,15 @@ planLine : Model -> Element Msg
 planLine model =
     case model.interpretation of
         Nothing ->
-            if model.phase == Reading then
-                el [ Font.size Theme.size.sm, Font.color Theme.ink2, height (px 26) ] (el [ centerY ] (text "文を読んでいる…"))
+            case model.phase of
+                Reading ->
+                    el [ Font.size Theme.size.sm, Font.color Theme.ink2, height (px 26) ] (el [ centerY ] (text "文を読んでいる…"))
 
-            else
-                none
+                Opening _ ->
+                    el [ Font.size Theme.size.sm, Font.color Theme.ink2, height (px 26) ] (el [ centerY ] (text "保存した結果を開いている…"))
+
+                _ ->
+                    none
 
         Just i ->
             wrappedRow [ width fill, spacing 6, Font.size Theme.size.sm ]
@@ -693,6 +890,9 @@ status model count =
                 Reading ->
                     none
 
+                Opening _ ->
+                    none
+
                 Complete ->
                     el [ Font.medium ] (text counted)
 
@@ -722,26 +922,11 @@ status model count =
 
                   else
                     none
+                , Saved.control model
                 , sortControl model.sort
                 ]
             ]
         ]
-
-
-quietStyle : List (Attribute msg)
-quietStyle =
-    [ paddingXY 10 6
-    , Border.width 1
-    , Border.color Theme.lineStrong
-    , Border.rounded 6
-    , Background.color Theme.surface
-    , mouseOver [ Background.color Theme.panel ]
-    ]
-
-
-quiet : String -> Msg -> Element Msg
-quiet label msg =
-    Input.button (quietStyle ++ [ Font.color Theme.ink ]) { onPress = Just msg, label = text label }
 
 
 sortControl : Sort -> Element Msg

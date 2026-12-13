@@ -1,10 +1,11 @@
 {-# LANGUAGE TemplateHaskell #-}
 
--- | web がすることを、3つの effect に分ける。何をするかだけを書き、どうするかはインタプリタが決める。
+-- | web がすることを、4つの effect に分ける。何をするかだけを書き、どうするかはインタプリタが決める。
 --
 -- * 'Interpret'：文を、検索の計画にする（本番は LLM。"Meguri.Web.Interpret"）
 -- * 'Engine'：計画どおりに探す（本番は engine の searchWith）
 -- * 'Conclude'：見つかった売り物から、結論を書く（本番は LLM。"Meguri.Web.Conclude"）
+-- * 'Store'：検索の結果を保存する・読み出す（本番はサーバのフォルダ。"Meguri.Web.Store"）
 module Meguri.Web.Effects
   ( Interpret (..)
   , interpretText
@@ -12,10 +13,15 @@ module Meguri.Web.Effects
   , runSearch
   , Conclude (..)
   , writeConclusion
+  , Store (..)
+  , saveSearch
+  , listSaved
+  , loadSaved
+  , deleteSaved
   ) where
 
 import Meguri.Search qualified as Search
-import Meguri.Web.Types (Conclusion, ConcludeReq, Interpretation, Plan)
+import Meguri.Web.Types (Conclusion, ConcludeReq, Interpretation, Plan, SaveReq, Saved, SavedMeta)
 import Polysemy
 import Protolude
 
@@ -36,3 +42,13 @@ data Conclude m a where
   WriteConclusion :: ConcludeReq -> Conclude m Conclusion
 
 makeSem ''Conclude
+
+data Store m a where
+  -- | 保存する。置けなければ（数の上限）、その理由
+  SaveSearch :: SaveReq -> Store m (Either Text SavedMeta)
+  -- | 保存したものの見出し。新しい順
+  ListSaved :: Store m [SavedMeta]
+  LoadSaved :: Text -> Store m (Maybe Saved)
+  DeleteSaved :: Text -> Store m ()
+
+makeSem ''Store

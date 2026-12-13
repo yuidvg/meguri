@@ -1,9 +1,9 @@
-module Model exposing (Concluding(..), Filters, Model, Msg(..), Phase(..), Sort(..), cheapest, coverageKey, defaultFilters, frameKey, frames, isNarrow, pageSize, passes, seenKey, siteOn, seens, visible)
+module Model exposing (Concluding(..), Filters, Keeping(..), Model, Msg(..), Phase(..), Sort(..), cheapest, coverageKey, defaultFilters, frameKey, frames, isNarrow, pageSize, passes, seenKey, siteOn, seens, visible)
 
 {-| 画面の状態と、そこから決まる値（どの売り物を、どの順で見せるか）。
 -}
 
-import Api.Generated as Api exposing (Conclusion, Coverage, Finding, Interpretation, Tally)
+import Api.Generated as Api exposing (Conclusion, Coverage, Finding, Interpretation, Saved, SavedMeta, Tally)
 import Browser
 import Browser.Navigation as Nav
 import Dict exposing (Dict)
@@ -18,6 +18,8 @@ type Phase
     = Idle
       -- 文を計画にしている
     | Reading
+      -- 保存した結果（この番号のもの）を開いている
+    | Opening String
       -- 販路を当たっている
     | Looking
     | Complete
@@ -40,6 +42,16 @@ type Concluding
     | Written Conclusion
       -- 書けなかった理由
     | NotWritten String
+
+
+{-| いま出ている結果を、保存したか
+-}
+type Keeping
+    = NotKept
+    | Keeping
+    | Kept SavedMeta
+      -- 保存できなかった理由
+    | KeepFailed String
 
 
 {-| 絞り込み。外したものを持つ（何も外していないのが既定）
@@ -69,6 +81,14 @@ type alias Model =
     , coverage : Dict String Coverage
     , tally : Maybe Tally
     , conclusion : Concluding
+    , keeping : Keeping
+    , -- 開いている、保存した結果（いま探したものなら無い）
+      opened : Maybe SavedMeta
+    , -- 保存した検索の一覧（最初の画面に出す）
+      saved : List SavedMeta
+    , savedProblem : Maybe String
+    , -- 消してよいかを確かめている保存の番号
+      forgetting : Maybe String
     , filters : Filters
     , sort : Sort
     , -- 何件まで描くか
@@ -90,6 +110,15 @@ type Msg
     | StreamClosed (Maybe String)
     | ConclusionAsked
     | GotConclusion String (Result Http.Error Conclusion)
+    | SavePressed
+    | GotKept String (Result Http.Error SavedMeta)
+    | GotSavedList (Result Http.Error (List SavedMeta))
+    | GotOpened String (Result Http.Error Saved)
+    | SearchAgain
+    | ForgetAsked String
+    | ForgetCancelled
+    | ForgetConfirmed String
+    | GotForgotten String (Result Http.Error (List SavedMeta))
     | StopPressed
     | SiteToggled String Bool
     | SitesAll Bool

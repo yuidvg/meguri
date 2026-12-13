@@ -12,10 +12,11 @@ import Meguri.Web.Conclude (most, runConclude)
 import Meguri.Web.Effects
 import Meguri.Web.Interpret (Interpreter, runEngine, runInterpret)
 import Meguri.Web.Plan (checked)
+import Meguri.Web.Store (Shelf, mostFindings, runStore, validId)
 import Meguri.Web.Stream (source)
 import Meguri.Web.Types
 import Network.HTTP.Types (ResponseHeaders, status411, status413)
-import Network.Wai (Middleware, RequestBodyLength (..), mapResponseHeaders, requestBodyLength, requestMethod, responseLBS)
+import Network.Wai (Middleware, RequestBodyLength (..), mapResponseHeaders, pathInfo, requestBodyLength, requestMethod, responseLBS)
 import Polysemy (Embed, Sem, runM)
 import Protolude hiding (Handler)
 import Servant
@@ -30,15 +31,17 @@ data Env = Env
     pref :: Maybe Pref
   , -- | 画面（index.html・main.js）のあるフォルダ
     static :: FilePath
+  , -- | 保存した検索の結果の置き場所
+    shelf :: Shelf
   }
 
-type Effects = '[Interpret, Conclude, Engine, Embed IO]
+type Effects = '[Interpret, Conclude, Store, Engine, Embed IO]
 
 run :: Env -> Sem Effects a -> IO a
-run env = runM . runEngine env.fetcher env.pref . runConclude env.interpreter . runInterpret env.interpreter
+run env = runM . runEngine env.fetcher env.pref . runStore env.shelf . runConclude env.interpreter . runInterpret env.interpreter
 
 app :: Env -> Application
-app env = secure . bounded $ (serve (Proxy :: Proxy Api) (plan :<|> conclude :<|> search :<|> files))
+app env = secure . bounded $ (serve (Proxy :: Proxy Api) (plan :<|> conclude :<|> (save :<|> saved :<|> open :<|> forget) :<|> search :<|> files))
  where
   plan :: PlanReq -> Handler Interpretation
   plan req
@@ -53,6 +56,27 @@ app env = secure . bounded $ (serve (Proxy :: Proxy Api) (plan :<|> conclude :<|
     | otherwise = case checked req.plan of
         Left why -> refuse why
         Right plan -> liftIO (run env (writeConclusion ConcludeReq {asked = req.asked, plan, findings = req.findings, total = max (length req.findings) req.total}))
+  save :: SaveReq -> Handler SavedMeta
+  save req
+    | T.null (T.strip req.asked) = refuse "探した文が無い"
+    | T.length req.asked > 300 = refuse "文が長すぎる（300字まで）"
+    | null req.findings && null req.coverage = refuse "保存する結果が無い"
+    | length req.findings > mostFindings = refuse ("売り物が多すぎる（" <> show mostFindings <> "件まで）")
+    | otherwise = case checked req.interpretation.plan of
+        Left why -> refuse why
+        Right _ -> liftIO (run env (saveSearch req)) >>= either refuse pure
+  saved :: Handler [SavedMeta]
+  saved = liftIO (run env listSaved)
+  open :: Text -> Handler Saved
+  open sid
+    | not (validId sid) = missing
+    | otherwise = liftIO (run env (loadSaved sid)) >>= maybe missing pure
+  forget :: Text -> Handler [SavedMeta]
+  forget sid
+    | not (validId sid) = missing
+    | otherwise = liftIO (run env (deleteSaved sid >> listSaved))
+  missing :: Handler a
+  missing = throwError err404 {errBody = toS (encodeUtf8 ("その保存は無い（消したか、番号が違う）" :: Text)), errHeaders = [("Content-Type", "text/plain; charset=utf-8")]}
   search :: Plan -> Handler (SourceIO SearchEvent)
   search p = case checked p of
     Left why -> refuse why
@@ -62,11 +86,13 @@ app env = secure . bounded $ (serve (Proxy :: Proxy Api) (plan :<|> conclude :<|
   refuse why = throwError err400 {errBody = toS (encodeUtf8 why), errHeaders = [("Content-Type", "text/plain; charset=utf-8")]}
   files = serveDirectoryWith ((defaultWebAppSettings env.static) {ssIndices = [unsafeToPiece "index.html"], ssMaxAge = NoMaxAge})
 
--- | 要求の本文は 64KB まで（計画は数百バイト、結論に渡す売り物40件で30KBほど）。長さを言わない POST は受けない。
+-- | 要求の本文は 64KB まで（計画は数百バイト、結論に渡す売り物40件で30KBほど）。
+-- 保存だけは、検索の結果をまるごと受けるので 4MB まで（売り物160件と検索200行で 0.3MB ほど）。
+-- 長さを言わない POST は受けない。
 bounded :: Middleware
 bounded inner req respond = case requestBodyLength req of
   KnownLength n
-    | n > 65536 -> respond (responseLBS status413 plain (toS (encodeUtf8 ("本文が大きすぎる" :: Text))))
+    | n > (if pathInfo req == ["api", "saved"] then 4194304 else 65536) -> respond (responseLBS status413 plain (toS (encodeUtf8 ("本文が大きすぎる" :: Text))))
     | otherwise -> inner req respond
   ChunkedBody
     | requestMethod req == "POST" -> respond (responseLBS status411 plain (toS (encodeUtf8 ("本文の長さ（Content-Length）が要る" :: Text))))

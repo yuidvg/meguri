@@ -6,19 +6,24 @@ import Data.ByteString.Lazy qualified as BL
 import Data.Text qualified as T
 import Meguri.Web.Conclude (concludeRequest, listing, parts)
 import Meguri.Web.Interpret (capped, chatAnswer, chatRequest)
+import Meguri.Web.Effects (Store, deleteSaved, listSaved, loadSaved, saveSearch)
 import Meguri.Web.Plan (accept, checked, literal)
 import Meguri.Web.Prompt (systemPrompt)
+import Meguri.Web.Store (newShelf, runStore, tidy, validId)
 import Meguri.Web.Stream (noParts, partial, source)
 import Meguri.Web.Types
 import Meguri.Web.View (safeImage)
+import Polysemy (Embed, Sem, runM)
 import Protolude
+import System.Directory (getTemporaryDirectory, listDirectory, removeDirectoryRecursive, removeFile)
+import System.IO (hClose, openTempFile)
 import Servant.Types.SourceT (SourceT (..), StepT (..), runSourceT)
 import System.Timeout (timeout)
 import Test.Tasty
 import Test.Tasty.HUnit
 
 main :: IO ()
-main = defaultMain (testGroup "meguri-web" [plans, answers, images, streams, conclusions])
+main = defaultMain (testGroup "meguri-web" [plans, answers, images, streams, conclusions, stores])
 
 plan0 :: Plan
 plan0 = Plan {terms = ["WH-1000XM5"], market = UsedOnly, minPrice = Just 10000, maxPrice = Just 30000, has = ["XM5"], lacks = []}
@@ -182,3 +187,70 @@ conclusions =
     ]
  where
   fs = [finding "https://a.test/1" "A", finding "https://a.test/2" "B"]
+
+saveReq :: [Finding] -> SaveReq
+saveReq findings =
+  SaveReq
+    { asked = "XM5 中古"
+    , interpretation = Interpretation {plan = plan0, by = Just "m", note = Nothing}
+    , findings
+    , coverage = [Coverage {site = "x", siteName = "店", category = "", term = "XM5", market = Used, status = Blocked, statusText = "ブロック：HTTP 403", found = 0, links = ["https://a.test/s", "http://localhost/s", "javascript:alert(1)"]}]
+    , tally = Nothing
+    , conclusion = Just Conclusion {paragraphs = [[Say "本命は ", Mention "https://a.test/1", Say " と ", Mention "https://gone.test/9"]], by = Just "m", note = Nothing}
+    }
+
+stores :: TestTree
+stores =
+  testGroup
+    "保存"
+    [ testCase "保存すると一覧の先頭に出て、同じ中身で開けて、消すと無くなる" $ inTmp $ \dir -> do
+        shelf <- newShelf dir
+        let on :: Sem '[Store, Embed IO] a -> IO a
+            on = runM . runStore shelf
+        Right a <- on (saveSearch (saveReq [(finding "https://a.test/1" "A") {atLeast = Just 500}, finding "https://a.test/2" "B"]))
+        Right b <- on (saveSearch (saveReq [finding "https://a.test/3" "C"]))
+        -- 同じ秒に保存しても、番号は重ならない
+        (a.id /= b.id) @?= True
+        (a.count, a.cheapest, a.asked) @?= (2, Just 500, "XM5 中古")
+        listed <- on listSaved
+        sort (map (.id) listed) @?= sort [a.id, b.id]
+        Just got <- on (loadSaved a.id)
+        got.meta @?= a
+        map (.url) got.search.findings @?= ["https://a.test/1", "https://a.test/2"]
+        on (deleteSaved a.id)
+        map (.id) <$> on listSaved >>= (@?= [b.id])
+        on (loadSaved a.id) >>= (@?= Nothing)
+        -- 書きかけのファイルを残さない
+        all (T.isSuffixOf ".jsonl" . toS) <$> listDirectory dir >>= (@?= True)
+    , testCase "番号でないものでは、開かない・消さない（ほかのファイルに届かない）" $ inTmp $ \dir -> do
+        shelf <- newShelf dir
+        let on :: Sem '[Store, Embed IO] a -> IO a
+            on = runM . runStore shelf
+        Right a <- on (saveSearch (saveReq [finding "https://a.test/1" "A"]))
+        for_ ["../" <> a.id, a.id <> "/../" <> a.id, "", "a.jsonl", T.replicate 41 "1"] $ \bad -> do
+          validId bad @?= False
+          on (loadSaved bad) >>= (@?= Nothing)
+          on (deleteSaved bad)
+        length <$> on listSaved >>= (@?= 1)
+    , testCase "置く前にふるう：公開のホストでない売り物・画像・リンクと、残らない売り物への指し示しを外す" $ do
+        let kept =
+              tidy
+                ( saveReq
+                    [ (finding "https://a.test/1" "A") {image = Just "http://a.test/i.jpg", duplicates = ["https://b.test/1", "http://127.0.0.1/x"]}
+                    , finding "http://localhost:8790/x" "内側"
+                    , finding "javascript:alert(1)" "式"
+                    ]
+                )
+        map (.url) kept.findings @?= ["https://a.test/1"]
+        map (.image) kept.findings @?= [Nothing]
+        map (.duplicates) kept.findings @?= [["https://b.test/1"]]
+        map (.links) kept.coverage @?= [["https://a.test/s"]]
+        map (.paragraphs) (toList kept.conclusion) @?= [[[Say "本命は ", Mention "https://a.test/1", Say " と "]]]
+    ]
+ where
+  inTmp act = do
+    tmp <- getTemporaryDirectory
+    (path, h) <- openTempFile tmp "meguri-saved"
+    hClose h
+    removeFile path
+    act path `finally` removeDirectoryRecursive path

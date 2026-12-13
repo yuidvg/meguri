@@ -1,4 +1,4 @@
--- | Elm の型・デコーダ・エンコーダと、/api/plan・/api/conclude のクライアントを作る（Api/Generated.elm）。
+-- | Elm の型・デコーダ・エンコーダと、/api/plan・/api/conclude・/api/saved のクライアントを作る（Api/Generated.elm）。
 --
 -- /api/search は流れなので、クライアントは作らない（画面は fetch で1行ずつ読む）。流れる値の型とデコーダだけを作る。
 module Main (main) where
@@ -36,5 +36,8 @@ main = do
     , DefineElm (Proxy :: Proxy ConcludeReq)
     , DefineElm (Proxy :: Proxy Part)
     , DefineElm (Proxy :: Proxy Conclusion)
+    , DefineElm (Proxy :: Proxy SaveReq)
+    , DefineElm (Proxy :: Proxy SavedMeta)
+    , DefineElm (Proxy :: Proxy Saved)
     ]
     (Proxy :: Proxy CallApi)
