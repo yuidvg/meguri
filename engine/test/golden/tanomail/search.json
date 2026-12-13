@@ -1,0 +1,1658 @@
+{
+    "follow": [],
+    "offers": [
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://www.tanomail.com/imgcv/product/66/6694810_01.jpg?sr.dw=148&sr.dh=148"
+            },
+            "keys": {
+                "jan": null,
+                "model": "ATH-S100BK",
+                "sharedStockId": null,
+                "siteItemId": "6694810"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "オーディオテクニカ ポータブルヘッドホン ブラック ATH-S100BK 1個"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": null,
+                "raw": "提供価格 2,200円（税込） 2,000円（税抜）",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 2200
+            },
+            "seller": {
+                "note": "直販（販売者は店そのもの）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "たのめーる"
+            },
+            "shipping": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "site": "tanomail",
+            "stock": {
+                "note": null,
+                "raw": "在庫あります",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": {
+                    "tag": "InStock"
+                }
+            },
+            "url": "https://www.tanomail.com/product/6694810/"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://www.tanomail.com/imgcv/product/56/5627286_01.jpg?sr.dw=148&sr.dh=148"
+            },
+            "keys": {
+                "jan": null,
+                "model": "RD-NA12",
+                "sharedStockId": null,
+                "siteItemId": "5627286"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "ELPA ヘッドホン RD-NA12 1個"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": null,
+                "raw": "提供価格 1,089円（税込） 990円（税抜）",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 1089
+            },
+            "seller": {
+                "note": "直販（販売者は店そのもの）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "たのめーる"
+            },
+            "shipping": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "site": "tanomail",
+            "stock": {
+                "note": null,
+                "raw": "在庫あります",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": {
+                    "tag": "InStock"
+                }
+            },
+            "url": "https://www.tanomail.com/product/5627286/"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://www.tanomail.com/imgcv/product/66/6627494_01.jpg?sr.dw=148&sr.dh=148"
+            },
+            "keys": {
+                "jan": null,
+                "model": "ATH-250AV",
+                "sharedStockId": null,
+                "siteItemId": "6627494"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "オーディオテクニカ ダイナミックヘッドホン ATH-250AV 1個"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": null,
+                "raw": "提供価格 2,189円（税込） 1,990円（税抜）",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 2189
+            },
+            "seller": {
+                "note": "直販（販売者は店そのもの）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "たのめーる"
+            },
+            "shipping": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "site": "tanomail",
+            "stock": {
+                "note": null,
+                "raw": "在庫わずか",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": {
+                    "tag": "InStock"
+                }
+            },
+            "url": "https://www.tanomail.com/product/6627494/"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://www.tanomail.com/imgcv/product/36/3641608_01.jpg?sr.dw=148&sr.dh=148"
+            },
+            "keys": {
+                "jan": null,
+                "model": "ATH-P100M",
+                "sharedStockId": null,
+                "siteItemId": "3641608"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "オーディオテクニカ オープンバックダイナミックヘッドホン ATH-P100M 1個"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": null,
+                "raw": "提供価格 1,980円（税込） 1,800円（税抜）",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 1980
+            },
+            "seller": {
+                "note": "直販（販売者は店そのもの）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "たのめーる"
+            },
+            "shipping": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "site": "tanomail",
+            "stock": {
+                "note": null,
+                "raw": "在庫あります",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": {
+                    "tag": "InStock"
+                }
+            },
+            "url": "https://www.tanomail.com/product/3641608/"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://www.tanomail.com/imgcv/product/66/6606538_01.jpg?sr.dw=148&sr.dh=148"
+            },
+            "keys": {
+                "jan": null,
+                "model": "ATH-AVC200",
+                "sharedStockId": null,
+                "siteItemId": "6606538"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "オーディオテクニカ ダイナミックヘッドホン ATH-AVC200 1個"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": null,
+                "raw": "提供価格 3,520円（税込） 3,200円（税抜）",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 3520
+            },
+            "seller": {
+                "note": "直販（販売者は店そのもの）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "たのめーる"
+            },
+            "shipping": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "site": "tanomail",
+            "stock": {
+                "note": null,
+                "raw": "在庫わずか",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": {
+                    "tag": "InStock"
+                }
+            },
+            "url": "https://www.tanomail.com/product/6606538/"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://www.tanomail.com/imgcv/product/54/5460175_01.jpg?sr.dw=148&sr.dh=148"
+            },
+            "keys": {
+                "jan": null,
+                "model": "A3035011",
+                "sharedStockId": null,
+                "siteItemId": "5460175"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "アンカージャパン ワイヤレスヘッドホン Soundcore Space One A3035 A3035011 ブラック"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": null,
+                "raw": "10,990円（税込） 9,991円（税抜）",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 10990
+            },
+            "seller": {
+                "note": "直販（販売者は店そのもの）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "たのめーる"
+            },
+            "shipping": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "site": "tanomail",
+            "stock": {
+                "note": "一覧（バリエーションの表）に在庫の表示なし",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "url": "https://www.tanomail.com/product/5460175/"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://www.tanomail.com/imgcv/product/54/5460175_01.jpg?sr.dw=148&sr.dh=148"
+            },
+            "keys": {
+                "jan": null,
+                "model": "A3035021",
+                "sharedStockId": null,
+                "siteItemId": "5460182"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "アンカージャパン ワイヤレスヘッドホン Soundcore Space One A3035 A3035021 ホワイト"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": null,
+                "raw": "10,990円（税込） 9,991円（税抜）",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 10990
+            },
+            "seller": {
+                "note": "直販（販売者は店そのもの）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "たのめーる"
+            },
+            "shipping": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "site": "tanomail",
+            "stock": {
+                "note": "一覧（バリエーションの表）に在庫の表示なし",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "url": "https://www.tanomail.com/product/5460182/"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://www.tanomail.com/imgcv/product/54/5460175_01.jpg?sr.dw=148&sr.dh=148"
+            },
+            "keys": {
+                "jan": null,
+                "model": "A3035031",
+                "sharedStockId": null,
+                "siteItemId": "5460199"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "アンカージャパン ワイヤレスヘッドホン Soundcore Space One A3035 A3035031 ブルー"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": null,
+                "raw": "10,990円（税込） 9,991円（税抜）",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 10990
+            },
+            "seller": {
+                "note": "直販（販売者は店そのもの）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "たのめーる"
+            },
+            "shipping": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "site": "tanomail",
+            "stock": {
+                "note": "一覧（バリエーションの表）に在庫の表示なし",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "url": "https://www.tanomail.com/product/5460199/"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://www.tanomail.com/imgcv/product/54/5460175_01.jpg?sr.dw=148&sr.dh=148"
+            },
+            "keys": {
+                "jan": null,
+                "model": "A3035Z51",
+                "sharedStockId": null,
+                "siteItemId": "6636133"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "アンカージャパン ワイヤレスヘッドホン Soundcore Space One A3035 A3035Z51 ピンク"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": null,
+                "raw": "10,990円（税込） 9,991円（税抜）",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 10990
+            },
+            "seller": {
+                "note": "直販（販売者は店そのもの）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "たのめーる"
+            },
+            "shipping": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "site": "tanomail",
+            "stock": {
+                "note": "一覧（バリエーションの表）に在庫の表示なし",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "url": "https://www.tanomail.com/product/6636133/"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://www.tanomail.com/imgcv/product/54/5460090_01.jpg?sr.dw=148&sr.dh=148"
+            },
+            "keys": {
+                "jan": null,
+                "model": "A3004Z11",
+                "sharedStockId": null,
+                "siteItemId": "5460090"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "アンカージャパン ワイヤレスヘッドホン Soundcore Q20i A3004Z A3004Z11 ブラック"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": null,
+                "raw": "6,990円（税込） 6,355円（税抜）",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 6990
+            },
+            "seller": {
+                "note": "直販（販売者は店そのもの）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "たのめーる"
+            },
+            "shipping": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "site": "tanomail",
+            "stock": {
+                "note": "一覧（バリエーションの表）に在庫の表示なし",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "url": "https://www.tanomail.com/product/5460090/"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://www.tanomail.com/imgcv/product/54/5460090_01.jpg?sr.dw=148&sr.dh=148"
+            },
+            "keys": {
+                "jan": null,
+                "model": "A3004Z21",
+                "sharedStockId": null,
+                "siteItemId": "5460106"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "アンカージャパン ワイヤレスヘッドホン Soundcore Q20i A3004Z A3004Z21 ホワイト"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": null,
+                "raw": "6,990円（税込） 6,355円（税抜）",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 6990
+            },
+            "seller": {
+                "note": "直販（販売者は店そのもの）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "たのめーる"
+            },
+            "shipping": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "site": "tanomail",
+            "stock": {
+                "note": "一覧（バリエーションの表）に在庫の表示なし",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "url": "https://www.tanomail.com/product/5460106/"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://www.tanomail.com/imgcv/product/54/5460090_01.jpg?sr.dw=148&sr.dh=148"
+            },
+            "keys": {
+                "jan": null,
+                "model": "A3004Z31",
+                "sharedStockId": null,
+                "siteItemId": "5460113"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "アンカージャパン ワイヤレスヘッドホン Soundcore Q20i A3004Z A3004Z31 ネイビー"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": null,
+                "raw": "6,990円（税込） 6,355円（税抜）",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 6990
+            },
+            "seller": {
+                "note": "直販（販売者は店そのもの）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "たのめーる"
+            },
+            "shipping": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "site": "tanomail",
+            "stock": {
+                "note": "一覧（バリエーションの表）に在庫の表示なし",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "url": "https://www.tanomail.com/product/5460113/"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://www.tanomail.com/imgcv/product/54/5460090_01.jpg?sr.dw=148&sr.dh=148"
+            },
+            "keys": {
+                "jan": null,
+                "model": "A3004Z52",
+                "sharedStockId": null,
+                "siteItemId": "6410742"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "アンカージャパン ワイヤレスヘッドホン Soundcore Q20i A3004Z A3004Z52 ピンク"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": null,
+                "raw": "6,990円（税込） 6,355円（税抜）",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 6990
+            },
+            "seller": {
+                "note": "直販（販売者は店そのもの）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "たのめーる"
+            },
+            "shipping": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "site": "tanomail",
+            "stock": {
+                "note": "一覧（バリエーションの表）に在庫の表示なし",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "url": "https://www.tanomail.com/product/6410742/"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://www.tanomail.com/imgcv/product/66/6636140_01.jpg?sr.dw=148&sr.dh=148"
+            },
+            "keys": {
+                "jan": null,
+                "model": "D1402N11",
+                "sharedStockId": null,
+                "siteItemId": "6636140"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "アンカージャパン ワイヤレスヘッドホン soundcore Space 2 D1402N D1402N11 ブラック"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": null,
+                "raw": "16,990円（税込） 15,446円（税抜）",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 16990
+            },
+            "seller": {
+                "note": "直販（販売者は店そのもの）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "たのめーる"
+            },
+            "shipping": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "site": "tanomail",
+            "stock": {
+                "note": "一覧（バリエーションの表）に在庫の表示なし",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "url": "https://www.tanomail.com/product/6636140/"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://www.tanomail.com/imgcv/product/66/6636140_01.jpg?sr.dw=148&sr.dh=148"
+            },
+            "keys": {
+                "jan": null,
+                "model": "D1402N21",
+                "sharedStockId": null,
+                "siteItemId": "6636157"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "アンカージャパン ワイヤレスヘッドホン soundcore Space 2 D1402N D1402N21 オフホワイト"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": null,
+                "raw": "16,990円（税込） 15,446円（税抜）",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 16990
+            },
+            "seller": {
+                "note": "直販（販売者は店そのもの）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "たのめーる"
+            },
+            "shipping": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "site": "tanomail",
+            "stock": {
+                "note": "一覧（バリエーションの表）に在庫の表示なし",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "url": "https://www.tanomail.com/product/6636157/"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://www.tanomail.com/imgcv/product/66/6636140_01.jpg?sr.dw=148&sr.dh=148"
+            },
+            "keys": {
+                "jan": null,
+                "model": "D1402N61",
+                "sharedStockId": null,
+                "siteItemId": "6636164"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "アンカージャパン ワイヤレスヘッドホン soundcore Space 2 D1402N D1402N61 ミントブルー"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": null,
+                "raw": "16,990円（税込） 15,446円（税抜）",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 16990
+            },
+            "seller": {
+                "note": "直販（販売者は店そのもの）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "たのめーる"
+            },
+            "shipping": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "site": "tanomail",
+            "stock": {
+                "note": "一覧（バリエーションの表）に在庫の表示なし",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "url": "https://www.tanomail.com/product/6636164/"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://www.tanomail.com/imgcv/product/66/6629665_01.jpg?sr.dw=148&sr.dh=148"
+            },
+            "keys": {
+                "jan": null,
+                "model": "EHP-TV11IM3BK",
+                "sharedStockId": null,
+                "siteItemId": "6629665"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "エレコム TV用ヘッドホン(スタンダード) セミオープンタイプ ブラック EHP-TV11IM3BK 1個"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": null,
+                "raw": "提供価格 1,380円（税込） 1,255円（税抜）",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 1380
+            },
+            "seller": {
+                "note": "直販（販売者は店そのもの）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "たのめーる"
+            },
+            "shipping": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "site": "tanomail",
+            "stock": {
+                "note": null,
+                "raw": "お取り寄せ商品",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": {
+                    "tag": "Backorder"
+                }
+            },
+            "url": "https://www.tanomail.com/product/6629665/"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://www.tanomail.com/imgcv/product/66/6649696_01.jpg?sr.dw=148&sr.dh=148"
+            },
+            "keys": {
+                "jan": null,
+                "model": "EAR-B353-K",
+                "sharedStockId": null,
+                "siteItemId": "6649696"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "オーム電機 AudioComm 片耳モノラルイヤホン φ3.5ミニプラグストレート型 テレビ用 3m ブラック EAR-B353-K 1個"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": null,
+                "raw": "提供価格 352円（税込） 320円（税抜）",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 352
+            },
+            "seller": {
+                "note": "直販（販売者は店そのもの）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "たのめーる"
+            },
+            "shipping": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "site": "tanomail",
+            "stock": {
+                "note": null,
+                "raw": "お取り寄せ商品",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": {
+                    "tag": "Backorder"
+                }
+            },
+            "url": "https://www.tanomail.com/product/6649696/"
+        }
+    ],
+    "zero": false
+}

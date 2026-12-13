@@ -78,6 +78,7 @@ library
     Meguri.Site.Jmty
     Meguri.Site.Kakaku
     Meguri.Site.KsDenki
+    Meguri.Site.Tanomail
     Meguri.Site.Malls
     Meguri.Site.Monotaro
     Meguri.Site.Nojima

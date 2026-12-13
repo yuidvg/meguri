@@ -670,7 +670,11 @@ entries =
   , (site "tanomail" "たのめーる" HomeCenter [KNew] Http)
       { searchNew = Just "https://www.tanomail.com/search/res/{q}/"
       , itemPatterns = ["^https://www\\.tanomail\\.com/product/(variation/)?[0-9]+/"]
-      , hints = ["ログインなしで、税込価格・在庫・ポイントが見える。画像URLの ?sr.dw= を外すと原寸になる。"]
+      , hints =
+          [ "ログインなしで、税込価格・在庫・ポイントが見える。画像URLの ?sr.dw= を外すと原寸になる。"
+          , "一覧はカード（result-items_detail）。1つの商品のカードは「提供価格 ◯円（税込）」と「在庫状況：」を持つ。バリエーションのカードは額が「◯円～」で、下の表（variation-table）の行（申込番号ごと。5行まで）が売り物。表に在庫は出ない。0件のページは「に該当する商品はございませんでした」。"
+          ]
+      , checked = d1213
       }
   , (site "kaunet" "カウネット" HomeCenter [KNew] Http)
       { enc = ShiftJis
