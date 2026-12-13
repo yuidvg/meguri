@@ -37,11 +37,12 @@ import Meguri.Selection (Ask, Excluded (..), Selected (..), Selection (..), ever
 import Meguri.Search qualified as Search
 import Meguri.Report qualified as Report
 import Meguri.Read (Checked (..), Page (..), Unread (..), cheapest, driftFrom, tracked)
-import Meguri.Render (sightingLine, coverageSummary, cheapestFirst, sitesMd, statusShort)
+import Meguri.Render (sightingLine, coverageSummary, cheapestFirst, linksOf, sitesMd, statusShort)
 import Meguri.Run (Paths (..), newRun, purgeOld)
 import Meguri.Sanitize (publicUrl, tidyOffer, usableUrl)
 import Meguri.List
 import Meguri.Site.Common
+import Meguri.Site.Generic qualified as Generic
 import Meguri.Site.Store (taxInclAmount, validEan13)
 import Meguri.Sites
 import Meguri.Text
@@ -411,6 +412,56 @@ attemptTests =
         let c = covOf "x" "q" New Nothing [first 0]
         statusOf c @?= Unreadable
         statusKind (statusOf c) @?= "failed"
+    , testCase "試しに取りに行った販路で1件も読めなければ、「読めず」と言う（ページの作りが変わったとは言わない）" $ do
+        let c = (covOf "x" "q" New Nothing [first 0]) {method = trialMethod} :: Coverage
+        statusOf c @?= Unproven
+        statusKind (statusOf c) @?= "unreadable"
+        T.isPrefixOf "読めず：ページは取れたが、売り物を読めなかった" (statusShort c) @?= True
+        T.isInfixOf "読めず1" (coverageSummary [c]) @?= True
+        linksOf c @?= maybeToList c.url
+    , testCase "検索のページを取れなかった（失敗・時間切れ）行にも、自分で開く検索URLを添える" $ do
+        let c out = covOf "x" "q" New Nothing [tried SearchPage "https://example.test/s" out Nothing]
+        linksOf (c (Failed "HTTP 500")) @?= maybeToList (c TimedOut).url
+        linksOf (c TimedOut) @?= maybeToList (c TimedOut).url
+        isJust (c TimedOut).url @?= True
+    , testCase "取りに行くかは、検索URLがあるかで決まる（段では決めない）。HTTP で読めると確かめた販路のほかは、試しの取得" $ do
+        let chan sid = fromMaybe (panic ("カタログに無い：" <> sid)) (lookupSite sid)
+            job sid u = Lookup (chan sid) "q" New u Nothing Nothing
+            tierOf sid = (chan sid).tier
+        tierOf "rakuten" @?= Http
+        wayOf (job "rakuten" (Just "https://example.test/s")) @?= Go "https://example.test/s" "HTTP"
+        -- 通常のブラウザが要ると確かめた販路・JS描画の販路・個別だけ HTTP の販路にも、取りに行く
+        tierOf "yodobashi" @?= BrowserNormal
+        for_ ["yodobashi", "amazon", "mercari", "costco"] $ \sid ->
+          wayOf (job sid (Just "https://example.test/s")) @?= Go "https://example.test/s" trialMethod
+        -- 検索URLが無ければ、取りに行かない
+        case wayOf (job "yodobashi" Nothing) of
+          Leave (NeedsBrowser _) "通常のブラウザで開く" -> pure ()
+          other -> assertFailure (show other)
+        case wayOf (job "keepa" Nothing) of
+          Leave (BlockedBefore _ _) _ -> pure ()
+          other -> assertFailure (show other)
+        -- 対象外は、検索URLがあっても取りに行かない
+        for_ (find (\c -> c.tier == TierOutOfScope) catalog) $ \c ->
+          case wayOf (Lookup c "q" New (Just "https://example.test/s") Nothing Nothing) of
+            Leave (OutOfScope _) _ -> pure ()
+            other -> assertFailure (show other)
+    , testCase "「通常のブラウザが要る」と確かめた販路には、ブラウザと同じ指紋で当たる" $ do
+        let chan sid = fromMaybe (panic sid) (lookupSite sid)
+        (bestEffort (chan "yodobashi")).impersonate @?= True
+        (bestEffort (chan "rakuten")).impersonate @?= (chan "rakuten").impersonate
+    , testCase "汎用の一覧の読み取り：JSON-LD の ItemList と Product から、題に検索語を全部含むものだけを残す" $ do
+        let ld = "<script type=\"application/ld+json\">{\"@type\":\"ItemList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"item\":{\"@type\":\"Product\",\"name\":\"SONY WH-1000XM5 ブラック\",\"url\":\"/item/1\",\"image\":\"/img/1.jpg\",\"offers\":{\"price\":\"32000\"}}},{\"@type\":\"ListItem\",\"item\":{\"@type\":\"Product\",\"name\":\"おすすめのスニーカー\",\"url\":\"/item/2\",\"offers\":{\"price\":\"5000\"}}}]}</script><script type=\"application/ld+json\">{\"@type\":\"Product\",\"name\":\"wh1000xm5 中古\",\"offers\":{\"price\":28000,\"url\":\"https://shop.example.test/item/3\"}}</script><script type=\"application/ld+json\">{\"@type\":\"Product\",\"name\":\"WH-1000XM5 の検索結果\",\"url\":\"https://shop.example.test/search?q=x\"}</script>"
+            ctx = ListCtx {siteId = "x", term = "WH-1000XM5", market = New, pageUrl = "https://shop.example.test/search?q=WH-1000XM5", httpStatus = 200, stamp}
+            out = Generic.listPage ctx (parse ld) ld
+        map (.url) out.offers @?= ["https://shop.example.test/item/1", "https://shop.example.test/item/3"]
+        map (\x -> x.priceIncl.value) out.offers @?= [Just (Yen 32000), Just (Yen 28000)]
+        out.zero @?= False
+    , testCase "汎用の一覧の読み取り：円でない価格は、円の額として入れない" $ do
+        let ld = "<script type=\"application/ld+json\">{\"@type\":\"Product\",\"name\":\"WH-1000XM5\",\"url\":\"/itm/1\",\"offers\":{\"price\":\"248.00\",\"priceCurrency\":\"USD\"}}</script><script type=\"application/ld+json\">{\"@type\":\"Product\",\"name\":\"WH-1000XM5 B\",\"url\":\"/itm/2\",\"offers\":{\"price\":\"30000\",\"priceCurrency\":\"jpy\"}}</script>"
+            ctx = ListCtx {siteId = "x", term = "WH-1000XM5", market = New, pageUrl = "https://shop.example.test/sch?q=1", httpStatus = 200, stamp}
+            out = Generic.listPage ctx (parse ld) ld
+        map (\x -> x.priceIncl.value) out.offers @?= [Nothing, Just (Yen 30000)]
     , testCase "404 は失敗。ただし、サイトが「該当なし」と返した 404 は 0件" $ do
         statusKind (statusOf (covOf "x" "q" New Nothing [tried SearchPage "u" NotFound Nothing])) @?= "failed"
         statusOf (covOf "x" "q" New Nothing [tried SearchPage "u" NotFound (Just (Listed 0 True 0))]) @?= Zero

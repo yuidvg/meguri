@@ -21,6 +21,9 @@ module Meguri.Web.Types
   , Changed (..)
   , Failure (..)
   , SearchEvent (..)
+  , ConcludeReq (..)
+  , Part (..)
+  , Conclusion (..)
   ) where
 
 import Elm.Derive (defaultOptions, deriveBoth)
@@ -131,11 +134,18 @@ data StatusKind
   | Zero
   | Blocked
   | Stopped
+  | -- | 取りに行って、ページは取れたが、売り物を読めなかった（HTTP で読めると確かめていない販路）
+    Unreadable
   | TimedOut
   | Failed
-  | OutOfScope
-  | NeedsBrowser
-  | BlockedBefore
+  | -- | ここから下は、取りに行っていない。買う販路ではない・新品か中古かが合わない
+    OutOfScope
+  | -- | 検索URLを組み立てられない（入口を自分で開く）
+    NeedsBrowser
+  | -- | カタログの記録で、どの方法でも読めなかった（検索URLも無い）
+    BlockedBefore
+  | -- | カタログの記録で、止まっている（検索URLも無い）
+    StoppedBefore
   deriving stock (Eq, Show)
 
 -- | どこまで探したかの1行：検索1回（販路・語・新品か中古か）
@@ -150,7 +160,7 @@ data Coverage = Coverage
     statusText :: Text
   , -- | 残した売り物の数
     found :: Int
-  , -- | 自分で開くURL（ブラウザで開く販路の検索URL、ブロックされたページ）
+  , -- | 自分で開くURL（検索URL、ブロックされたページ）
     links :: [Text]
   }
   deriving stock (Eq, Show)
@@ -215,6 +225,35 @@ data SearchEvent
     EvBeat
   deriving stock (Eq, Show)
 
+-- | 結論を頼むときに渡すもの
+data ConcludeReq = ConcludeReq
+  { -- | 利用者が入れた文
+    asked :: Text
+  , plan :: Plan
+  , -- | 画面に出ている売り物（安い順に、上から40件まで）
+    findings :: [Finding]
+  , -- | 画面に出ている売り物の全部の数（絞り込みのあと）
+    total :: Int
+  }
+  deriving stock (Eq, Show)
+
+-- | 結論の文の部品
+data Part
+  = -- | 文
+    Say Text
+  | -- | 売り物の指し示し（渡された売り物の url）。画面は、ここにその売り物のカードを出す
+    Mention Text
+  deriving stock (Eq, Show)
+
+-- | 結論。書いたモデルの名前か、書かなかった理由のどちらかが付く
+data Conclusion = Conclusion
+  { -- | 段落ごとの、文と指し示しの並び。書かなかったなら空
+    paragraphs :: [[Part]]
+  , by :: Maybe Text
+  , note :: Maybe Text
+  }
+  deriving stock (Eq, Show)
+
 deriveBoth defaultOptions ''PlanReq
 deriveBoth defaultOptions ''MarketChoice
 deriveBoth defaultOptions ''Plan
@@ -231,3 +270,6 @@ deriveBoth defaultOptions ''Started
 deriveBoth defaultOptions ''Changed
 deriveBoth defaultOptions ''Failure
 deriveBoth defaultOptions ''SearchEvent
+deriveBoth defaultOptions ''ConcludeReq
+deriveBoth defaultOptions ''Part
+deriveBoth defaultOptions ''Conclusion

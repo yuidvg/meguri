@@ -6,7 +6,7 @@ module Meguri.Item
   , ItemResult (..)
   ) where
 
-import Meguri.Catalog (Channel (..), Tier (..), tierLabel)
+import Meguri.Catalog (Channel (..))
 import Meguri.Confirm (toReading)
 import Meguri.Extract.Generic (genericDraft)
 import Data.Time (UTCTime)
@@ -33,26 +33,19 @@ extractItem url stamp html =
 
 -- | 個別ページを読みに行った結果
 data ItemResult
-  = -- | 取りに行かなかった（カタログで、HTTP では読めないと分かっている販路）
-    ItemSkipped Skip
-  | -- | 取りに行ったが、読めなかった。その取得
+  = -- | 取りに行ったが、読めなかった。その取得
     ItemUnread [Attempt]
   | -- | 読めた。取得は、個別ページと、送料を問い合わせたならその問い合わせ
     ItemRead Reading [Attempt]
 
 -- | 個別ページを取りに行って読む
 readItem :: Fetcher -> Maybe UTCTime -> Text -> IO ItemResult
-readItem f deadline url = case siteForUrl url of
-  Just c
-    | c.tier `elem` [BrowserJs, BrowserNormal] ->
-        pure (ItemSkipped (NeedsBrowser ("HTTP では読めない販路（カタログ：" <> tierLabel c.tier <> "、" <> show c.checked <> " に確かめた）なので、取りに行かない")))
-    | c.tier == TierBlocked ->
-        pure (ItemSkipped (BlockedBefore (show c.checked) "どの方法でも読めなかった販路（カタログ）なので、取りに行かない"))
-  def -> do
-    (a, loaded) <- attempt f deadline DetailPage (maybe (page url) (`pageFor` url) def)
-    pure $ case (a.outcome, loaded) of
-      (Got, Just p) -> ItemRead (extractItem url p.at p.text) [a]
-      _ -> ItemUnread [a]
+readItem f deadline url = do
+  -- カタログの段によらず、取りに行く（段は見込み。読めなければ、その取得の結果が残る）
+  (a, loaded) <- attempt f deadline DetailPage (maybe (page url) (\c -> pageFor (bestEffort c) url) (siteForUrl url))
+  pure $ case (a.outcome, loaded) of
+    (Got, Just p) -> ItemRead (extractItem url p.at p.text) [a]
+    _ -> ItemUnread [a]
 
 -- | 'readItem' に加えて、配送先（MEGURI_PREF）が決まっていて、送料を計算できるサイトなら、
 -- 送料を問い合わせて記録に入れる。

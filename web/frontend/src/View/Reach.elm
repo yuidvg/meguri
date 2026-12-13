@@ -1,6 +1,7 @@
 module View.Reach exposing (progress, view)
 
-{-| どこまで探したか：自動では読めなかった販路（自分で開くリンク）と、条件が外した数。
+{-| どこまで探したか：取りに行って読めなかった販路（この検索で返った結果と、自分で開くリンク）、
+取りに行けない販路、条件が外した数。
 -}
 
 import Api.Generated as Api exposing (Coverage, Tally)
@@ -15,15 +16,22 @@ import UI.Icon as Icon
 import UI.Theme as Theme
 
 
-{-| 自動で当たる検索のうち、終わった数と全部の数
+{-| 取りに行かない検索（取りに行けないと、初めから決まっているもの）
+-}
+notTried : List Api.StatusKind
+notTried =
+    [ Api.NeedsBrowser, Api.OutOfScope, Api.BlockedBefore, Api.StoppedBefore ]
+
+
+{-| 取りに行く検索のうち、終わった数と全部の数
 -}
 progress : Model -> { done : Int, total : Int }
 progress model =
     let
-        auto =
-            List.filter (\c -> not (List.member c.status [ Api.NeedsBrowser, Api.OutOfScope, Api.BlockedBefore ])) (Dict.values model.coverage)
+        tried =
+            List.filter (\c -> not (List.member c.status notTried)) (Dict.values model.coverage)
     in
-    { done = List.length (List.filter (\c -> c.status /= Api.Pending) auto), total = List.length auto }
+    { done = List.length (List.filter (\c -> c.status /= Api.Pending) tried), total = List.length tried }
 
 
 view : Model -> Element Msg
@@ -32,19 +40,33 @@ view model =
         rows =
             Dict.values model.coverage
 
-        browser =
-            List.filter (\c -> c.status == Api.NeedsBrowser) rows
+        having kinds =
+            List.filter (\c -> List.member c.status kinds) rows
 
+        -- 取りに行って、読めなかった（この検索での結果）
         blocked =
-            List.filter (\c -> List.member c.status [ Api.Blocked, Api.BlockedBefore ]) rows
+            having [ Api.Blocked ]
+
+        unreadable =
+            having [ Api.Unreadable ]
 
         failed =
-            List.filter (\c -> List.member c.status [ Api.Stopped, Api.TimedOut, Api.Failed ]) rows
+            having [ Api.Stopped, Api.TimedOut, Api.Failed ]
+
+        -- 取りに行っていない（検索URLを組み立てられない・カタログの記録）
+        noUrl =
+            having [ Api.NeedsBrowser ]
+
+        recorded =
+            having [ Api.BlockedBefore, Api.StoppedBefore ]
 
         missed =
-            names (browser ++ blocked ++ failed)
+            names (blocked ++ unreadable ++ failed)
+
+        untried =
+            names (noUrl ++ recorded)
     in
-    if List.isEmpty missed then
+    if List.isEmpty missed && List.isEmpty untried then
         none
 
     else
@@ -67,17 +89,24 @@ view model =
                                 Icon.chevronRight 16
                             )
                         , paragraph [ spacing 4 ]
-                            [ el [ Font.medium ] (text ("自動では読めなかった販路 " ++ String.fromInt (List.length missed)))
+                            [ el [ Font.medium ] (text ("取りに行って読めなかった販路 " ++ String.fromInt (List.length missed)))
                             , el [ Font.color Theme.ink2 ] (text ("　" ++ String.join "、" (List.take 4 missed) ++ more missed))
+                            , if List.isEmpty untried then
+                                none
+
+                              else
+                                el [ Font.color Theme.ink2 ] (text ("　／　取りに行けない販路 " ++ String.fromInt (List.length untried)))
                             ]
                         ]
                 }
                 :: (if model.reachOpen then
                         [ column [ width fill, paddingEach { top = 2, right = 12, bottom = 14, left = 36 }, spacing Theme.gap.lg ]
                             (List.filterMap identity
-                                [ group "ブラウザで開く販路（検索結果のページを自分で開く）" browser
-                                , group "ブロックされた販路" blocked
-                                , group "時間切れ・失敗" failed
+                                [ group "ブロックされた（この検索で返った応答）" True blocked
+                                , group "ページは取れたが、売り物を読めなかった（読み方がまだ無いか、一覧をJSで描画している）" False unreadable
+                                , group "止まっていた・時間切れ・失敗" True failed
+                                , group "検索のURLを組み立てられないので、取りに行っていない（入口を自分で開く）" True noUrl
+                                , group "前に確かめたときに止まっていた・読めなかったので、取りに行っていない" True recorded
                                 , Maybe.andThen excluded model.tally
                                 ]
                             )
@@ -112,24 +141,34 @@ names rows =
         rows
 
 
-group : String -> List Coverage -> Maybe (Element Msg)
-group label rows =
+{-| 同じ結果の販路の組。理由（その販路で返った結果）を添えるなら、1行に1つずつ並べる
+-}
+group : String -> Bool -> List Coverage -> Maybe (Element Msg)
+group label withWhy rows =
+    let
+        several =
+            List.length (names rows) < List.length rows
+    in
     if List.isEmpty rows then
         Nothing
 
     else
         Just
             (column [ width fill, spacing Theme.gap.sm ]
-                [ el [ Font.size Theme.size.xs, Font.color Theme.ink2 ] (text label)
-                , wrappedRow [ width fill, spacing 14 ] (List.map (entry (List.length (names rows) < List.length rows)) rows)
+                [ paragraph [ Font.size Theme.size.xs, Font.color Theme.ink2 ] [ text label ]
+                , if withWhy then
+                    column [ width fill, spacing 6 ] (List.map (entry several True) rows)
+
+                  else
+                    wrappedRow [ width fill, spacing 14 ] (List.map (entry several False) rows)
                 ]
             )
 
 
 {-| 販路1つ（検索1回）。開けるURLがあれば、リンクにする
 -}
-entry : Bool -> Coverage -> Element Msg
-entry several c =
+entry : Bool -> Bool -> Coverage -> Element Msg
+entry several withWhy c =
     let
         label =
             if several then
@@ -145,23 +184,23 @@ entry several c =
             else
                 c.siteName
 
-        why =
-            if c.status == Api.NeedsBrowser || c.statusText == "" then
-                none
+        name =
+            case List.head c.links of
+                Just url ->
+                    newTabLink [ Font.color Theme.accent, mouseOver [ Font.color Theme.accentHover ], Border.rounded 4 ]
+                        { url = url, label = row [ spacing 3 ] [ text label, Icon.external 13 ] }
 
-            else
-                el [ Font.color Theme.muted, Font.size Theme.size.xs ] (text c.statusText)
+                Nothing ->
+                    text label
     in
-    case List.head c.links of
-        Just url ->
-            row [ spacing 6 ]
-                [ newTabLink [ Font.color Theme.accent, mouseOver [ Font.color Theme.accentHover ], Border.rounded 4 ]
-                    { url = url, label = row [ spacing 3 ] [ text label, Icon.external 13 ] }
-                , why
-                ]
+    if withWhy && c.statusText /= "" then
+        wrappedRow [ width fill, spacing 8 ]
+            [ el [ alignTop ] name
+            , paragraph [ Font.color Theme.muted, Font.size Theme.size.xs, spacing 3 ] [ text c.statusText ]
+            ]
 
-        Nothing ->
-            row [ spacing 6 ] [ text label, why ]
+    else
+        name
 
 
 excluded : Tally -> Maybe (Element Msg)

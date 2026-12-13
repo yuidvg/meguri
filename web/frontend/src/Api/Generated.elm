@@ -244,15 +244,17 @@ type StatusKind  =
     | Zero 
     | Blocked 
     | Stopped 
+    | Unreadable 
     | TimedOut 
     | Failed 
     | OutOfScope 
     | NeedsBrowser 
     | BlockedBefore 
+    | StoppedBefore 
 
 jsonDecStatusKind : Json.Decode.Decoder ( StatusKind )
 jsonDecStatusKind = 
-    let jsonDecDictStatusKind = Dict.fromList [("Pending", Pending), ("Found", Found), ("Zero", Zero), ("Blocked", Blocked), ("Stopped", Stopped), ("TimedOut", TimedOut), ("Failed", Failed), ("OutOfScope", OutOfScope), ("NeedsBrowser", NeedsBrowser), ("BlockedBefore", BlockedBefore)]
+    let jsonDecDictStatusKind = Dict.fromList [("Pending", Pending), ("Found", Found), ("Zero", Zero), ("Blocked", Blocked), ("Stopped", Stopped), ("Unreadable", Unreadable), ("TimedOut", TimedOut), ("Failed", Failed), ("OutOfScope", OutOfScope), ("NeedsBrowser", NeedsBrowser), ("BlockedBefore", BlockedBefore), ("StoppedBefore", StoppedBefore)]
     in  decodeSumUnaries "StatusKind" jsonDecDictStatusKind
 
 jsonEncStatusKind : StatusKind -> Value
@@ -263,11 +265,13 @@ jsonEncStatusKind  val =
         Zero -> Json.Encode.string "Zero"
         Blocked -> Json.Encode.string "Blocked"
         Stopped -> Json.Encode.string "Stopped"
+        Unreadable -> Json.Encode.string "Unreadable"
         TimedOut -> Json.Encode.string "TimedOut"
         Failed -> Json.Encode.string "Failed"
         OutOfScope -> Json.Encode.string "OutOfScope"
         NeedsBrowser -> Json.Encode.string "NeedsBrowser"
         BlockedBefore -> Json.Encode.string "BlockedBefore"
+        StoppedBefore -> Json.Encode.string "StoppedBefore"
 
 
 
@@ -450,6 +454,76 @@ jsonEncSearchEvent  val =
     in encodeSumObjectWithSingleField keyval val
 
 
+
+type alias ConcludeReq  =
+   { asked: String
+   , plan: Plan
+   , findings: (List Finding)
+   , total: Int
+   }
+
+jsonDecConcludeReq : Json.Decode.Decoder ( ConcludeReq )
+jsonDecConcludeReq =
+   Json.Decode.succeed ConcludeReq
+   |> required "asked" (Json.Decode.string)
+   |> required "plan" (jsonDecPlan)
+   |> required "findings" (Json.Decode.list (jsonDecFinding))
+   |> required "total" (Json.Decode.int)
+
+jsonEncConcludeReq : ConcludeReq -> Value
+jsonEncConcludeReq  val =
+   Json.Encode.object
+   [ ("asked", Json.Encode.string val.asked)
+   , ("plan", jsonEncPlan val.plan)
+   , ("findings", (Json.Encode.list jsonEncFinding) val.findings)
+   , ("total", Json.Encode.int val.total)
+   ]
+
+
+
+type Part  =
+    Say String
+    | Mention String
+
+jsonDecPart : Json.Decode.Decoder ( Part )
+jsonDecPart =
+    let jsonDecDictPart = Dict.fromList
+            [ ("Say", Json.Decode.lazy (\_ -> Json.Decode.map Say (Json.Decode.string)))
+            , ("Mention", Json.Decode.lazy (\_ -> Json.Decode.map Mention (Json.Decode.string)))
+            ]
+    in  decodeSumObjectWithSingleField  "Part" jsonDecDictPart
+
+jsonEncPart : Part -> Value
+jsonEncPart  val =
+    let keyval v = case v of
+                    Say v1 -> ("Say", encodeValue (Json.Encode.string v1))
+                    Mention v1 -> ("Mention", encodeValue (Json.Encode.string v1))
+    in encodeSumObjectWithSingleField keyval val
+
+
+
+type alias Conclusion  =
+   { paragraphs: (List (List Part))
+   , by: (Maybe String)
+   , note: (Maybe String)
+   }
+
+jsonDecConclusion : Json.Decode.Decoder ( Conclusion )
+jsonDecConclusion =
+   Json.Decode.succeed Conclusion
+   |> required "paragraphs" (Json.Decode.list (Json.Decode.list (jsonDecPart)))
+   |> fnullable "by" (Json.Decode.string)
+   |> fnullable "note" (Json.Decode.string)
+
+jsonEncConclusion : Conclusion -> Value
+jsonEncConclusion  val =
+   Json.Encode.object
+   [ ("paragraphs", (Json.Encode.list (Json.Encode.list jsonEncPart)) val.paragraphs)
+   , ("by", (maybeEncode (Json.Encode.string)) val.by)
+   , ("note", (maybeEncode (Json.Encode.string)) val.note)
+   ]
+
+
 postApiPlan : PlanReq -> (Result Http.Error  (Interpretation)  -> msg) -> Cmd msg
 postApiPlan body toMsg =
     let
@@ -473,6 +547,35 @@ postApiPlan body toMsg =
                 Http.jsonBody (jsonEncPlanReq body)
             , expect =
                 Http.expectJson toMsg jsonDecInterpretation
+            , timeout =
+                Nothing
+            , tracker =
+                Nothing
+            }
+
+postApiConclude : ConcludeReq -> (Result Http.Error  (Conclusion)  -> msg) -> Cmd msg
+postApiConclude body toMsg =
+    let
+        params =
+            List.filterMap identity
+            (List.concat
+                [])
+    in
+        Http.request
+            { method =
+                "POST"
+            , headers =
+                []
+            , url =
+                Url.Builder.crossOrigin ""
+                    [ "api"
+                    , "conclude"
+                    ]
+                    params
+            , body =
+                Http.jsonBody (jsonEncConcludeReq body)
+            , expect =
+                Http.expectJson toMsg jsonDecConclusion
             , timeout =
                 Nothing
             , tracker =

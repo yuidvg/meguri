@@ -2,6 +2,7 @@
 module Meguri.Sites
   ( adapterFor
   , siteForUrl
+  , bestEffort
   , matchesItem
   ) where
 
@@ -65,6 +66,14 @@ adapterFor s = case s.adapter of
   "wonderrex" -> Shopify.wonderrex
   "akachan" -> DirectStores.akachan
   _ -> noAdapter
+
+-- | いちばん通りやすい取り方にする。「通常のブラウザが要る」と確かめた販路には、ブラウザと同じ指紋で当たる。
+--
+-- 段は、取りに行くかどうかを決めない（前に確かめたときの見込み）。決めるのは、取り方だけ
+bestEffort :: Channel -> Channel
+bestEffort c = case c.tier of
+  BrowserNormal -> c {impersonate = True}
+  _ -> c
 
 -- | 個別ページのURLの形から、サイトを引く。
 -- 支店（2nd STREET の楽天店など）は本店より形が細かいので、先に当たったものを優先する。

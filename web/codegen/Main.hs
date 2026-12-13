@@ -1,9 +1,9 @@
--- | Elm の型・デコーダ・エンコーダと、/api/plan のクライアントを作る（Api/Generated.elm）。
+-- | Elm の型・デコーダ・エンコーダと、/api/plan・/api/conclude のクライアントを作る（Api/Generated.elm）。
 --
 -- /api/search は流れなので、クライアントは作らない（画面は fetch で1行ずつ読む）。流れる値の型とデコーダだけを作る。
 module Main (main) where
 
-import Meguri.Web.Api (PlanApi)
+import Meguri.Web.Api (CallApi)
 import Meguri.Web.Types
 import Protolude
 import Servant.Elm
@@ -33,5 +33,8 @@ main = do
     , DefineElm (Proxy :: Proxy Changed)
     , DefineElm (Proxy :: Proxy Failure)
     , DefineElm (Proxy :: Proxy SearchEvent)
+    , DefineElm (Proxy :: Proxy ConcludeReq)
+    , DefineElm (Proxy :: Proxy Part)
+    , DefineElm (Proxy :: Proxy Conclusion)
     ]
-    (Proxy :: Proxy PlanApi)
+    (Proxy :: Proxy CallApi)

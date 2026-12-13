@@ -7,6 +7,8 @@ module Meguri.List
   , hasAll
   , lookups
   , searchUrl
+  , Way (..)
+  , wayOf
   , listAll
   , listThen
   , settle
@@ -24,6 +26,7 @@ import Meguri.Fetch.Encoding
 import Meguri.Fetch.Http
 import Meguri.Sanitize (tidyOffer, usableUrl)
 import Meguri.Site.Common
+import Meguri.Site.Generic qualified as Generic
 import Meguri.Sites
 import Meguri.Text (contains, jstStamp, percentEncode, toHalfWidth)
 import Meguri.Types
@@ -134,31 +137,48 @@ listThen f deadline jobs next = do
     a <- next cov cands
     pure (cov, cands, a)
 
--- | 検索1回。取りに行かない販路は、その理由を返す。取りに行く販路は、取得の並びと、残した売り物を返す
+-- | 検索1回。取りに行けない販路（対象外・検索URLが無い）は、その理由を返す。ほかは取りに行き、取得の並びと、残した売り物を返す
 runJob :: Fetcher -> Maybe UTCTime -> TVar (Map Text Block) -> Lookup -> IO (Coverage, [Sighting])
 runJob f deadline blocked j = do
   now <- jstStamp <$> getCurrentTime
   let row at did cheapest method = Coverage {site = j.channel.sid, term = j.term, market = j.market, url = j.url, did, cheapest, method, at}
-      skip why method = pure (row now (Skipped why) Nothing method, [])
-      hint = fromMaybe "" (head j.channel.hints)
-      listX = (adapterFor j.channel).listX
-      entry = fromMaybe "検索URLなし" j.channel.searchNote
-  case (j.fixed, j.channel.tier, j.url, listX) of
-    (Just why, _, _, _) -> skip why "カタログ"
-    (_, TierOutOfScope, _, _) -> skip (OutOfScope hint) "カタログ"
-    (_, TierStopped why, _, _) -> skip (StoppedBefore (show j.channel.checked) why) "カタログ（日を改めて開き直す）"
-    (_, TierBlocked, _, _) -> skip (BlockedBefore (show j.channel.checked) hint) "カタログ"
-    (_, Http, Just u, Just ex) -> do
-      (as, kept) <- fetchList f deadline blocked j u ex
+  case wayOf j of
+    Leave why method -> pure (row now (Skipped why) Nothing method, [])
+    Go u method -> do
+      -- サイトごとの読み方が無ければ、汎用の読み取り（JSON-LD）を使う
+      let ex = fromMaybe Generic.listPage (adapterFor j.channel).listX
+      (as, kept) <- fetchList f deadline blocked (j :: Lookup) {channel = bestEffort j.channel} u ex
       let cands = [Sighting {term = j.term, market = j.market, offer = x, via} | (via, x) <- kept]
           cheapest = minimumMay (mapMaybe (\(_, x) -> x.priceIncl.value) kept)
       -- 確認時刻は、最初のページを取った時刻
-      pure (row (maybe now (.at) (head as)) (Tried as) cheapest "HTTP", cands)
-    (_, Http, Just _, Nothing) -> skip (NeedsBrowser "HTTPで取れるが、アダプタがまだ無い") "ブラウザで開く"
-    (_, Http, Nothing, _) -> skip (NeedsBrowser entry) "ブラウザで開く"
-    (_, HttpItem, _, _) -> skip (NeedsBrowser (maybe "検索はJS描画。個別ページはHTTPで読める（見つけた商品のURLを --url で渡す）" (const entry) j.channel.searchNote)) "ブラウザで開く"
-    (_, BrowserJs, _, _) -> skip (NeedsBrowser (maybe "JSの描画が要る（ヘッドレスでよい）" (const entry) j.channel.searchNote)) "ブラウザで開く"
-    (_, BrowserNormal, _, _) -> skip (NeedsBrowser (maybe "画面ありの通常のブラウザが要る" (const entry) j.channel.searchNote)) "通常のブラウザで開く"
+      pure (row (maybe now (.at) (head as)) (Tried as) cheapest method, cands)
+
+-- | 検索1回を、取りに行くか
+data Way
+  = -- | 取りに行かない。理由と、記録に書く方法
+    Leave Skip Text
+  | -- | 取りに行く。検索URLと、記録に書く方法（"HTTP" か 'trialMethod'）
+    Go Text Text
+  deriving stock (Eq, Show)
+
+-- | 取りに行くかを決める。
+--
+-- 検索URLがあれば、段によらず取りに行く。段は前に確かめたときの見込みで、その検索の結果は、その取得から決まる。
+-- 「HTTP で一覧を読める」と確かめてある販路（段が HTTP で、読み方がある）のほかは、試しの取得として記録する。
+-- 取りに行かないのは、対象外と、検索URLを組み立てられない販路だけ。後者は、カタログの記録
+-- （止まっている・読めなかった）か、入り方を返す
+wayOf :: Lookup -> Way
+wayOf j = case (j.fixed, j.channel.tier, j.url) of
+  (Just why, _, _) -> Leave why "カタログ"
+  (_, TierOutOfScope, _) -> Leave (OutOfScope hint) "カタログ"
+  (_, tier, Just u) -> Go u (if tier == Http && isJust (adapterFor j.channel).listX then "HTTP" else trialMethod)
+  (_, TierStopped why, Nothing) -> Leave (StoppedBefore (show j.channel.checked) why) "カタログ（日を改めて開き直す）"
+  (_, TierBlocked, Nothing) -> Leave (BlockedBefore (show j.channel.checked) hint) "カタログ"
+  (_, BrowserNormal, Nothing) -> Leave (NeedsBrowser entry) "通常のブラウザで開く"
+  (_, _, Nothing) -> Leave (NeedsBrowser entry) "ブラウザで開く"
+ where
+  hint = fromMaybe "" (head j.channel.hints)
+  entry = fromMaybe "検索URLを組み立てられない" j.channel.searchNote
 
 -- | 検索1回で取るページを、順に取りに行く：1ページ目、続きのページ、語を広げた検索。
 -- 取得の並び（した順）と、残した売り物（見かけたページつき）を返す。

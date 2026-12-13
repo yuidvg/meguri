@@ -347,10 +347,9 @@ dispatch held = \case
     _ -> TIO.putStr (readingReport rec <> T.unlines ["うまくいかなかった取得\t" <> troubleNote a <> "\t" <> a.url | a <- troubles as])
   usage :: Text -> IO a
   usage msg = hPutStrLn stderr ("meguri: " <> msg) >> exitWith (ExitFailure 2)
-  -- 取りに行かない販路は使い方の誤り（2）。取りに行って読めなかったら 3
+  -- 取りに行って読めなかったら 3
   itemFailed :: ItemResult -> IO a
   itemFailed = \case
-    ItemSkipped why -> usage (skipShort why)
     ItemUnread as -> do
       for_ (troubles as) $ \a -> hPutStrLn stderr ("meguri: " <> troubleNote a <> "　" <> a.url)
       exitWith (ExitFailure 3)

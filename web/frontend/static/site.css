@@ -50,6 +50,15 @@ img {
   mix-blend-mode: multiply;
 }
 
+/* 結論の中の、小さなカードの画像 */
+.thumb-sm {
+  display: block;
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
 .clamp2 {
   display: -webkit-box;
   -webkit-box-orient: vertical;

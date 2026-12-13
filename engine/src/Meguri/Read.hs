@@ -76,7 +76,6 @@ readPage f pref deadline p
       r <- readItemShipped f deadline pref p.url
       pure $ case r of
         ItemRead reading as -> Left (Checked p reading (maybe [] (`driftFrom` reading) p.sighting) as)
-        ItemSkipped why -> Right (Unread p (Skipped why))
         ItemUnread as -> Right (Unread p (Tried as))
 
 -- | 対象の個別ページを、並列に読む（同じホストへは1本ずつ・2秒おき。"Meguri.Fetch.Http" が守る）。

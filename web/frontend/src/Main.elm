@@ -21,7 +21,7 @@ import Format
 import Html.Events
 import Http
 import Json.Decode as Decode
-import Model exposing (Model, Msg(..), Phase(..), Sort(..))
+import Model exposing (Concluding(..), Model, Msg(..), Phase(..), Sort(..))
 import Ports
 import Set
 import UI.Icon as Icon
@@ -30,6 +30,7 @@ import Url exposing (Url)
 import Url.Parser
 import Url.Parser.Query
 import View.Card as Card
+import View.Conclusion as Conclusion
 import View.Filters as Filters
 import View.Reach as Reach
 
@@ -80,6 +81,7 @@ init flags url key =
             , findings = Dict.empty
             , coverage = Dict.empty
             , tally = Nothing
+            , conclusion = NotAsked
             , filters = Model.defaultFilters
             , sort = Cheapest
             , shown = Model.pageSize
@@ -124,6 +126,7 @@ start q model =
         , findings = Dict.empty
         , coverage = Dict.empty
         , tally = Nothing
+        , conclusion = NotAsked
         , filters = Model.defaultFilters
         , shown = Model.pageSize
         , reachOpen = False
@@ -165,7 +168,7 @@ update msg model =
                         start q model
 
                 Nothing ->
-                    ( { model | phase = Idle, asked = "", query = "", findings = Dict.empty, coverage = Dict.empty, tally = Nothing, interpretation = Nothing }
+                    ( { model | phase = Idle, asked = "", query = "", findings = Dict.empty, coverage = Dict.empty, tally = Nothing, interpretation = Nothing, conclusion = NotAsked }
                     , Ports.searchCancel ()
                     )
 
@@ -198,7 +201,40 @@ update msg model =
                 ( model, Cmd.none )
 
             else
-                ( List.foldl event model (List.filterMap (Result.toMaybe << Decode.decodeValue Api.jsonDecSearchEvent) values), Cmd.none )
+                let
+                    next =
+                        List.foldl event model (List.filterMap (Result.toMaybe << Decode.decodeValue Api.jsonDecSearchEvent) values)
+                in
+                if next.phase == Complete then
+                    -- 探し終えたら、結論を頼む
+                    conclude next
+
+                else
+                    ( next, Cmd.none )
+
+        ConclusionAsked ->
+            conclude model
+
+        GotConclusion q result ->
+            if q /= model.asked || model.conclusion /= Writing then
+                ( model, Cmd.none )
+
+            else
+                ( { model
+                    | conclusion =
+                        case result of
+                            Ok c ->
+                                if List.isEmpty c.paragraphs then
+                                    NotWritten (Maybe.withDefault "結論の答えが空だった" c.note)
+
+                                else
+                                    Written c
+
+                            Err e ->
+                                NotWritten ("結論を頼めなかった（" ++ httpProblem e ++ "）")
+                  }
+                , Cmd.none
+                )
 
         StreamClosed problem ->
             if model.phase /= Looking then
@@ -284,6 +320,25 @@ update msg model =
             ( { model | reachOpen = not model.reachOpen }, Cmd.none )
 
 
+{-| いま見せている売り物（絞り込みのあと。安い順に40件まで）から、結論を頼む
+-}
+conclude : Model -> ( Model, Cmd Msg )
+conclude model =
+    case ( model.interpretation, List.take 40 (Model.cheapest model) ) of
+        ( Just i, first :: rest ) ->
+            ( { model | conclusion = Writing }
+            , Api.postApiConclude { asked = model.asked, plan = i.plan, findings = first :: rest, total = List.length (Model.cheapest model) } (GotConclusion model.asked)
+            )
+
+        _ ->
+            if Dict.isEmpty model.findings then
+                ( { model | conclusion = NotAsked }, Cmd.none )
+
+            else
+                -- 売り物はあるのに、絞り込みで1件も出ていない
+                ( { model | conclusion = NotWritten "いまの絞り込みに合う売り物が無いので、結論を書けない。絞り込みを変えてから頼む。" }, Cmd.none )
+
+
 submit : String -> Model -> ( Model, Cmd Msg )
 submit q model =
     if q == "" then
@@ -291,7 +346,7 @@ submit q model =
 
     else if String.length q > 300 then
         -- サーバの上限（Meguri.Web.Server の plan）と同じ
-        ( { model | phase = Broke "文が長すぎる（300字まで）。", findings = Dict.empty, coverage = Dict.empty, tally = Nothing, interpretation = Nothing }
+        ( { model | phase = Broke "文が長すぎる（300字まで）。", findings = Dict.empty, coverage = Dict.empty, tally = Nothing, interpretation = Nothing, conclusion = NotAsked }
         , Ports.searchCancel ()
         )
 
@@ -518,6 +573,7 @@ results model =
     in
     column [ width (maximum 1560 fill), centerX, paddingXY pad 14, spacing Theme.gap.md ]
         [ planLine model
+        , Conclusion.view model
         , if narrow then
             main_
 
@@ -796,7 +852,7 @@ empty model =
                 Complete ->
                     [ paragraph [ Font.medium, spacing 6 ] [ text "条件に合う売り物が見つからなかった。" ]
                     , paragraph [ Font.color Theme.ink2, spacing 6 ]
-                        [ text "上の条件（価格の幅・名前に含む語）が厳しすぎないかを見る。型番だけにする、予算を書かない、などで文を書き直すと、条件が変わる。自動では読めなかった販路は、上のリンクから自分で開ける。" ]
+                        [ text "上の条件（価格の幅・名前に含む語）が厳しすぎないかを見る。型番だけにする、予算を書かない、などで文を書き直すと、条件が変わる。読めなかった販路は、上のリンクから自分で開ける。" ]
                     ]
 
                 Halted ->

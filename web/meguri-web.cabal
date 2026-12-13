@@ -40,6 +40,7 @@ library
   hs-source-dirs:  src
   exposed-modules:
     Meguri.Web.Api
+    Meguri.Web.Conclude
     Meguri.Web.Effects
     Meguri.Web.Interpret
     Meguri.Web.Plan

@@ -29,14 +29,15 @@ nix run github:yuidvg/meguri#web
 
 - 結果は、一覧が取れた販路から順に出る。安い候補は購入ページまで開いて確かめ、確かめられたものに「購入ページで確認済」の印が付く。
 - 左の欄で、販路・種類（新品・即決、中古、訳あり、オークション、売り切れ）・確認の状態・価格で絞り込める。オークションと売り切れは、初めは外してある。
-- 自動では読めない販路（Amazon など）は、「自動では読めなかった販路」の欄に、検索結果のページへのリンクとして出る。
-- 文の解釈には OpenRouter のモデルを使う（既定は `openai/gpt-6-luna`。1回 0.02円ほど）。`OPENROUTER_API_KEY` が無ければ、文をそのまま検索語にして探す。
+- 一番上に結論（本命と次点）が出る。検索が終わったあと、見つかった売り物からモデルが書く。文の中の売り物は、小さなカードで出る。
+- 取りに行って読めなかった販路は、その検索で返った結果（ブロック・売り物を読めなかった・失敗）と、検索結果のページへのリンクつきで出る。
+- 文の解釈と結論には OpenRouter のモデルを使う（既定は `openai/gpt-6-luna`）。`OPENROUTER_API_KEY` が無ければ、文をそのまま検索語にして探し、結論は書かない。
 
 | 設定 | 意味 |
 |---|---|
 | `--host`・`--port` | 待ち受けるアドレスとポート。既定は `127.0.0.1` と `8790` |
-| `OPENROUTER_API_KEY` | 文の解釈に使う鍵（jev と同じもの） |
-| `MEGURI_PLAN_MODEL` | 文の解釈に使うモデル |
+| `OPENROUTER_API_KEY` | 文の解釈と結論に使う鍵（jev と同じもの） |
+| `MEGURI_PLAN_MODEL` | 文の解釈と結論に使うモデル |
 | `MEGURI_PREF` | 配送先の都道府県。送料を計算できるサイトで、送料を入れる |
 
 ログインの仕組みは無い。自分の機械か、自分だけが入れるネットワーク（Tailscale など）の中で使う。ほかの機械から開くなら、`--host` にそのネットワークのアドレスを渡す。作りと、モデルを選んだ経緯は [docs/web.md](docs/web.md) にある。
@@ -146,10 +147,11 @@ CI がビルドしたものを [meguri.cachix.org](https://meguri.cachix.org) �
 どこを：カタログの全97販路（--only・--skip・--category・--judge-channel で選ぶ）
 何を：一覧で見かけた569件 → --min-price 12000 で141件を外す → --has XM5 で34件を外す → 394件
 
-どこまで探したか：取得17・0件12・ブラウザで開く58・ブロック2・停止中5・対象外7（サイト×検索語×種類の行数）
-kakaku	新 取得101件・最安¥31,799
+どこまで探したか：取得18・0件15・読めず32・ブロック9・停止中8・失敗3・ブラウザで開く9・対象外7（サイト×検索語×種類の行数）
+kakaku	新 取得95件・最安¥29,998
 rakuten	新 取得45件・最安¥1,470 ／ 中古 取得45件・最安¥5,480
-yodobashi	新 ブラウザで開く：画面ありの通常のブラウザが要る	https://www.yodobashi.com/?word=WH-1000XM5&…
+yodobashi	新 読めず：ページは取れたが、売り物を読めなかった（HTTP で読めると確かめていない販路。読み方が無いか、一覧をJSで描画している）	https://www.yodobashi.com/?word=WH-1000XM5&…
+biccamera	新 ブロック：HTTP 403・題「通信に問題があるためアクセスを遮断しました。」（12/13 20:24）	https://www.biccamera.com/bc/category/?q=WH-1000XM5&sort=02
 hands	新 0件
 …
 ```
@@ -169,7 +171,8 @@ hands	新 0件
 |---|---|
 | 取得◯件・最安¥… | 検索結果を読めた |
 | 0件 | サイトが「該当なし」と返した |
-| ブラウザで開く | 取りに行かなかった。HTTP では読めない（か、まだ読み方を作っていない）販路か、価格.com の転送URL。行の右のURLをブラウザで開いて見る |
+| 読めず：… | 取りに行って、ページは取れたが、売り物を読めなかった。HTTP で読めると確かめていない販路（読み方がまだ無いか、一覧をJSで描画している）。行の右の検索URLをブラウザで開いて見る |
+| ブラウザで開く | 取りに行かなかった。検索URLを組み立てられない販路（入り方が出る）か、価格.com の転送URL |
 | ブロック：… | 403・429・ボット確認・Access Denied が出た。ブロックと決めた根拠（状態コード・ページの目印）、ページの題、Server ヘッダ、取った時刻が並び、行の右にブロックされたページのURLが出る。そのサイトの、あとの検索は取りに行かない（「同じサイトが、この実行でもうブロックされていたので、取りに行かなかった」と出る） |
 | ブロック（日付 に確かめた）：… | 取りに行かなかった。カタログの記録で、どの方法でも読めなかった販路 |
 | 停止中 | サイトがメンテナンスや休止中 |
@@ -283,7 +286,7 @@ meguri search "WH-1000XM5" --min-price 12000 --url "https://lohaco.yahoo.co.jp/s
 ```
 
 - 個別ページだけを HTTP で読める販路（コストコ、IKEA、LOHACO など）は、[docs/channels.md の「読めるサイト」](docs/channels.md#読めるサイト)の表にある。カタログに無いサイトのページは、読める項目だけ読んで「一部」にとどめる。
-- カタログで HTTP では読めない販路（ヨドバシ、Amazon、メルカリなど）のページは、取りに行かず、「ブラウザで開く」として出す。
+- カタログの段が HTTP でない販路（ヨドバシ、Amazon、メルカリなど）にも、検索URLがあれば取りに行く。段は前に確かめたときの見込みで、結果はその取得で決まる。読み方が無い販路は JSON-LD の一覧だけを読み、読めなければ「読めず」か「ブロック」と出す。
 
 ## 出力の形
 
@@ -327,7 +330,7 @@ meguri search "WH-1000XM5" --min-price 12000 --has XM5 --format jsonl | jq -r 's
 | `block` | `blocked`・`host_blocked` のときの、ブロックの事実（下の表） |
 | `listed` | 一覧のページが取れたとき、そこから読めたもの。`offers`＝抜き出せた数、`zero`＝サイトが「該当なし」と返した、`kept`＝そのうち結果に残した数 |
 
-どこまで探したかの1行には、`attempts` から計算した状態も入る。`status` は `found`・`zero`・`blocked`・`stopped`・`timed_out`・`failed` か、`skipped` の `why`。`found` は残した数。1件でも残れば `found`、残らず1ページ目が「該当なし」なら `zero`、どちらでもなければ、うまくいかなかった最初の取得で決まる。`found` や `zero` でも、`attempts` の中にうまくいかなかった取得が残っていることがある。
+どこまで探したかの1行には、`attempts` から計算した状態も入る。`status` は `found`・`zero`・`blocked`・`stopped`・`timed_out`・`failed`・`unreadable` か、`skipped` の `why`。`unreadable`（表では「読めず」）は、HTTP で読めると確かめていない販路に試しに取りに行き（`method` が「HTTP（試し）」）、ページは取れたが売り物を読めなかった検索。`found` は残した数。1件でも残れば `found`、残らず1ページ目が「該当なし」なら `zero`、どちらでもなければ、うまくいかなかった最初の取得で決まる。`found` や `zero` でも、`attempts` の中にうまくいかなかった取得が残っていることがある。
 
 ```json
 {"schema":"meguri.coverage/3","site":"yahuoku","term":"NA-LX127C","market":"Used","url":"https://auctions.yahoo.co.jp/search/search?p=NA-LX127C&s1=cbids&o1=a","status":"found","found":4,"cheapest":135000,"skipped":null,"attempts":[{"role":"search","url":"https://auctions.yahoo.co.jp/search/search?p=NA-LX127C&s1=cbids&o1=a","at":"2026-11-23T20:18:47+09:00","outcome":"not_found","listed":{"offers":0,"zero":true,"kept":0}},{"role":"wider","wider":{"term":"NA-LX127","has":["NA-LX127C"]},"url":"https://auctions.yahoo.co.jp/search/search?p=NA-LX127&s1=cbids&o1=a","at":"2026-11-23T20:18:49+09:00","outcome":"got","listed":{"offers":10,"zero":false,"kept":4}}],"method":"HTTP","at":"2026-11-23T20:18:47+09:00"}
@@ -363,7 +366,7 @@ MEGURI_PREF=13 meguri search "WH-1000XM5" --only hardoff --market used --min-pri
 meguri item "https://netmall.hardoff.co.jp/product/6531583/"
 ```
 
-個別ページを1つ読み、項目ごとに「どこから読んだか」をつけて出す。読めなかった項目は `null` で、理由が横に出る。ページを取れなかったら（ブロック・404・停止中 など）、その理由とURLを標準エラーに出し、終了コード3で終わる。ブロックなら、根拠・ページの題・Server ヘッダ・取った時刻が並ぶ。カタログで HTTP では読めない販路のページは、取りに行かない（終了コード2）。`--format jsonl`（`meguri.item/2`）には、取得の並び `attempts` が付く。
+個別ページを1つ読み、項目ごとに「どこから読んだか」をつけて出す。読めなかった項目は `null` で、理由が横に出る。ページを取れなかったら（ブロック・404・停止中 など）、その理由とURLを標準エラーに出し、終了コード3で終わる。ブロックなら、根拠・ページの題・Server ヘッダ・取った時刻が並ぶ。カタログの段が HTTP でない販路のページにも取りに行く（取れなければ、同じく終了コード3）。`--format jsonl`（`meguri.item/2`）には、取得の並び `attempts` が付く。
 
 ```bash
 meguri sold "WH-1000XM5" --min-price 12000
@@ -397,7 +400,7 @@ meguri check --only hardoff,rakuten
 
 サイトごとの健康診断。検索を1回、個別ページを1件当てて、いまも読めるかを見る。
 
-どのコマンドにも `--format table|jsonl|md` があり、`--help` でオプションが出る。終了コードは0＝成功（一部のサイトがブロックでも成功）、2＝使い方の誤り、3＝取りに行った全サイトで失敗（か、判定が失敗）。
+どのコマンドにも `--format table|jsonl|md` があり、`--help` でオプションが出る。終了コードは0＝成功（一部のサイトがブロックでも成功）、2＝使い方の誤り、3＝取りに行った全サイトで失敗（か、判定が失敗）。「読めず」は成功に数えない（読み方の無い販路だけを `--only` で選ぶと、3になる）。
 
 ## 値の決まり
 
@@ -419,7 +422,7 @@ meguri check --only hardoff,rakuten
 
 どの販路を、検索まで読むのか、個別ページだけ読むのか、汎用の抽出だけなのかは、[docs/channels.md の「読めるサイト」](docs/channels.md#読めるサイト)の表にある。この表は手で書かず、カタログとアダプタ、それに実際のサイトに当てた診断（`meguri check --write`）の直近の結果から作る。
 
-表にない販路は、開くべき検索URLを「ブラウザで開く」の行として出す。
+表にない販路にも、検索URLがあれば取りに行き、その結果（読めず・ブロック など）を出す。
 
 ## 開発
 

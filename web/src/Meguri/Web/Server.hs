@@ -8,6 +8,7 @@ import Data.Text qualified as T
 import Meguri.Fetch.Http (Fetcher)
 import Meguri.Ship (Pref)
 import Meguri.Web.Api
+import Meguri.Web.Conclude (most, runConclude)
 import Meguri.Web.Effects
 import Meguri.Web.Interpret (Interpreter, runEngine, runInterpret)
 import Meguri.Web.Plan (checked)
@@ -31,19 +32,27 @@ data Env = Env
     static :: FilePath
   }
 
-type Effects = '[Interpret, Engine, Embed IO]
+type Effects = '[Interpret, Conclude, Engine, Embed IO]
 
 run :: Env -> Sem Effects a -> IO a
-run env = runM . runEngine env.fetcher env.pref . runInterpret env.interpreter
+run env = runM . runEngine env.fetcher env.pref . runConclude env.interpreter . runInterpret env.interpreter
 
 app :: Env -> Application
-app env = secure . bounded $ (serve (Proxy :: Proxy Api) (plan :<|> search :<|> files))
+app env = secure . bounded $ (serve (Proxy :: Proxy Api) (plan :<|> conclude :<|> search :<|> files))
  where
   plan :: PlanReq -> Handler Interpretation
   plan req
     | T.null (T.strip req.text) = refuse "探す物を書く"
     | T.length req.text > 300 = refuse "文が長すぎる（300字まで）"
     | otherwise = liftIO (run env (interpretText (T.strip req.text)))
+  conclude :: ConcludeReq -> Handler Conclusion
+  conclude req
+    | null req.findings = refuse "売り物が無い"
+    | length req.findings > most = refuse ("売り物が多すぎる（" <> show most <> "件まで）")
+    | T.length req.asked > 300 = refuse "文が長すぎる（300字まで）"
+    | otherwise = case checked req.plan of
+        Left why -> refuse why
+        Right plan -> liftIO (run env (writeConclusion ConcludeReq {asked = req.asked, plan, findings = req.findings, total = max (length req.findings) req.total}))
   search :: Plan -> Handler (SourceIO SearchEvent)
   search p = case checked p of
     Left why -> refuse why
@@ -53,7 +62,7 @@ app env = secure . bounded $ (serve (Proxy :: Proxy Api) (plan :<|> search :<|> 
   refuse why = throwError err400 {errBody = toS (encodeUtf8 why), errHeaders = [("Content-Type", "text/plain; charset=utf-8")]}
   files = serveDirectoryWith ((defaultWebAppSettings env.static) {ssIndices = [unsafeToPiece "index.html"], ssMaxAge = NoMaxAge})
 
--- | 要求の本文は 64KB まで（計画は数百バイト）。長さを言わない POST は受けない。
+-- | 要求の本文は 64KB まで（計画は数百バイト、結論に渡す売り物40件で30KBほど）。長さを言わない POST は受けない。
 bounded :: Middleware
 bounded inner req respond = case requestBodyLength req of
   KnownLength n

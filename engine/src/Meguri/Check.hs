@@ -83,7 +83,7 @@ checkSite f day everything s = case s.tier of
     (searchText, links, searchOk) <- case target of
       Nothing -> pure ("検索：URLなし", [], True)
       Just u -> do
-        (a, loaded) <- attempt f Nothing SearchPage (searchReq s s.sample u)
+        (a, loaded) <- attempt f Nothing SearchPage (searchReq (bestEffort s) s.sample u)
         pure $ case loaded of
           Nothing -> case a.outcome of
             Stopped _ -> ("検索：" <> said a, [], False)
@@ -121,7 +121,6 @@ checkSite f day everything s = case s.tier of
                   , True
                   )
             Unconfirmed -> ("個別：何も読めない", False)
-          ItemSkipped _ -> ("個別：HTTPでは読まない", True)
           -- 一覧だけ読む販路（アダプタが個別ページを持たない。geo）は、個別ページが読めなくても段のとおり
           ItemUnread as -> ("個別：" <> maybe "読めない" said (head as), browserTier s.tier || listOnly)
     pure (h searchText itemText (searchOk && itemOk))

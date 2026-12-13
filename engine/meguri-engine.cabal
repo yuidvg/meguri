@@ -71,6 +71,7 @@ library
     Meguri.Site.Common
     Meguri.Site.Digimart
     Meguri.Site.DirectStores
+    Meguri.Site.Generic
     Meguri.Site.Geo
     Meguri.Site.HardOff
     Meguri.Site.Jmty

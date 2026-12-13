@@ -1,18 +1,21 @@
 {-# LANGUAGE TemplateHaskell #-}
 
--- | web がすることを、2つの effect に分ける。何をするかだけを書き、どうするかはインタプリタが決める。
+-- | web がすることを、3つの effect に分ける。何をするかだけを書き、どうするかはインタプリタが決める。
 --
 -- * 'Interpret'：文を、検索の計画にする（本番は LLM。"Meguri.Web.Interpret"）
 -- * 'Engine'：計画どおりに探す（本番は engine の searchWith）
+-- * 'Conclude'：見つかった売り物から、結論を書く（本番は LLM。"Meguri.Web.Conclude"）
 module Meguri.Web.Effects
   ( Interpret (..)
   , interpretText
   , Engine (..)
   , runSearch
+  , Conclude (..)
+  , writeConclusion
   ) where
 
 import Meguri.Search qualified as Search
-import Meguri.Web.Types (Interpretation, Plan)
+import Meguri.Web.Types (Conclusion, ConcludeReq, Interpretation, Plan)
 import Polysemy
 import Protolude
 
@@ -27,3 +30,9 @@ data Engine m a where
   RunSearch :: Plan -> (Search.Event -> IO ()) -> Engine m (Either Text Search.Report)
 
 makeSem ''Engine
+
+data Conclude m a where
+  -- | 結論を書く。書けなければ、結論なしと、その理由を返す
+  WriteConclusion :: ConcludeReq -> Conclude m Conclusion
+
+makeSem ''Conclude

@@ -208,6 +208,7 @@ statusShort c = base <> T.concat (ordNub (others <> widened))
       | a.role == SearchPage -> troubleShort a
       | otherwise -> troubleShort a <> "（" <> roleLabel a.role <> "）"
     Unreadable -> "失敗：一覧から1件も抜き出せなかった（ページの作りが変わったかもしれない）"
+    Unproven -> "読めず：ページは取れたが、売り物を読めなかった（HTTP で読めると確かめていない販路。読み方が無いか、一覧をJSで描画している）"
     NotTried why -> skipShort why
   cause = case st of
     Unfetched a -> Just a
@@ -222,6 +223,7 @@ bucketOf c = case statusOf c of
   Zero -> "0件"
   Unfetched a -> troubleLabel a
   Unreadable -> "失敗"
+  Unproven -> "読めず"
   NotTried why -> skipBucket why
 
 -- | ブロックと決めた根拠と、応答の手がかり（ページの題・Server・Retry-After）。題が根拠の目印と同じなら、重ねて書かない
@@ -233,7 +235,7 @@ blockShort b =
       <> ["Server " <> s | Just s <- [b.server]]
       <> ["Retry-After " <> r | Just r <- [b.retryAfter]]
 
--- | 行に添えるURL：ブロックならブロックされたページ、ブラウザで開く・停止中なら検索URL
+-- | 行に添えるURL：ブロックならブロックされたページ、読めず・ブラウザで開く・停止中なら検索URL
 linksOf :: Coverage -> [Text]
 linksOf c = ordNub (maybeToList main <> [b.url | a <- attemptsOf c.did, Blocked b <- [a.outcome]])
  where
@@ -242,7 +244,12 @@ linksOf c = ordNub (maybeToList main <> [b.url | a <- attemptsOf c.did, Blocked 
       Blocked b -> Just b.url
       HostBlocked b -> Just b.url
       Stopped _ -> c.url
+      -- 検索のページを取れなかった（失敗・時間切れ・404）なら、自分で開けるように検索URLを添える
+      _ | a.role == SearchPage -> c.url
       _ -> Nothing
+    -- 取れたが読めなかった検索も同じ
+    Unreadable -> c.url
+    Unproven -> c.url
     NotTried (NeedsBrowser _) -> c.url
     NotTried (StoppedBefore _ _) -> c.url
     _ -> Nothing
@@ -259,7 +266,7 @@ coverageSummary cov =
     ("どこまで探したか：" <> T.intercalate "・" [k <> show n | (k, n) <- counts, n > 0] <> "（サイト×検索語×種類の行数）")
       : map siteLine grouped
  where
-  counts = [(k, length (filter ((== k) . bucketOf) cov)) | k <- ["取得", "0件", "ブラウザで開く", "ブロック", "停止中", "対象外", "時間切れ", "失敗"]]
+  counts = [(k, length (filter ((== k) . bucketOf) cov)) | k <- ["取得", "0件", "読めず", "ブロック", "停止中", "時間切れ", "失敗", "ブラウザで開く", "対象外"]]
   order = nubBy (==) (map (.site) cov)
   bySite = Map.fromListWith (flip (<>)) [(c.site, [c]) | c <- cov]
   grouped = [(s, Map.findWithDefault [] s bySite) | s <- order]
@@ -455,7 +462,7 @@ sitesMd health =
     , "  - 通常のブラウザ要：HTTP もヘッドレスも拒否されたが、画面ありの通常のブラウザでは読めた。"
     , "  - 停止中：その日は止まっていた。　不可：どの方法でも読めなかった。　対象外：買う販路ではない。"
     , "- `{q}` は検索語。サイトの文字コード（UTF-8 でなければ見出しに書く）で % エンコードする。`meguri search` が組み立てる。"
-    , "- 403・ボット確認が出る販路のうち、カタログで指紋の決まりを立てたものは、Chrome 136 と同じ指紋（curl-impersonate）で取る。それでも開けないサイトは「通常のブラウザ要」の段にして、人とエージェントがブラウザで開く。"
+    , "- 403・ボット確認が出る販路のうち、カタログで指紋の決まりを立てたものは、Chrome 136 と同じ指紋（curl-impersonate）で取る。それでも開けなかったサイトは「通常のブラウザ要」の段にする。"
     , "- 価格比較サイトやモール支店で見た値は、その店のページを見たことにならない（未確認として扱う）。"
     , "- 「診断」は、`meguri check` の直近の結果（Chrome と同じ指紋・UAで、検索1回・個別1件を当てたもの）。「要確認」は、カタログの段と合わなかったサイト。"
     ]
@@ -544,7 +551,7 @@ readable health =
   [ ""
   , "## 読めるサイト"
   , ""
-  , "meguri が HTTP で読む販路。「読み方」はカタログの段とアダプタから、「診断」は `meguri check --write` が実際のサイトに当てた直近の結果から作る。ほかの販路は、開くべき検索URLを「ブラウザで開く」の行として出す。"
+  , "meguri が HTTP で読む販路。「読み方」はカタログの段とアダプタから、「診断」は `meguri check --write` が実際のサイトに当てた直近の結果から作る。ほかの販路も、検索URLがあれば `search` のたびに取りに行く（段は、前に確かめたときの見込み。「通常のブラウザ要」の販路には Chrome の指紋で当たる）。サイトごとの読み方が無い販路は、JSON-LD の一覧だけを読む。読めなければ、その取得の結果（ブロック・読めず・失敗）を「どこまで探したか」に出す。検索URLを組み立てられない販路だけが「ブラウザで開く」の行になる。"
   ]
     <> concat
       [ ["", "**" <> reachLabel r <> "**", "", "| 販路 | id | 取り方 | 診断 |", "|---|---|---|---|"]

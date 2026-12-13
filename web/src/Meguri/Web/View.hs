@@ -163,6 +163,8 @@ coverage c =
     E.Zero -> (Zero, 0)
     E.Unfetched a -> (trouble a.outcome, 0)
     E.Unreadable -> (Failed, 0)
+    -- 試しに取りに行った販路で読めなかったのは、失敗ではなく「まだ読めない」
+    E.Unproven -> (Unreadable, 0)
     E.NotTried why -> (skipped why, 0)
   trouble = \case
     E.Blocked _ -> Blocked
@@ -176,7 +178,7 @@ coverage c =
     E.OutOfScope _ -> OutOfScope
     E.NeedsBrowser _ -> NeedsBrowser
     E.BlockedBefore _ _ -> BlockedBefore
-    E.StoppedBefore _ _ -> Stopped
+    E.StoppedBefore _ _ -> StoppedBefore
 
 market :: E.Market -> Market
 market = \case

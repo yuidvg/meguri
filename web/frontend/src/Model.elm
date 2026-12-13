@@ -1,9 +1,9 @@
-module Model exposing (Filters, Model, Msg(..), Phase(..), Sort(..), coverageKey, defaultFilters, frameKey, frames, isNarrow, pageSize, passes, seenKey, siteOn, seens, visible)
+module Model exposing (Concluding(..), Filters, Model, Msg(..), Phase(..), Sort(..), cheapest, coverageKey, defaultFilters, frameKey, frames, isNarrow, pageSize, passes, seenKey, siteOn, seens, visible)
 
 {-| 画面の状態と、そこから決まる値（どの売り物を、どの順で見せるか）。
 -}
 
-import Api.Generated as Api exposing (Coverage, Finding, Interpretation, Tally)
+import Api.Generated as Api exposing (Conclusion, Coverage, Finding, Interpretation, Tally)
 import Browser
 import Browser.Navigation as Nav
 import Dict exposing (Dict)
@@ -32,6 +32,16 @@ type Sort
     | Dearest
 
 
+{-| 結論（どれを買うのがよいか）。検索が終わったら頼む
+-}
+type Concluding
+    = NotAsked
+    | Writing
+    | Written Conclusion
+      -- 書けなかった理由
+    | NotWritten String
+
+
 {-| 絞り込み。外したものを持つ（何も外していないのが既定）
 -}
 type alias Filters =
@@ -58,6 +68,7 @@ type alias Model =
     , findings : Dict String Finding
     , coverage : Dict String Coverage
     , tally : Maybe Tally
+    , conclusion : Concluding
     , filters : Filters
     , sort : Sort
     , -- 何件まで描くか
@@ -77,6 +88,8 @@ type Msg
     | GotPlan String (Result Http.Error Interpretation)
     | GotEvents (List Value)
     | StreamClosed (Maybe String)
+    | ConclusionAsked
+    | GotConclusion String (Result Http.Error Conclusion)
     | StopPressed
     | SiteToggled String Bool
     | SitesAll Bool
@@ -220,9 +233,21 @@ passes f x =
 -}
 visible : Model -> List Finding
 visible model =
+    ordered model.sort model
+
+
+{-| 見せる売り物を、安い順で（結論を頼むときに渡す並び）
+-}
+cheapest : Model -> List Finding
+cheapest model =
+    ordered Cheapest model
+
+
+ordered : Sort -> Model -> List Finding
+ordered sort model =
     let
         rank x =
-            case ( x.atLeast, model.sort ) of
+            case ( x.atLeast, sort ) of
                 ( Just n, Cheapest ) ->
                     ( 0, n )
 

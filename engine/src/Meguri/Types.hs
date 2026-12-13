@@ -49,6 +49,7 @@ module Meguri.Types
   , Status (..)
   , statusOf
   , statusKind
+  , trialMethod
   ) where
 
 import Data.Aeson (FromJSON (..), Options (..), ToJSON (..), defaultOptions, genericParseJSON, genericToEncoding, genericToJSON, object, (.=))
@@ -409,7 +410,7 @@ failureKind a = case a.outcome of
 data Skip
   = -- | 買う販路ではない、新品・中古の別が合わない、など
     OutOfScope Text
-  | -- | HTTP では読めない。ブラウザで開く
+  | -- | 取りに行けない。ブラウザで開く（検索URLを組み立てられない販路の入り方、価格.com の転送URL など）
     NeedsBrowser Text
   | -- | カタログの記録で、どの方法でも読めなかった販路（確かめた日と注記）
     BlockedBefore Text Text
@@ -464,7 +465,7 @@ data Coverage = Coverage
   , did :: Did
   , -- | 残した売り物の最安（税込価格）
     cheapest :: Maybe Yen
-  , -- | 見た方法（HTTP・カタログ・ブラウザで開く など）
+  , -- | 見た方法（HTTP・'trialMethod'・カタログ・ブラウザで開く など）
     method :: Text
   , -- | 最初のページを取った時刻。取りに行かなかったなら、この行を作った時刻（JST）
     at :: Text
@@ -496,8 +497,10 @@ data Status
     Zero
   | -- | 取りに行ったが、1件も得られなかった。そのもとになった取得
     Unfetched Attempt
-  | -- | ページは取れたが、一覧から1件も抜き出せなかった
+  | -- | ページは取れたが、一覧から1件も抜き出せなかった（HTTP で読めると確かめてある販路。ページの作りが変わったかもしれない）
     Unreadable
+  | -- | 試しに取りに行って（'trialMethod'）、ページは取れたが、売り物を読めなかった。失敗ではなく、まだ読めない販路
+    Unproven
   | -- | 取りに行かなかった
     NotTried Skip
   deriving stock (Eq, Show)
@@ -518,13 +521,21 @@ statusOf c = case c.did of
           | kept > 0 -> Found kept c.cheapest
           | zero -> Zero
           | Just a <- head (troubles as) -> Unfetched a
+          | c.method == trialMethod -> Unproven
           | otherwise -> Unreadable
 
--- | 状態の種類：found・zero・blocked・stopped・timed_out・failed・out_of_scope・needs_browser・blocked_before
+-- | 状態の種類：found・zero・blocked・stopped・timed_out・failed・unreadable・out_of_scope・needs_browser・blocked_before
 statusKind :: Status -> Text
 statusKind = \case
   Found _ _ -> "found"
   Zero -> "zero"
   Unfetched a -> failureKind a
   Unreadable -> "failed"
+  Unproven -> "unreadable"
   NotTried s -> skipKind s
+
+-- | 'Coverage' の method に入れる、「HTTP で一覧を読めると確かめていない販路に、試しに取りに行った」の言い方。
+-- 段が HTTP でない販路と、サイトごとの読み方が無い販路（汎用の読み取りで読む）。
+-- この取り方で1件も読めなかった検索は、ページの作りが変わったのではなく、まだ読めない販路というだけ
+trialMethod :: Text
+trialMethod = "HTTP（試し）"

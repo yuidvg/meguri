@@ -3,6 +3,7 @@ module Meguri.Extract.JsonLd
   ( LdProduct (..)
   , LdOffer (..)
   , ldValues
+  , isType
   , ldProducts
   , ldProduct
   , decodeLenient
@@ -31,6 +32,8 @@ data LdOffer = LdOffer
   , itemCondition :: Maybe Text
   , shippingValue :: Maybe Int
   , offerUrl :: Maybe Text
+  , -- | priceCurrency（JPY・USD など）。書いていないページが多い
+    currency :: Maybe Text
   }
   deriving stock (Eq, Show)
 
@@ -121,6 +124,7 @@ toOffers = \case
                 (int =<< atPath ["shippingDetails", "shippingRate", "value"] o)
                   <|> (int =<< atPath ["shippingRate", "value"] =<< head . arr =<< at "shippingDetails" o)
             , offerUrl = str =<< at "url" o
+            , currency = T.toUpper . T.strip <$> ((str =<< at "priceCurrency" o) <|> (str =<< atPath ["priceSpecification", "priceCurrency"] o))
             }
      in if isJust self.price || null nested then self : nested else nested
   _ -> []

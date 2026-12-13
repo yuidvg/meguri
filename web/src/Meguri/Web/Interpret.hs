@@ -1,11 +1,12 @@
 -- | 文を、検索の計画にする（'Interpret' の本番のインタプリタ）と、engine で探す（'Engine' の本番のインタプリタ）。
 --
--- 文の解釈だけが LLM を呼ぶ（OpenRouter の chat completions。出力は JSON Schema で縛る）。
+-- web が LLM を呼ぶのは、この文の解釈と、結論（"Meguri.Web.Conclude"）の2か所
+-- （OpenRouter の chat completions。解釈の出力は JSON Schema で縛る）。
 -- engine は LLM を呼ばない。検索の結果は、計画（'Plan'）と、そのときのサイトの中身だけで決まる。
 --
 -- * キー（@OPENROUTER_API_KEY@）が無い、時間内に返らない、返った JSON が計画として読めない、のどれでも、
 --   文をそのまま検索語にした計画を返し、解釈しなかった理由を付ける（検索は止めない）。
--- * 送るのは、利用者が入れた文だけ。キーはログに入れない。
+-- * 解釈のために送るのは、利用者が入れた文だけ。キーはログに入れない。
 module Meguri.Web.Interpret
   ( Interpreter (..)
   , newInterpreter
@@ -14,6 +15,9 @@ module Meguri.Web.Interpret
   , runEngine
   , chatRequest
   , chatAnswer
+  , chatContent
+  , httpProblem
+  , modelParams
   , capped
   ) where
 
@@ -72,7 +76,7 @@ interpretIO i text = case i.key of
     r <- timeout (i.within * 1000000) (try (H.httpLbs (httpRequest key) i.manager))
     pure $ case r of
       Nothing -> asIs ("解釈が" <> show i.within <> "秒で返らなかったので、文をそのまま検索語にした")
-      Just (Left (e :: H.HttpException)) -> asIs ("解釈を頼めなかったので、文をそのまま検索語にした（" <> T.take 120 (show e) <> "）")
+      Just (Left (e :: H.HttpException)) -> asIs ("解釈を頼めなかったので、文をそのまま検索語にした（" <> httpProblem e <> "）")
       Just (Right resp)
         | statusCode (H.responseStatus resp) /= 200 ->
             asIs ("解釈を頼めなかったので、文をそのまま検索語にした（HTTP " <> show (statusCode (H.responseStatus resp)) <> "）")
@@ -128,18 +132,25 @@ modelParams model
 capped :: Plan -> Plan
 capped p = Plan {terms = take 2 p.terms, market = p.market, minPrice = p.minPrice, maxPrice = p.maxPrice, has = take 2 p.has, lacks = take 3 p.lacks}
 
--- | 応答から、計画を読む（純粋）
-chatAnswer :: ByteString -> Either Text Plan
-chatAnswer body = first toS $ do
+-- | 応答から、モデルの答えの本文を取り出す（純粋）
+chatContent :: ByteString -> Either Text Text
+chatContent body = first toS $ do
   v <- eitherDecodeStrict' body
-  content <- parseEither (withObject "response" (\o -> o .: "choices" >>= firstChoice)) v
-  inner <- maybe (Left "content が JSON ではない") Right (decodeStrict' (encodeUtf8 (unfence content)))
-  parseEither plan inner
+  parseEither (withObject "response" (\o -> o .: "choices" >>= firstChoice)) v
  where
   firstChoice :: [Value] -> Parser Text
   firstChoice = \case
     c : _ -> withObject "choice" (\o -> o .: "message" >>= withObject "message" (.: "content")) c
     [] -> parseFail "choices が空"
+
+-- | 応答から、計画を読む（純粋）
+chatAnswer :: ByteString -> Either Text Plan
+chatAnswer body = do
+  content <- chatContent body
+  first toS $ do
+    inner <- maybe (Left "content が JSON ではない") Right (decodeStrict' (encodeUtf8 (unfence content)))
+    parseEither plan inner
+ where
   -- ```json … ``` で包んで返すモデルがある
   unfence t =
     let s = T.strip t
@@ -157,3 +168,9 @@ chatAnswer body = first toS $ do
     has <- o .:? "has" .!= []
     lacks <- o .:? "lacks" .!= []
     pure Plan {terms, market, minPrice, maxPrice, has, lacks}
+
+-- | 通信の失敗の言い方。要求の中身（'H.HttpExceptionRequest' の1番目。ヘッダを含む）は出さず、理由だけを出す
+httpProblem :: H.HttpException -> Text
+httpProblem = \case
+  H.HttpExceptionRequest _ why -> T.take 120 (show why)
+  H.InvalidUrlException _ why -> "URLの形が正しくない：" <> T.take 80 (toS why)
