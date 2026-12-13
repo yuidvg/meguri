@@ -102,6 +102,10 @@ tierLabel = \case
 data Enc = Utf8 | ShiftJis | Cp932 | EucJp
   deriving stock (Eq, Show)
 
+-- | 2026-12-13 に、検索結果の読み方を足して、実際のサイトで読めることを確かめた日
+d1213 :: Day
+d1213 = fromGregorian 2026 12 13
+
 -- | 検索を POST で送る販路の決まり（Shopify の Storefront GraphQL など）。
 -- 「{q}」に検索語（JSON の文字列に直したもの）を入れて送る
 data PostSpec = PostSpec
@@ -489,14 +493,18 @@ entries =
           , "2026-11-21：画面ありの agent-browser（ログインなし）で個別ページを開けた（検索は試していない）。ページには、配送先のエリアの地名が出る。"
           ]
       }
-  , (site "ksdenki" "ケーズデンキ" Electronics [KNew] BrowserNormal)
-      { searchNew = Just "https://www.ksdenki.com/search?keyword={q}&sort=4"
+  , (site "ksdenki" "ケーズデンキ" Electronics [KNew] Http)
+      { impersonate = True
+      , searchNew = Just "https://www.ksdenki.com/search?keyword={q}&sort=4"
       , itemPatterns = ["^https://www\\.ksdenki\\.com/item\\?sku="]
       , hints =
-          [ "個別 /item?sku={JAN} の JSON-LD に、価格・在庫がある。送料は本文に出る。"
+          [ "Chrome の指紋（curl-impersonate）で読む（2026-12-13 に確かめた）。"
+          , "一覧は「商品検索結果」の入れ物（section.neoSwiperProd）の itemBlock のカード。価格は「Web価格 ◯円 (税込)」、在庫は itemStockInfo（在庫あり・お取り寄せ）。0件のページは「ご指定の条件に一致する商品情報が見つかりませんでした」。"
+          , "個別 /item?sku={JAN} の JSON-LD に、価格・在庫がある。送料は本文に出る。"
           , "主の商品の値は、itemPriceIncld（税込）・itemPriceBase（税別）・pdStock（在庫）・icoPostage（送料の札）・cmnBtnAddCart（カート）の欄にある。"
           , "2026-11-21：画面ありの agent-browser（ログインなし）で個別ページを開けた。"
           ]
+      , checked = d1213
       }
   , (site "nojima" "ノジマオンライン" Electronics [KNew] Http)
       { impersonate = True

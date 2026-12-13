@@ -18,6 +18,7 @@ import Meguri.Site.Nojima qualified as Nojima
 import Meguri.Site.Shopify qualified as Shopify
 import Meguri.Site.Jmty qualified as Jmty
 import Meguri.Site.Kakaku qualified as Kakaku
+import Meguri.Site.KsDenki qualified as KsDenki
 import Meguri.Site.Malls qualified as Malls
 import Meguri.Site.PayPayFleamarket qualified as PayPayFleamarket
 import Meguri.Site.Rakuma qualified as Rakuma
@@ -42,6 +43,7 @@ adapterFor s = case s.adapter of
   "bookoff" -> BookOff.adapter
   "monotaro" -> Monotaro.adapter
   "nojima" -> Nojima.adapter
+  "ksdenki" -> KsDenki.adapter
   "geo" -> Geo.adapter
   "digimart" -> Digimart.adapter
   "loft" -> DirectStores.loft

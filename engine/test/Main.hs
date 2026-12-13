@@ -188,6 +188,8 @@ goldenTests =
     , itemGolden "monotaro" "item" "https://www.monotaro.com/g/00009310/"
     , listGolden "nojima" "search" "https://online.nojima.co.jp/app/catalog/list/init?searchWord=WH-1000XM5" 200
     , listGolden "nojima" "search-zero" "https://online.nojima.co.jp/app/catalog/list/init?searchWord=ZZQQXX99" 404
+    , listGolden "ksdenki" "search" "https://www.ksdenki.com/search?keyword=WH-1000XM5&sort=4" 200
+    , listGolden "ksdenki" "search-zero" "https://www.ksdenki.com/search?keyword=QZX-99817K&sort=4" 200
     , itemGolden "nojima" "item" "https://online.nojima.co.jp/commodity/1/4548736132573/"
     , listGolden "geo" "search" (searchUrl ShiftJis "https://ec.geo-online.co.jp/shop/goods/search.aspx?search=x&keyword={q}&sort=sp" "ヘッドホン") 200
     , listGolden "geo" "search-zero" (searchUrl ShiftJis "https://ec.geo-online.co.jp/shop/goods/search.aspx?search=x&keyword={q}&sort=sp" "ZZQQXX99") 200

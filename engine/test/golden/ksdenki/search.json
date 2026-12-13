@@ -1,0 +1,657 @@
+{
+    "follow": [],
+    "offers": [
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://www.ksdenki.com/ito/img_public/prod/454682/454682141/4546821412180/IMG_PATH_M/pc/4546821412180_01_01.jpg"
+            },
+            "keys": {
+                "jan": "4546821412180",
+                "model": "ZZ-WHXM5 EAR LB",
+                "sharedStockId": null,
+                "siteItemId": "4546821412180"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "SONY（ソニー） WH-1000XM5対応 イヤーパッド（左側 1個） ZZ-WHXM5 EAR LB"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": null,
+                "raw": "2,200",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 2200
+            },
+            "seller": {
+                "note": "直販（販売者は店そのもの）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "ケーズデンキ"
+            },
+            "shipping": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "site": "ksdenki",
+            "stock": {
+                "note": null,
+                "raw": "お取り寄せ",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": {
+                    "tag": "Backorder"
+                }
+            },
+            "url": "https://www.ksdenki.com/item?sku=4546821412180"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://www.ksdenki.com/ito/img_public/prod/454682/454682141/4546821412197/IMG_PATH_M/pc/4546821412197_01_01.jpg"
+            },
+            "keys": {
+                "jan": "4546821412197",
+                "model": "ZZ-WHXM5 EAR RB",
+                "sharedStockId": null,
+                "siteItemId": "4546821412197"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "SONY（ソニー） WH-1000XM5対応 イヤーパッド（右側 1個） ZZ-WHXM5 EAR RB ブラック"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": null,
+                "raw": "2,200",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 2200
+            },
+            "seller": {
+                "note": "直販（販売者は店そのもの）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "ケーズデンキ"
+            },
+            "shipping": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "site": "ksdenki",
+            "stock": {
+                "note": null,
+                "raw": "お取り寄せ",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": {
+                    "tag": "Backorder"
+                }
+            },
+            "url": "https://www.ksdenki.com/item?sku=4546821412197"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://www.ksdenki.com/ito/img_public/prod/454682/454682141/4546821412203/IMG_PATH_M/pc/4546821412203_01_01.jpg"
+            },
+            "keys": {
+                "jan": "4546821412203",
+                "model": "ZZ-WHXM5 EAR LS",
+                "sharedStockId": null,
+                "siteItemId": "4546821412203"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "SONY（ソニー） WH-1000XM5対応 イヤーパッド（左側 1個） ZZ-WHXM5 EAR LS プラチナシルバー"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": null,
+                "raw": "2,200",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 2200
+            },
+            "seller": {
+                "note": "直販（販売者は店そのもの）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "ケーズデンキ"
+            },
+            "shipping": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "site": "ksdenki",
+            "stock": {
+                "note": null,
+                "raw": "お取り寄せ",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": {
+                    "tag": "Backorder"
+                }
+            },
+            "url": "https://www.ksdenki.com/item?sku=4546821412203"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://www.ksdenki.com/ito/img_public/prod/454682/454682141/4546821412210/IMG_PATH_M/pc/4546821412210_01_01.jpg"
+            },
+            "keys": {
+                "jan": "4546821412210",
+                "model": "ZZ-WHXM5 EAR RS",
+                "sharedStockId": null,
+                "siteItemId": "4546821412210"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "SONY（ソニー） WH-1000XM5対応 イヤーパッド（右側 1個） ZZ-WHXM5 EAR RS プラチナシルバー"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": null,
+                "raw": "2,200",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 2200
+            },
+            "seller": {
+                "note": "直販（販売者は店そのもの）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "ケーズデンキ"
+            },
+            "shipping": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "site": "ksdenki",
+            "stock": {
+                "note": null,
+                "raw": "お取り寄せ",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": {
+                    "tag": "Backorder"
+                }
+            },
+            "url": "https://www.ksdenki.com/item?sku=4546821412210"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://www.ksdenki.com/ito/img_public/prod/454873/454873613/4548736132566/IMG_PATH_M/pc/4548736132566_01_01.jpg"
+            },
+            "keys": {
+                "jan": "4548736132566",
+                "model": "WH-1000XM5 BM",
+                "sharedStockId": null,
+                "siteItemId": "4548736132566"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "SONY（ソニー） Ｂｌｕｅｔｏｏｔｈヘッドホン WH-1000XM5 BM ブラック"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": null,
+                "raw": "40,800",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 40800
+            },
+            "seller": {
+                "note": "直販（販売者は店そのもの）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "ケーズデンキ"
+            },
+            "shipping": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "site": "ksdenki",
+            "stock": {
+                "note": null,
+                "raw": "在庫あり",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": {
+                    "tag": "InStock"
+                }
+            },
+            "url": "https://www.ksdenki.com/item?sku=4548736132566"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://www.ksdenki.com/ito/img_public/prod/454873/454873613/4548736132573/IMG_PATH_M/pc/4548736132573_01_01.jpg"
+            },
+            "keys": {
+                "jan": "4548736132573",
+                "model": "WH-1000XM5 SM",
+                "sharedStockId": null,
+                "siteItemId": "4548736132573"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "SONY（ソニー） Ｂｌｕｅｔｏｏｔｈヘッドホン WH-1000XM5 SM プラチナシルバー"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": null,
+                "raw": "40,800",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 40800
+            },
+            "seller": {
+                "note": "直販（販売者は店そのもの）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "ケーズデンキ"
+            },
+            "shipping": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "site": "ksdenki",
+            "stock": {
+                "note": null,
+                "raw": "在庫あり",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": {
+                    "tag": "InStock"
+                }
+            },
+            "url": "https://www.ksdenki.com/item?sku=4548736132573"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://www.ksdenki.com/ito/img_public/prod/454873/454873616/4548736163560/IMG_PATH_M/pc/4548736163560_01_01.jpg"
+            },
+            "keys": {
+                "jan": "4548736163560",
+                "model": "WH-1000XM5 PM",
+                "sharedStockId": null,
+                "siteItemId": "4548736163560"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "SONY（ソニー） ワイヤレスノイズキャンセリングステレオヘッドセット WH-1000XM5 PM スモーキーピンク"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": null,
+                "raw": "40,800",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 40800
+            },
+            "seller": {
+                "note": "直販（販売者は店そのもの）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "ケーズデンキ"
+            },
+            "shipping": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "site": "ksdenki",
+            "stock": {
+                "note": null,
+                "raw": "在庫あり",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": {
+                    "tag": "InStock"
+                }
+            },
+            "url": "https://www.ksdenki.com/item?sku=4548736163560"
+        }
+    ],
+    "zero": false
+}
