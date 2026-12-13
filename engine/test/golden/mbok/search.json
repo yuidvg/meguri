@@ -1,0 +1,1162 @@
+{
+    "follow": [],
+    "offers": [
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": null,
+                "raw": "新品・未使用の印",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "新品または未使用品"
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://im-c.mbokimg.mbok.jp/1/6/177/525929177.1.jpg"
+            },
+            "keys": {
+                "jan": null,
+                "model": null,
+                "sharedStockId": null,
+                "siteItemId": "525929177"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "auxアダプター 金メッキ 6.5mmオス⇔ 3.5mmメ"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": "現在価格。即決価格あり（額は一覧に無い）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 299
+            },
+            "seller": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "出品者1"
+            },
+            "shipping": {
+                "note": null,
+                "raw": "送料無料の印",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": {
+                    "tag": "Free"
+                }
+            },
+            "site": "mbok",
+            "stock": {
+                "note": "残り 6日（終わる時刻は一覧に無い）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": {
+                    "bids": 0,
+                    "endsAt": "",
+                    "tag": "Auction"
+                }
+            },
+            "url": "https://www.mbok.jp/item/item_525929177.html"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": null,
+                "raw": "新品・未使用の印",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "新品または未使用品"
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://im-c.mbokimg.mbok.jp/0/6/828/524425828.1.jpg"
+            },
+            "keys": {
+                "jan": null,
+                "model": null,
+                "sharedStockId": null,
+                "siteItemId": "524425828"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "ヘッドホン ステレオ延長コード 2m BK"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": "現在価格。即決価格あり（額は一覧に無い）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 300
+            },
+            "seller": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "出品者2"
+            },
+            "shipping": {
+                "note": "一覧に送料の表示なし（送料無料の印が無い）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "site": "mbok",
+            "stock": {
+                "note": "残り 4日（終わる時刻は一覧に無い）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": {
+                    "bids": 0,
+                    "endsAt": "",
+                    "tag": "Auction"
+                }
+            },
+            "url": "https://www.mbok.jp/item/item_524425828.html"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": null,
+                "raw": "新品・未使用の印",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "新品または未使用品"
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://im-c.mbokimg.mbok.jp/3/6/631/526542631.1.jpg"
+            },
+            "keys": {
+                "jan": null,
+                "model": null,
+                "sharedStockId": null,
+                "siteItemId": "526542631"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "ヘッドホン ステレオ延長コード 2m WH"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": "現在価格。即決価格あり（額は一覧に無い）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 300
+            },
+            "seller": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "出品者3"
+            },
+            "shipping": {
+                "note": "一覧に送料の表示なし（送料無料の印が無い）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "site": "mbok",
+            "stock": {
+                "note": "残り 1日（終わる時刻は一覧に無い）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": {
+                    "bids": 0,
+                    "endsAt": "",
+                    "tag": "Auction"
+                }
+            },
+            "url": "https://www.mbok.jp/item/item_526542631.html"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": null,
+                "raw": "新品・未使用の印",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "新品または未使用品"
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://im-c.mbokimg.mbok.jp/2/6/014/527358014.1.jpg"
+            },
+            "keys": {
+                "jan": null,
+                "model": null,
+                "sharedStockId": null,
+                "siteItemId": "527358014"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "猫耳ヘッドフォン ミニチュア BC"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": "現在価格。即決価格あり（額は一覧に無い）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 300
+            },
+            "seller": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "出品者4"
+            },
+            "shipping": {
+                "note": "一覧に送料の表示なし（送料無料の印が無い）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "site": "mbok",
+            "stock": {
+                "note": "残り 2日（終わる時刻は一覧に無い）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": {
+                    "bids": 0,
+                    "endsAt": "",
+                    "tag": "Auction"
+                }
+            },
+            "url": "https://www.mbok.jp/item/item_527358014.html"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "状態の表示なし（新品・未使用の印が無い）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://im-c.mbokimg.mbok.jp/1/6/173/496329173.1.jpg"
+            },
+            "keys": {
+                "jan": null,
+                "model": null,
+                "sharedStockId": null,
+                "siteItemId": "496329173"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "DSドラグレイド2ヘッドホン付き"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": "現在価格。落札できた場合の額",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 350
+            },
+            "seller": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "出品者5"
+            },
+            "shipping": {
+                "note": "一覧に送料の表示なし（送料無料の印が無い）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "site": "mbok",
+            "stock": {
+                "note": "残り 6日（終わる時刻は一覧に無い）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": {
+                    "bids": 0,
+                    "endsAt": "",
+                    "tag": "Auction"
+                }
+            },
+            "url": "https://www.mbok.jp/item/item_496329173.html"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": null,
+                "raw": "新品・未使用の印",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "新品または未使用品"
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://im-c.mbokimg.mbok.jp/0/6/472/525651472.1.jpg"
+            },
+            "keys": {
+                "jan": null,
+                "model": null,
+                "sharedStockId": null,
+                "siteItemId": "525651472"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "オーディオ変換アダプター 6.5mmメス to 3.5mmオス aux変換 マイク 端子変換 合金メッキ ヘッドホン PC スマホ"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": "現在価格。即決価格あり（額は一覧に無い）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 360
+            },
+            "seller": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "出品者6"
+            },
+            "shipping": {
+                "note": null,
+                "raw": "送料無料の印",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": {
+                    "tag": "Free"
+                }
+            },
+            "site": "mbok",
+            "stock": {
+                "note": "残り 18時間（終わる時刻は一覧に無い）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": {
+                    "bids": 0,
+                    "endsAt": "",
+                    "tag": "Auction"
+                }
+            },
+            "url": "https://www.mbok.jp/item/item_525651472.html"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": null,
+                "raw": "新品・未使用の印",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "新品または未使用品"
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://im-c.mbokimg.mbok.jp/0/6/232/527062232.1.jpg"
+            },
+            "keys": {
+                "jan": null,
+                "model": null,
+                "sharedStockId": null,
+                "siteItemId": "527062232"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "auxケーブル 1.5m 3.5mmオス⇔ オス ステレオ オーディオケーブル 150cm スピーカー イヤホン ヘッドホン"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": "現在価格。即決価格あり（額は一覧に無い）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 429
+            },
+            "seller": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "出品者7"
+            },
+            "shipping": {
+                "note": null,
+                "raw": "送料無料の印",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": {
+                    "tag": "Free"
+                }
+            },
+            "site": "mbok",
+            "stock": {
+                "note": "残り 3日（終わる時刻は一覧に無い）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": {
+                    "bids": 0,
+                    "endsAt": "",
+                    "tag": "Auction"
+                }
+            },
+            "url": "https://www.mbok.jp/item/item_527062232.html"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": null,
+                "raw": "新品・未使用の印",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "新品または未使用品"
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://im-c.mbokimg.mbok.jp/0/6/312/526996312.1.jpg"
+            },
+            "keys": {
+                "jan": null,
+                "model": null,
+                "sharedStockId": null,
+                "siteItemId": "526996312"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "ヘッドホン延長コード3m・MHE-C3"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": "現在価格。即決価格あり（額は一覧に無い）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 450
+            },
+            "seller": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "出品者8"
+            },
+            "shipping": {
+                "note": null,
+                "raw": "送料無料の印",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": {
+                    "tag": "Free"
+                }
+            },
+            "site": "mbok",
+            "stock": {
+                "note": "残り 3時間（終わる時刻は一覧に無い）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": {
+                    "bids": 0,
+                    "endsAt": "",
+                    "tag": "Auction"
+                }
+            },
+            "url": "https://www.mbok.jp/item/item_526996312.html"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": null,
+                "raw": "新品・未使用の印",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "新品または未使用品"
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://im-c.mbokimg.mbok.jp/3/6/655/527162655.1.jpg"
+            },
+            "keys": {
+                "jan": null,
+                "model": null,
+                "sharedStockId": null,
+                "siteItemId": "527162655"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "【新商品】イヤホン有線 3.5m マイクリモコン アイフォン 通話"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": "現在価格。落札できた場合の額",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 450
+            },
+            "seller": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "出品者9"
+            },
+            "shipping": {
+                "note": null,
+                "raw": "送料無料の印",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": {
+                    "tag": "Free"
+                }
+            },
+            "site": "mbok",
+            "stock": {
+                "note": "残り 3日（終わる時刻は一覧に無い）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": {
+                    "bids": 0,
+                    "endsAt": "",
+                    "tag": "Auction"
+                }
+            },
+            "url": "https://www.mbok.jp/item/item_527162655.html"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": null,
+                "raw": "新品・未使用の印",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "新品または未使用品"
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://im-c.mbokimg.mbok.jp/3/6/579/527065579.1.jpg"
+            },
+            "keys": {
+                "jan": null,
+                "model": null,
+                "sharedStockId": null,
+                "siteItemId": "527065579"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "片耳 右耳 イヤホン イヤーフック Bluetooth ヘッドセット マイク付き ワイヤレス HIFI 低音 落下防止 60"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": "現在価格。即決価格あり（額は一覧に無い）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 540
+            },
+            "seller": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "出品者10"
+            },
+            "shipping": {
+                "note": null,
+                "raw": "送料無料の印",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": {
+                    "tag": "Free"
+                }
+            },
+            "site": "mbok",
+            "stock": {
+                "note": "残り 2日（終わる時刻は一覧に無い）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": {
+                    "bids": 0,
+                    "endsAt": "",
+                    "tag": "Auction"
+                }
+            },
+            "url": "https://www.mbok.jp/item/item_527065579.html"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": null,
+                "raw": "新品・未使用の印",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "新品または未使用品"
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://im-c.mbokimg.mbok.jp/1/6/445/521645445.1.jpg"
+            },
+            "keys": {
+                "jan": null,
+                "model": null,
+                "sharedStockId": null,
+                "siteItemId": "521645445"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "ヘッドホン延長コード3m便利なVRコントロール付・MHE-VC3"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": "現在価格。即決価格あり（額は一覧に無い）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 598
+            },
+            "seller": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "出品者11"
+            },
+            "shipping": {
+                "note": null,
+                "raw": "送料無料の印",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": {
+                    "tag": "Free"
+                }
+            },
+            "site": "mbok",
+            "stock": {
+                "note": "残り 3時間（終わる時刻は一覧に無い）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": {
+                    "bids": 0,
+                    "endsAt": "",
+                    "tag": "Auction"
+                }
+            },
+            "url": "https://www.mbok.jp/item/item_521645445.html"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": null,
+                "raw": "新品・未使用の印",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "新品または未使用品"
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://im-c.mbokimg.mbok.jp/1/6/337/526694337.1.jpg"
+            },
+            "keys": {
+                "jan": null,
+                "model": null,
+                "sharedStockId": null,
+                "siteItemId": "526694337"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "ヘッドフォン 有線 オーバーイヤーヘッドフォン レトロな オンイヤーヘッドホン80 年代 90 年代のデザイン コード付き 60"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": "現在価格。即決価格あり（額は一覧に無い）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 600
+            },
+            "seller": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "出品者12"
+            },
+            "shipping": {
+                "note": null,
+                "raw": "送料無料の印",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": {
+                    "tag": "Free"
+                }
+            },
+            "site": "mbok",
+            "stock": {
+                "note": "残り 2日（終わる時刻は一覧に無い）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": {
+                    "bids": 0,
+                    "endsAt": "",
+                    "tag": "Auction"
+                }
+            },
+            "url": "https://www.mbok.jp/item/item_526694337.html"
+        }
+    ],
+    "zero": false
+}

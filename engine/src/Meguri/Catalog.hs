@@ -734,7 +734,11 @@ entries =
       { enc = ShiftJis
       , searchUsed = Just "https://www.mbok.jp/_l?q={q}&o=1"
       , itemPatterns = ["^https://www\\.mbok\\.jp/item/item_[0-9]+"]
-      , hints = ["ページも検索語も Shift_JIS。型番で探すと0件になりやすい。"]
+      , hints =
+          [ "ページも検索語も Shift_JIS。型番で探すと0件になりやすい。"
+          , "一覧は li.item-box のカード。額は現在価格で、入札の数と残りの時間（終わる時刻は無い）が並ぶ。印：unused_icon＝新品または未使用品、icon_dce＝即決価格あり（額は一覧に無い）、shipfree_icon＝送料無料。0件のページは「を含むアイテムは見つかりませんでした」。"
+          ]
+      , checked = d1213
       }
   , (site "aucfan" "オークファン" FleaAuction [KInfo] BrowserJs)
       { searchUsed = Just "https://aucfan.com/search1/q-{q}/"

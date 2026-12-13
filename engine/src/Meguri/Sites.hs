@@ -20,6 +20,7 @@ import Meguri.Site.Jmty qualified as Jmty
 import Meguri.Site.Kakaku qualified as Kakaku
 import Meguri.Site.Askul qualified as Askul
 import Meguri.Site.KsDenki qualified as KsDenki
+import Meguri.Site.Mbok qualified as Mbok
 import Meguri.Site.Tanomail qualified as Tanomail
 import Meguri.Site.Malls qualified as Malls
 import Meguri.Site.PayPayFleamarket qualified as PayPayFleamarket
@@ -48,6 +49,7 @@ adapterFor s = case s.adapter of
   "monotaro" -> Monotaro.adapter
   "nojima" -> Nojima.adapter
   "ksdenki" -> KsDenki.adapter
+  "mbok" -> Mbok.adapter
   "askul" -> Askul.adapter
   "tanomail" -> Tanomail.adapter
   "yodobashi" -> Yodobashi.adapter

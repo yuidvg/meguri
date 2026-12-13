@@ -81,6 +81,7 @@ library
     Meguri.Site.KsDenki
     Meguri.Site.Tanomail
     Meguri.Site.Malls
+    Meguri.Site.Mbok
     Meguri.Site.Monotaro
     Meguri.Site.Nojima
     Meguri.Site.PayPayFleamarket
