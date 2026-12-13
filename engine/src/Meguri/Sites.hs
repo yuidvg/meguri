@@ -23,6 +23,7 @@ import Meguri.Site.Malls qualified as Malls
 import Meguri.Site.PayPayFleamarket qualified as PayPayFleamarket
 import Meguri.Site.Rakuma qualified as Rakuma
 import Meguri.Site.Rakuten qualified as Rakuten
+import Meguri.Site.RakutenBooks qualified as RakutenBooks
 import Meguri.Site.TreasureFactory qualified as TreasureFactory
 import Meguri.Site.YahooShopping qualified as YahooShopping
 import Meguri.Site.Yahuoku qualified as Yahuoku
@@ -44,6 +45,7 @@ adapterFor s = case s.adapter of
   "monotaro" -> Monotaro.adapter
   "nojima" -> Nojima.adapter
   "ksdenki" -> KsDenki.adapter
+  "rakuten-books" -> RakutenBooks.adapter
   "geo" -> Geo.adapter
   "digimart" -> Digimart.adapter
   "loft" -> DirectStores.loft

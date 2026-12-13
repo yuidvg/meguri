@@ -1,0 +1,2764 @@
+{
+    "follow": [],
+    "offers": [
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://tshop.r10s.jp/rakutenkobo-ebooks/cabinet/1572/2000002671572.jpg"
+            },
+            "keys": {
+                "jan": "9781310938276",
+                "model": null,
+                "sharedStockId": null,
+                "siteItemId": "13928335"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "A Preposterous Portfolio of Parodies: Free Selections from Spoofs of The Hobbit, Game of Thrones, Harry Potter, Star Trek and More [電子書籍版]"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": null,
+                "raw": "無料",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 0
+            },
+            "seller": {
+                "note": "一覧に販売者の表示なし（電子書籍）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "shipping": {
+                "note": "一覧に送料の表示なし（個別ページで確かめる）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "site": "rakuten-books",
+            "stock": {
+                "note": "一覧に在庫の表示なし",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "url": "https://books.rakuten.co.jp/rk/0473f6007a0331eea3e33d9a7628d074/"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://tshop.r10s.jp/rakutenkobo-ebooks/cabinet/2343/2000014862343.jpg"
+            },
+            "keys": {
+                "jan": "9780063144590",
+                "model": null,
+                "sharedStockId": null,
+                "siteItemId": "23343188"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "The Magic of MinaLima Celebrating the Graphic Design Studio Behind the Harry Potter & Fantastic Beasts Films[電子書籍版]"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": null,
+                "raw": "15円",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 15
+            },
+            "seller": {
+                "note": "一覧に販売者の表示なし（電子書籍）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "shipping": {
+                "note": "一覧に送料の表示なし（個別ページで確かめる）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "site": "rakuten-books",
+            "stock": {
+                "note": "一覧に在庫の表示なし",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "url": "https://books.rakuten.co.jp/rk/f93bba3e98fe3c709515109071221208/"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://tshop.r10s.jp/rakutenkobo-ebooks/cabinet/1449/2000016011449.jpg"
+            },
+            "keys": {
+                "jan": "1230008319265",
+                "model": null,
+                "sharedStockId": null,
+                "siteItemId": "23859621"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "Harry Potter [電子書籍版]"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": null,
+                "raw": "80円",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 80
+            },
+            "seller": {
+                "note": "一覧に販売者の表示なし（電子書籍）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "shipping": {
+                "note": "一覧に送料の表示なし（個別ページで確かめる）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "site": "rakuten-books",
+            "stock": {
+                "note": "一覧に在庫の表示なし",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "url": "https://books.rakuten.co.jp/rk/cb8358a398733ae48f664cba75ea0830/"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://tshop.r10s.jp/rakutenkobo-ebooks/cabinet/1823/2000003921823.jpg"
+            },
+            "keys": {
+                "jan": "9781311741936",
+                "model": null,
+                "sharedStockId": null,
+                "siteItemId": "16938467"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "Harry Potter And Other Bestselling Books Initially Rejected [電子書籍版]"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": null,
+                "raw": "150円",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 150
+            },
+            "seller": {
+                "note": "一覧に販売者の表示なし（電子書籍）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "shipping": {
+                "note": "一覧に送料の表示なし（個別ページで確かめる）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "site": "rakuten-books",
+            "stock": {
+                "note": "一覧に在庫の表示なし",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "url": "https://books.rakuten.co.jp/rk/63f651761b393f39ac1830b89c40fc5b/"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://tshop.r10s.jp/rakutenkobo-ebooks/cabinet/0317/2000003800317.jpg"
+            },
+            "keys": {
+                "jan": "1230000781688",
+                "model": null,
+                "sharedStockId": null,
+                "siteItemId": "15091729"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "Rewriting Harry Potter [電子書籍版]"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": null,
+                "raw": "173円",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 173
+            },
+            "seller": {
+                "note": "一覧に販売者の表示なし（電子書籍）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "shipping": {
+                "note": "一覧に送料の表示なし（個別ページで確かめる）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "site": "rakuten-books",
+            "stock": {
+                "note": "一覧に在庫の表示なし",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "url": "https://books.rakuten.co.jp/rk/5cc5ec7398393a998cab908da1060aa3/"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://tshop.r10s.jp/rakutenkobo-ebooks/cabinet/6973/2000011946973.jpg"
+            },
+            "keys": {
+                "jan": "1230005777914",
+                "model": null,
+                "sharedStockId": null,
+                "siteItemId": "21584050"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "HARRY POTTER AND THE CHAMBER OF SECRETS [電子書籍版]"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": null,
+                "raw": "173円",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 173
+            },
+            "seller": {
+                "note": "一覧に販売者の表示なし（電子書籍）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "shipping": {
+                "note": "一覧に送料の表示なし（個別ページで確かめる）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "site": "rakuten-books",
+            "stock": {
+                "note": "一覧に在庫の表示なし",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "url": "https://books.rakuten.co.jp/rk/25af4e8e21ab389f98f4125125137118/"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://tshop.r10s.jp/rakutenkobo-ebooks/cabinet/0355/2000008480355.jpg"
+            },
+            "keys": {
+                "jan": "9783738039986",
+                "model": null,
+                "sharedStockId": null,
+                "siteItemId": "21087043"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "Die Neun erfolgreichsten Filmreihen der Filmgeschichte Die ganze Welt der Kinogeschichte - Von Transformers bis Harry Potter[電子書籍版]"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": null,
+                "raw": "200円",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 200
+            },
+            "seller": {
+                "note": "一覧に販売者の表示なし（電子書籍）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "shipping": {
+                "note": "一覧に送料の表示なし（個別ページで確かめる）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "site": "rakuten-books",
+            "stock": {
+                "note": "一覧に在庫の表示なし",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "url": "https://books.rakuten.co.jp/rk/21a4febe1e373ad6aa62fd65c040195c/"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://tshop.r10s.jp/rakutenkobo-ebooks/cabinet/8440/2000007168440.jpg"
+            },
+            "keys": {
+                "jan": null,
+                "model": null,
+                "sharedStockId": null,
+                "siteItemId": "18094099"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "［音声DL付き］『ハリー・ポッター』のその後、次なる使命は？ J・K・ローリング（CNNEE ベスト・セレクション インタビュー27） CNNEE ベスト・セレクション インタビュー27[電子書籍版]"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": null,
+                "raw": "204円",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 204
+            },
+            "seller": {
+                "note": "一覧に販売者の表示なし（電子書籍）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "shipping": {
+                "note": "一覧に送料の表示なし（個別ページで確かめる）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "site": "rakuten-books",
+            "stock": {
+                "note": "一覧に在庫の表示なし",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "url": "https://books.rakuten.co.jp/rk/6d3e778d30ed3e6d974d5c1b65c0379e/"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://tshop.r10s.jp/rakutenkobo-ebooks/cabinet/6778/2000004426778.jpg"
+            },
+            "keys": {
+                "jan": null,
+                "model": null,
+                "sharedStockId": null,
+                "siteItemId": "15700786"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "Tamilaga Harry Potter Kadhaigal （Pustaka Digital Media）[電子書籍版]"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": null,
+                "raw": "205円",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 205
+            },
+            "seller": {
+                "note": "一覧に販売者の表示なし（電子書籍）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "shipping": {
+                "note": "一覧に送料の表示なし（個別ページで確かめる）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "site": "rakuten-books",
+            "stock": {
+                "note": "一覧に在庫の表示なし",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "url": "https://books.rakuten.co.jp/rk/16ad1cad55ee36608a53bf3fd929f675/"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://tshop.r10s.jp/rakutenkobo-ebooks/cabinet/6501/2000008106501.jpg"
+            },
+            "keys": {
+                "jan": "1230003676639",
+                "model": null,
+                "sharedStockId": null,
+                "siteItemId": "18881914"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "涙の数だけ強くなる！ 「フジコ・ヘミング」「J・K・ローリング」（ハリーポッター著者）二人の女性から学ぶ、失敗と挫折を乗り越える方法とは？[電子書籍版]"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": null,
+                "raw": "299円",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 299
+            },
+            "seller": {
+                "note": "一覧に販売者の表示なし（電子書籍）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "shipping": {
+                "note": "一覧に送料の表示なし（個別ページで確かめる）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "site": "rakuten-books",
+            "stock": {
+                "note": "一覧に在庫の表示なし",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "url": "https://books.rakuten.co.jp/rk/5ecacb39e71c3129b25ad9d82813538c/"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://tshop.r10s.jp/rakutenkobo-ebooks/cabinet/1355/2000000781355.jpg"
+            },
+            "keys": {
+                "jan": null,
+                "model": null,
+                "sharedStockId": null,
+                "siteItemId": "12211735"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "Adventures in Movies An Intimate Chronicle of 25 Years Working in the Film Industry from Roger Rabbit to Harry Potter （1）[電子書籍版]"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": null,
+                "raw": "314円",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 314
+            },
+            "seller": {
+                "note": "一覧に販売者の表示なし（電子書籍）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "shipping": {
+                "note": "一覧に送料の表示なし（個別ページで確かめる）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "site": "rakuten-books",
+            "stock": {
+                "note": "一覧に在庫の表示なし",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "url": "https://books.rakuten.co.jp/rk/6500a887752636e4b68bf0f84ce49304/"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://tshop.r10s.jp/book/cabinet/0184/01842135.jpg"
+            },
+            "keys": {
+                "jan": "2100010014955",
+                "model": null,
+                "sharedStockId": null,
+                "siteItemId": "12843815"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "【85％OFF】 輸入 ハリーポッター 不死鳥の騎士団 2008カレンダー"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": null,
+                "raw": "330円",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 330
+            },
+            "seller": {
+                "note": "直販（販売者は店そのもの）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "楽天ブックス"
+            },
+            "shipping": {
+                "note": null,
+                "raw": "送料無料",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": {
+                    "tag": "Free"
+                }
+            },
+            "site": "rakuten-books",
+            "stock": {
+                "note": null,
+                "raw": "ご注文できない商品",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": {
+                    "tag": "OutOfStock"
+                }
+            },
+            "url": "https://books.rakuten.co.jp/rb/5517556/"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://tshop.r10s.jp/rakutenkobo-ebooks/cabinet/5752/2000013625752.jpg"
+            },
+            "keys": {
+                "jan": "9788727091600",
+                "model": null,
+                "sharedStockId": null,
+                "siteItemId": "22648813"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "Nienawiść, pożądanie i odrobina magii: 3 opowiadania erotyczne inspirowane dynamiką Harry Potter/Draco Malfoy [電子書籍版]"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": null,
+                "raw": "330円",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 330
+            },
+            "seller": {
+                "note": "一覧に販売者の表示なし（電子書籍）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "shipping": {
+                "note": "一覧に送料の表示なし（個別ページで確かめる）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "site": "rakuten-books",
+            "stock": {
+                "note": "一覧に在庫の表示なし",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "url": "https://books.rakuten.co.jp/rk/f810b3b0f6bb316f8155c02db9eb61a6/"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://tshop.r10s.jp/rakutenkobo-ebooks/cabinet/0867/2000012770867.jpg"
+            },
+            "keys": {
+                "jan": "9781782815853",
+                "model": null,
+                "sharedStockId": null,
+                "siteItemId": "22211520"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "Harry Potter Quiz Book [電子書籍版]"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": null,
+                "raw": "332円",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 332
+            },
+            "seller": {
+                "note": "一覧に販売者の表示なし（電子書籍）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "shipping": {
+                "note": "一覧に送料の表示なし（個別ページで確かめる）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "site": "rakuten-books",
+            "stock": {
+                "note": "一覧に在庫の表示なし",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "url": "https://books.rakuten.co.jp/rk/373b79ab816a3edb8036edc26e70a5d5/"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://tshop.r10s.jp/rakutenkobo-ebooks/cabinet/2603/2000002312603.jpg"
+            },
+            "keys": {
+                "jan": null,
+                "model": null,
+                "sharedStockId": null,
+                "siteItemId": "13594617"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "The Big Book of Harry Potter Trivia [電子書籍版]"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": null,
+                "raw": "347円",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 347
+            },
+            "seller": {
+                "note": "一覧に販売者の表示なし（電子書籍）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "shipping": {
+                "note": "一覧に送料の表示なし（個別ページで確かめる）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "site": "rakuten-books",
+            "stock": {
+                "note": "一覧に在庫の表示なし",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "url": "https://books.rakuten.co.jp/rk/b9842bb00b7d3d0c9ce03a76c7c62188/"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://tshop.r10s.jp/rakutenkobo-ebooks/cabinet/7416/2000001097416.jpg"
+            },
+            "keys": {
+                "jan": "9781476249513",
+                "model": null,
+                "sharedStockId": null,
+                "siteItemId": "12515746"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "Henry Potty and the Pet Rock: An Unauthorized Harry Potter Parody [電子書籍版]"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": null,
+                "raw": "350円",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 350
+            },
+            "seller": {
+                "note": "一覧に販売者の表示なし（電子書籍）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "shipping": {
+                "note": "一覧に送料の表示なし（個別ページで確かめる）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "site": "rakuten-books",
+            "stock": {
+                "note": "一覧に在庫の表示なし",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "url": "https://books.rakuten.co.jp/rk/2e9f093433d8427b9b813a26c5b6f535/"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://tshop.r10s.jp/rakutenkobo-ebooks/cabinet/9589/2000010599589.jpg"
+            },
+            "keys": {
+                "jan": "9798201696900",
+                "model": null,
+                "sharedStockId": null,
+                "siteItemId": "20630271"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "Unofficial Harry Potter Cookbook: a Culinary Adventure With 90 Magical Recipes For Wizards And Non-Wizards [電子書籍版]"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": null,
+                "raw": "350円",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 350
+            },
+            "seller": {
+                "note": "一覧に販売者の表示なし（電子書籍）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "shipping": {
+                "note": "一覧に送料の表示なし（個別ページで確かめる）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "site": "rakuten-books",
+            "stock": {
+                "note": "一覧に在庫の表示なし",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "url": "https://books.rakuten.co.jp/rk/3b6bcf6a4a6a379ea75a6a951317c71e/"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://tshop.r10s.jp/rakutenkobo-ebooks/cabinet/1178/2000012791178.jpg"
+            },
+            "keys": {
+                "jan": "9780857901682",
+                "model": null,
+                "sharedStockId": null,
+                "siteItemId": "22228991"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "JK Rowling and Harry Potter Phenomenom [電子書籍版]"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": null,
+                "raw": "361円",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 361
+            },
+            "seller": {
+                "note": "一覧に販売者の表示なし（電子書籍）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "shipping": {
+                "note": "一覧に送料の表示なし（個別ページで確かめる）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "site": "rakuten-books",
+            "stock": {
+                "note": "一覧に在庫の表示なし",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "url": "https://books.rakuten.co.jp/rk/ffe911b75bf43aa6a0431ba19625cac9/"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://tshop.r10s.jp/book/cabinet/noimage_01.gif"
+            },
+            "keys": {
+                "jan": "4528189341357",
+                "model": null,
+                "sharedStockId": null,
+                "siteItemId": "16907828"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "【バーゲン本】【送料無料】DVD＞ハリーポッターと秘密の部屋DVD BOX【バーゲンブック】 （＜DVD＞）"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": null,
+                "raw": "408円",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 408
+            },
+            "seller": {
+                "note": "直販（販売者は店そのもの）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "楽天ブックス"
+            },
+            "shipping": {
+                "note": null,
+                "raw": "送料無料",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": {
+                    "tag": "Free"
+                }
+            },
+            "site": "rakuten-books",
+            "stock": {
+                "note": null,
+                "raw": "ご注文できない商品",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": {
+                    "tag": "OutOfStock"
+                }
+            },
+            "url": "https://books.rakuten.co.jp/rb/12747328/"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://tshop.r10s.jp/book/cabinet/noimage_01.gif"
+            },
+            "keys": {
+                "jan": "4528189341340",
+                "model": null,
+                "sharedStockId": null,
+                "siteItemId": "16907829"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "【バーゲン本】【送料無料】DVD＞ハリーポッターと賢者の石DVD BOX【バーゲンブック】 （＜DVD＞）"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": null,
+                "raw": "408円",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 408
+            },
+            "seller": {
+                "note": "直販（販売者は店そのもの）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "楽天ブックス"
+            },
+            "shipping": {
+                "note": null,
+                "raw": "送料無料",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": {
+                    "tag": "Free"
+                }
+            },
+            "site": "rakuten-books",
+            "stock": {
+                "note": null,
+                "raw": "ご注文できない商品",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": {
+                    "tag": "OutOfStock"
+                }
+            },
+            "url": "https://books.rakuten.co.jp/rb/12747327/"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://tshop.r10s.jp/book/cabinet/noimage_01.gif"
+            },
+            "keys": {
+                "jan": "9784797971026",
+                "model": null,
+                "sharedStockId": null,
+                "siteItemId": "12027158"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "ハリー・ポッターフィルムシール"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": null,
+                "raw": "440円",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 440
+            },
+            "seller": {
+                "note": "直販（販売者は店そのもの）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "楽天ブックス"
+            },
+            "shipping": {
+                "note": null,
+                "raw": "送料無料",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": {
+                    "tag": "Free"
+                }
+            },
+            "site": "rakuten-books",
+            "stock": {
+                "note": null,
+                "raw": "ご注文できない商品",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": {
+                    "tag": "OutOfStock"
+                }
+            },
+            "url": "https://books.rakuten.co.jp/rb/2003960/"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://tshop.r10s.jp/book/cabinet/noimage_01.gif"
+            },
+            "keys": {
+                "jan": "9784797971071",
+                "model": null,
+                "sharedStockId": null,
+                "siteItemId": "14953784"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "ハリー・ポッターホログラムクリアファイル赤"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": null,
+                "raw": "440円",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 440
+            },
+            "seller": {
+                "note": "直販（販売者は店そのもの）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "楽天ブックス"
+            },
+            "shipping": {
+                "note": null,
+                "raw": "送料無料",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": {
+                    "tag": "Free"
+                }
+            },
+            "site": "rakuten-books",
+            "stock": {
+                "note": null,
+                "raw": "ご注文できない商品",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": {
+                    "tag": "OutOfStock"
+                }
+            },
+            "url": "https://books.rakuten.co.jp/rb/8603393/"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://tshop.r10s.jp/book/cabinet/noimage_01.gif"
+            },
+            "keys": {
+                "jan": "9784797971064",
+                "model": null,
+                "sharedStockId": null,
+                "siteItemId": "14953795"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "ハリー・ポッターホログラムクリアファイル青"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": null,
+                "raw": "440円",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 440
+            },
+            "seller": {
+                "note": "直販（販売者は店そのもの）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "楽天ブックス"
+            },
+            "shipping": {
+                "note": null,
+                "raw": "送料無料",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": {
+                    "tag": "Free"
+                }
+            },
+            "site": "rakuten-books",
+            "stock": {
+                "note": null,
+                "raw": "ご注文できない商品",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": {
+                    "tag": "OutOfStock"
+                }
+            },
+            "url": "https://books.rakuten.co.jp/rb/8603409/"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://tshop.r10s.jp/rakutenkobo-ebooks/cabinet/5354/2000008135354.jpg"
+            },
+            "keys": {
+                "jan": "9781789821826",
+                "model": null,
+                "sharedStockId": null,
+                "siteItemId": "18908719"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "101 Amazing Facts about J.K. Rowling ...and Harry Potter （Jack Goldstein Books）[電子書籍版]"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": null,
+                "raw": "442円",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 442
+            },
+            "seller": {
+                "note": "一覧に販売者の表示なし（電子書籍）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "shipping": {
+                "note": "一覧に送料の表示なし（個別ページで確かめる）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "site": "rakuten-books",
+            "stock": {
+                "note": "一覧に在庫の表示なし",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "url": "https://books.rakuten.co.jp/rk/d1dd7471dc583382ac5faa21b94916fa/"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://tshop.r10s.jp/rakutenkobo-ebooks/cabinet/4347/2000006454347.jpg"
+            },
+            "keys": {
+                "jan": "9788828325840",
+                "model": null,
+                "sharedStockId": null,
+                "siteItemId": "17487590"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "I \"fantastici\" mondi dei bambini non solo Harry Potter[電子書籍版]"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": null,
+                "raw": "473円",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 473
+            },
+            "seller": {
+                "note": "一覧に販売者の表示なし（電子書籍）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "shipping": {
+                "note": "一覧に送料の表示なし（個別ページで確かめる）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "site": "rakuten-books",
+            "stock": {
+                "note": "一覧に在庫の表示なし",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "url": "https://books.rakuten.co.jp/rk/62fdc3f4a9ed3fefa7801989af1787bd/"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://tshop.r10s.jp/book/cabinet/5070/9784796665070.jpg"
+            },
+            "keys": {
+                "jan": "9784796665070",
+                "model": null,
+                "sharedStockId": null,
+                "siteItemId": "12990377"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "ハリー・ポッターperfect book （宝島社文庫）"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": null,
+                "raw": "481円",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 481
+            },
+            "seller": {
+                "note": "直販（販売者は店そのもの）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "楽天ブックス"
+            },
+            "shipping": {
+                "note": null,
+                "raw": "送料無料",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": {
+                    "tag": "Free"
+                }
+            },
+            "site": "rakuten-books",
+            "stock": {
+                "note": null,
+                "raw": "ご注文できない商品",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": {
+                    "tag": "OutOfStock"
+                }
+            },
+            "url": "https://books.rakuten.co.jp/rb/5784649/"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://tshop.r10s.jp/rakutenkobo-ebooks/cabinet/8050/2000000708050.jpg"
+            },
+            "keys": {
+                "jan": "9781476346434",
+                "model": null,
+                "sharedStockId": null,
+                "siteItemId": "12133379"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "Henry Potty and the Deathly Paper Shortage: The Unauthorized Harry Potter Parody [電子書籍版]"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": null,
+                "raw": "500円",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 500
+            },
+            "seller": {
+                "note": "一覧に販売者の表示なし（電子書籍）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "shipping": {
+                "note": "一覧に送料の表示なし（個別ページで確かめる）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "site": "rakuten-books",
+            "stock": {
+                "note": "一覧に在庫の表示なし",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "url": "https://books.rakuten.co.jp/rk/5d444e9797014d2badb284f67815e075/"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://tshop.r10s.jp/rakutenkobo-ebooks/cabinet/6158/2000002026158.jpg"
+            },
+            "keys": {
+                "jan": "9781498981651",
+                "model": null,
+                "sharedStockId": null,
+                "siteItemId": "13332693"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "Harry Potter - True or False? GWhizBooks.com[電子書籍版]"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": null,
+                "raw": "500円",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 500
+            },
+            "seller": {
+                "note": "一覧に販売者の表示なし（電子書籍）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "shipping": {
+                "note": "一覧に送料の表示なし（個別ページで確かめる）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "site": "rakuten-books",
+            "stock": {
+                "note": "一覧に在庫の表示なし",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "url": "https://books.rakuten.co.jp/rk/af0e786f709b36c3aff9ba05938be216/"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://tshop.r10s.jp/rakutenkobo-ebooks/cabinet/7779/2000004777779.jpg"
+            },
+            "keys": {
+                "jan": "9781370731923",
+                "model": null,
+                "sharedStockId": null,
+                "siteItemId": "15999860"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "What Most People Don't Know About Harry Potter What Most People Don't Know..., #7[電子書籍版]"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": null,
+                "raw": "500円",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 500
+            },
+            "seller": {
+                "note": "一覧に販売者の表示なし（電子書籍）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "shipping": {
+                "note": "一覧に送料の表示なし（個別ページで確かめる）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "site": "rakuten-books",
+            "stock": {
+                "note": "一覧に在庫の表示なし",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "url": "https://books.rakuten.co.jp/rk/8bf39418f0d13d5cb9d794206ac846de/"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://tshop.r10s.jp/rakutenkobo-ebooks/cabinet/6092/2000004856092.jpg"
+            },
+            "keys": {
+                "jan": "9781370476534",
+                "model": null,
+                "sharedStockId": null,
+                "siteItemId": "16080485"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "Harry Potter and Myth: The Legends behind Cursed Child, Fantastic Beasts, and all the Hero’s Journeys [電子書籍版]"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": null,
+                "raw": "500円",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 500
+            },
+            "seller": {
+                "note": "一覧に販売者の表示なし（電子書籍）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "shipping": {
+                "note": "一覧に送料の表示なし（個別ページで確かめる）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "site": "rakuten-books",
+            "stock": {
+                "note": "一覧に在庫の表示なし",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "url": "https://books.rakuten.co.jp/rk/846621f0ae7e306588f71cadb8599a47/"
+        }
+    ],
+    "zero": false
+}

@@ -84,6 +84,7 @@ library
     Meguri.Site.PayPayFleamarket
     Meguri.Site.Rakuma
     Meguri.Site.Rakuten
+    Meguri.Site.RakutenBooks
     Meguri.Site.Shopify
     Meguri.Site.Store
     Meguri.Site.TreasureFactory

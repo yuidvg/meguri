@@ -190,6 +190,9 @@ goldenTests =
     , listGolden "nojima" "search-zero" "https://online.nojima.co.jp/app/catalog/list/init?searchWord=ZZQQXX99" 404
     , listGolden "ksdenki" "search" "https://www.ksdenki.com/search?keyword=WH-1000XM5&sort=4" 200
     , listGolden "ksdenki" "search-zero" "https://www.ksdenki.com/search?keyword=QZX-99817K&sort=4" 200
+    , listGolden "rakuten-books" "search" "https://books.rakuten.co.jp/search?sitem=%E3%83%8F%E3%83%AA%E3%83%BC%E3%83%9D%E3%83%83%E3%82%BF%E3%83%BC&s=4" 200
+    , listGolden "rakuten-books" "search-related" "https://books.rakuten.co.jp/search?sitem=WH-1000XM5&s=4" 200
+    , listGolden "rakuten-books" "search-zero" "https://books.rakuten.co.jp/search?sitem=QZX-99817K&s=4" 200
     , itemGolden "nojima" "item" "https://online.nojima.co.jp/commodity/1/4548736132573/"
     , listGolden "geo" "search" (searchUrl ShiftJis "https://ec.geo-online.co.jp/shop/goods/search.aspx?search=x&keyword={q}&sort=sp" "ヘッドホン") 200
     , listGolden "geo" "search-zero" (searchUrl ShiftJis "https://ec.geo-online.co.jp/shop/goods/search.aspx?search=x&keyword={q}&sort=sp" "ZZQQXX99") 200

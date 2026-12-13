@@ -974,10 +974,15 @@ entries =
           , "2026-11-21：店は本文の「ショップ：」の欄。送料は商品ページに無い。"
           ]
       }
-  , (site "rakuten-books" "楽天ブックス" ItemSpecific [KNew] BrowserJs)
+  , (site "rakuten-books" "楽天ブックス" ItemSpecific [KNew] Http)
       { searchNew = Just "https://books.rakuten.co.jp/search?sitem={q}&s=4"
-      , itemPatterns = ["^https://books\\.rakuten\\.co\\.jp/rb/[0-9]+"]
-      , hints = ["検索は HTTP で取れる。個別 /rb/{番号}/ は HTTP だと「見つかりません」が返るので、ブラウザで開く。"]
+      , itemPatterns = ["^https://books\\.rakuten\\.co\\.jp/rb/[0-9]+", "^https://books\\.rakuten\\.co\\.jp/rk/[0-9a-f]+"]
+      , hints =
+          [ "一覧は rbcomp__item-list__item のカード。価格は「◯円 (税込)」（隣の「旧定価」は読まない）、在庫は rbcomp__item-list__item__stock、ISBN・JAN は data-isbn-jan。紙の本・CD などは /rb/{番号}/、電子書籍（楽天Kobo）は /rk/{番号}/。"
+          , "0件のページは「「楽天ブックス」内には商品が見つかりませんでした」。そのあとに「代わりに…関連する検索結果を表示しています」と、語を含まない商品が並ぶことがある（読まない）。"
+          , "個別 /rb/{番号}/ は HTTP だと「見つかりません」が返るので、ブラウザで開く。"
+          ]
+      , checked = d1213
       }
   , (site "honto" "honto" ItemSpecific [KNew] Http)
       { searchNew = Just "https://honto.jp/netstore/search.html?k={q}"
