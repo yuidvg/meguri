@@ -164,14 +164,14 @@ data Way
 -- | 取りに行くかを決める。
 --
 -- 検索URLがあれば、段によらず取りに行く。段は前に確かめたときの見込みで、その検索の結果は、その取得から決まる。
--- 「HTTP で一覧を読める」と確かめてある販路（段が HTTP で、読み方がある）のほかは、試しの取得として記録する。
+-- 「HTTP で一覧を読める」と確かめてある販路（段が HTTP か「一覧だけ HTTP」で、読み方がある）のほかは、試しの取得として記録する。
 -- 取りに行かないのは、対象外と、検索URLを組み立てられない販路だけ。後者は、カタログの記録
 -- （止まっている・読めなかった）か、入り方を返す
 wayOf :: Lookup -> Way
 wayOf j = case (j.fixed, j.channel.tier, j.url) of
   (Just why, _, _) -> Leave why "カタログ"
   (_, TierOutOfScope, _) -> Leave (OutOfScope hint) "カタログ"
-  (_, tier, Just u) -> Go u (if tier == Http && isJust (adapterFor j.channel).listX then "HTTP" else trialMethod)
+  (_, tier, Just u) -> Go u (if listByHttp tier && isJust (adapterFor j.channel).listX then "HTTP" else trialMethod)
   (_, TierStopped why, Nothing) -> Leave (StoppedBefore (show j.channel.checked) why) "カタログ（日を改めて開き直す）"
   (_, TierBlocked, Nothing) -> Leave (BlockedBefore (show j.channel.checked) hint) "カタログ"
   (_, BrowserNormal, Nothing) -> Leave (NeedsBrowser entry) "通常のブラウザで開く"

@@ -458,6 +458,7 @@ sitesMd health =
     , "- 見出しの（ ）は、個別ページまで読めた方法。"
     , "  - HTTP可：HTMLを取るだけで読めた。"
     , "  - 個別ページだけHTTP可：検索結果はJSで描画されるが、個別ページはHTMLを取るだけで読めた。"
+    , "  - 一覧だけHTTP可：検索結果はHTMLを取るだけで読めたが、個別ページはブラウザでないと開けない。"
     , "  - ブラウザ要：JSで描画されるので、ヘッドレスでも構わないのでブラウザが要る。"
     , "  - 通常のブラウザ要：HTTP もヘッドレスも拒否されたが、画面ありの通常のブラウザでは読めた。"
     , "  - 停止中：その日は止まっていた。　不可：どの方法でも読めなかった。　対象外：買う販路ではない。"
@@ -540,6 +541,7 @@ reachOf s
             (Http, True, True) -> Just ReachBoth
             (Http, True, False) -> Just ReachList
             (Http, False, True) -> Just ReachItem
+            (HttpList, True, _) -> Just ReachList
             (HttpItem, _, True) -> Just ReachItem
             (Http, False, False) -> Just ReachGeneric
             (HttpItem, _, False) -> Just ReachGeneric

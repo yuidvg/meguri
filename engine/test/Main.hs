@@ -432,8 +432,12 @@ attemptTests =
             tierOf sid = (chan sid).tier
         tierOf "rakuten" @?= Http
         wayOf (job "rakuten" (Just "https://example.test/s")) @?= Go "https://example.test/s" "HTTP"
+        -- 一覧だけ HTTP で読む段（個別ページは bm-verify の待ちページ）も、一覧は確かめてある取得
+        tierOf "geo" @?= HttpList
+        wayOf (Lookup (chan "geo") "q" Used (Just "https://example.test/s") Nothing Nothing) @?= Go "https://example.test/s" "HTTP"
         -- 通常のブラウザが要ると確かめた販路・JS描画の販路・個別だけ HTTP の販路にも、取りに行く
         tierOf "yodobashi" @?= BrowserNormal
+        listByHttp <$> [Http, HttpList, HttpItem, BrowserJs, BrowserNormal] @?= [True, True, False, False, False]
         for_ ["yodobashi", "amazon", "mercari", "costco"] $ \sid ->
           wayOf (job sid (Just "https://example.test/s")) @?= Go "https://example.test/s" trialMethod
         -- 検索URLが無ければ、取りに行かない

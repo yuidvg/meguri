@@ -73,9 +73,10 @@ checkSite f day everything s = case s.tier of
     NotFound -> "HTTP 404"
     _ -> troubleText a
   browserTier t = t `elem` [BrowserJs, BrowserNormal, TierBlocked]
-  http = s.tier == Http
+  http = listByHttp s.tier
   adapter = adapterFor s
-  listOnly = isJust adapter.listX && isNothing adapter.itemX
+  -- 個別ページは読めなくてよい販路：段が「一覧だけ HTTP」か、アダプタが個別ページの読み方を持たない
+  listOnly = s.tier == HttpList || (isJust adapter.listX && isNothing adapter.itemX)
   kind = if isJust s.searchNew then New else Used
   target = searchUrl s.enc <$> (s.searchNew <|> s.searchUsed) <*> Just s.sample
 
@@ -121,7 +122,7 @@ checkSite f day everything s = case s.tier of
                   , True
                   )
             Unconfirmed -> ("個別：何も読めない", False)
-          -- 一覧だけ読む販路（アダプタが個別ページを持たない。geo）は、個別ページが読めなくても段のとおり
+          -- 一覧だけ読む販路（geo）は、個別ページが読めなくても段のとおり
           ItemUnread as -> ("個別：" <> maybe "読めない" said (head as), browserTier s.tier || listOnly)
     pure (h searchText itemText (searchOk && itemOk))
 

@@ -110,7 +110,7 @@ Request
   - 取りに行かないのは、買う販路でないもの（対象外）と、検索URLを組み立てられないものだけ。後者は、入り方（`NeedsBrowser`）か、カタログの記録（`StoppedBefore`・`BlockedBefore`）を返す。
   - サイトごとの読み方（アダプタの `listX`）が無い販路は、汎用の読み取り（`Meguri.Site.Generic`）で読む。読むのは JSON-LD の ItemList・Product だけで、題に検索語を全部含むものだけを残す（該当なしのページにおすすめを JSON-LD で並べるサイトがある）。
   - 「通常のブラウザ要」の段の販路には、Chrome の指紋で当たる。
-  - 段が HTTP で読み方がある販路のほかは、`Coverage.method` を `trialMethod`（「HTTP（試し）」）にする。この取り方で1件も読めなかった検索は「読めず」（`Status` の `Unproven`。JSON Lines の `status` は `unreadable`）で、ページの作りが変わった「失敗」（`Unreadable`）とは分ける。取りに行くかの判断は `Meguri.List.wayOf`（純粋）にある。
+  - 段が HTTP か「一覧だけHTTP可」（`listByHttp`）で読み方がある販路のほかは、`Coverage.method` を `trialMethod`（「HTTP（試し）」）にする。この取り方で1件も読めなかった検索は「読めず」（`Status` の `Unproven`。JSON Lines の `status` は `unreadable`）で、ページの作りが変わった「失敗」（`Unreadable`）とは分ける。取りに行くかの判断は `Meguri.List.wayOf`（純粋）にある。
 - **ブロックされたら、その事実を返す。** ブロックと決めた根拠（状態コード・ページの目印）、ページの題、Server・Retry-After のヘッダ、取った時刻、ページのURLを、ブロックされた取得に入れる（`Outcome` の `Blocked Block`）。ブラウザで保存したHTMLを受け取る機能は持たない（2026-11-23 になくした。`search --page`・`item --html` と、そのためのアダプタ）。ブラウザでしか開けないサイトは、エージェントと人が開く。
 - **同時に走らせてよい。** プロセスの外に置くのは、実行の記録（書くだけ）と、ホストごとのロックファイル（`$XDG_CACHE_HOME/meguri/locks/`、中身は空）だけ。どちらも、ほかの meguri とぶつかっても壊れない作りにする。
 - **名前**（同じものを、別の名前で呼ばない）：
@@ -158,7 +158,7 @@ Request
 - **出力する文字列は整える**（`Meguri.Sanitize`）。商品名や店名はページの書き手が自由に書ける。長さを切り、制御文字を除き、URL は http(s) だけを通す。説明文は抜き出さない。ページに書かれたURLをたどるときは、公開のホストだけを取りに行く。
 - **取得の決まり**（`Meguri.Fetch.Http`）：同じホストへは同時に1本・間隔2秒以上で、ほかの meguri のプロセスともロックファイル（flock）で分け合う。取り終わってから2秒ロックを持ち続けて放すので、前の取得の時刻はどこにも書かない。結果は取り終わったらすぐ返し、2秒待って放すのは別のスレッドがする（`takeTurn`）。プロセスを終える前には `cooldown` で、その2秒が過ぎるのを待つ。全体の同時数は、プロセスごとに32（同じホストへは1本なので、同時に当たるホストの数）。応答はキャッシュしない。403・429・ボット確認・Access Denied は `Blocked` として、その事実（`Block`）を返す。そのホストへの、あとの検索は取りに行かず、`HostBlocked` と記録する。検索結果は1ページ目だけを取る。続きのページ（価格.com のシリーズ → 色ごとのショップ一覧）は、1つの検索につき4ページまで。
   - ログインした状態で読むための Cookie（`Meguri.Fetch.Cookies`）：`MEGURI_COOKIES` のファイル（Netscape の cookies.txt）を読むだけで、ログインはしない・ファイルを書き換えない・応答の Set-Cookie を持ち越さない。ドメインの合うホストへの取得にだけ付く（http-client の `cookieJar` と、curl の `-b ファイル`）。値は出力・ログ・実行の記録に出さず、Cookie を付けて取ったページは `pages/` に置かない。アダプタには、Cookie を付けて取ったか（`ListCtx.signedIn`・`ItemCtx.signedIn`）だけを渡し、ポイントの注記（`pointsNote`）がそれで変わる。
-  - UA は Mac の Chrome 136 と同じものを名乗る（`curl_chrome136` が名乗るものと同じ。Windows の Chrome を名乗ると、Yahoo!ショッピングの検索が HTTP 500 を返した）。カタログで指紋の決まり（`impersonate`）を立てた販路は、Chrome 136 相当の TLS・HTTP の指紋を持つ curl-impersonate をサブプロセスで動かして取る（`impOnce`）。curl の実行ファイルは、`MEGURI_IMPERSONATE_BIN` → PATH → meguri の実行ファイルと同じ場所の順で選ぶ（nix の包みに同じ bin で入っている）。指紋で取る販路の 403・429 は、2秒置いて2回まで取り直す（ときどき 403 を出す販路がある。取り直しても同じならブロック）。プロキシは `MEGURI_PROXY`（指紋で取るときだけ通る）。
+  - UA は Mac の Chrome 136 と同じものを名乗る（`curl_chrome136` が名乗るものと同じ。Windows の Chrome を名乗ると、Yahoo!ショッピングの検索が HTTP 500 を返した）。カタログで指紋の決まり（`impersonate`）を立てた販路は、Chrome 136 相当の TLS・HTTP の指紋を持つ curl-impersonate をサブプロセスで動かして取る（`impOnce`）。curl の実行ファイルは、`MEGURI_IMPERSONATE_BIN` → PATH → meguri の実行ファイルと同じ場所の順で選ぶ（nix の包みに同じ bin で入っている）。指紋で取る販路の 403・429 は、2秒・4秒・8秒と置いて3回まで取り直す（ときどき 403 を出す販路がある。取り直しても同じならブロック）。プロキシは `MEGURI_PROXY`（指紋で取るときだけ通る）。
   - Akamai の bm-verify の待ちページ（個別ページで、ブラウザの自動確認を待たないと開けない。geo）は、停止として返す。
   - 検索を POST で送る販路（Shopify の Storefront GraphQL など）は、カタログの `searchPost`（`PostSpec`）の本文の「{q}」に検索語（JSON の文字列に直したもの）を入れて送る。
   - 自動アクセス制限への当たり方（何の層に何が効いたか、効かなかったか、curl-impersonate の選び方）は、確かめた日つきで `docs/penetrate.md` にまとめる。
@@ -176,7 +176,8 @@ Request
 ## いまの範囲
 
 - どの販路を、検索まで読むか・個別ページだけ読むか・汎用の抽出だけか・Chrome の指紋で取るかは、`docs/channels.md` の「読めるサイト」の表にある。この表は、カタログの段・アダプタの登録簿（`Meguri.Sites`）・診断の記録（`Meguri.Catalog.Health`）から `Meguri.Render.sitesMd` が作る。販路の一覧を、README やこのファイルに手で書かない。
-- 一覧だけ読める販路（個別ページは Akamai の bm-verify の待ちページ）：geo。
+- 一覧だけ読める販路（個別ページは Akamai の bm-verify の待ちページ）：geo。カタログの段は「一覧だけHTTP可」（`HttpList`）。一覧を HTTP で読めると確かめてある段かは `Meguri.Catalog.listByHttp`（`Http` と `HttpList`）で見る。
+- Referer を送らないと個別ページを返さない販路（遮断くん）：kinokuniya。カタログの `referer` に書いた値を、その販路のページを取るとき（`pageFor`）に Referer として送る。
 - ほかのサイトにも、検索URLがあれば取りに行く。読み方が無いので、多くは「読めず」（ページは取れた）か「ブロック」になり、その結果と検索URLが「どこまで探したか」に出る。`item` は汎用の抽出で読める分だけ読み、`partial` にとどめる。
 - ページは取れるのに読み方が無い販路（2026-12-13 に「WH-1000XM5」で当てたとき、検索結果の入ったページが返ったもの）：Amazon.co.jp・Amazon整備済み品・ヨドバシ.com・楽天ブックス・ケーズデンキ・モバオク・オークファン・たのめーる・アスクル・ビバホーム・Rentio・KOMEHYO・ソフマップ・LOHACO・au PAY マーケット。一覧のアダプタを足せば読める見込み。
 - まだ無いもの：

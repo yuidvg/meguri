@@ -13,6 +13,7 @@ module Meguri.Catalog
   , lookupSite
   , categoryName
   , tierLabel
+  , listByHttp
   , kindLabel
   , excludedNote
   ) where
@@ -68,6 +69,8 @@ data Tier
     Http
   | -- | 個別ページだけ HTTP で取れる（検索はブラウザ）
     HttpItem
+  | -- | 一覧だけ HTTP で取れる（個別ページはブラウザ）
+    HttpList
   | -- | JS の描画が要る（ヘッドレスでよい）
     BrowserJs
   | -- | 画面ありの通常のブラウザが要る
@@ -80,10 +83,15 @@ data Tier
     TierOutOfScope
   deriving stock (Eq, Show)
 
+-- | 一覧（検索のページ）を HTTP で読めると、確かめてある段か
+listByHttp :: Tier -> Bool
+listByHttp t = t `elem` [Http, HttpList]
+
 tierLabel :: Tier -> Text
 tierLabel = \case
   Http -> "HTTP可"
   HttpItem -> "個別ページだけHTTP可"
+  HttpList -> "一覧だけHTTP可"
   BrowserJs -> "ブラウザ要"
   BrowserNormal -> "通常のブラウザ要"
   TierStopped _ -> "停止中"
@@ -118,6 +126,8 @@ data Channel = Channel
     searchNote :: Maybe Text
   , -- | ブラウザと同じ指紋で取る（curl-impersonate。Chrome 136 相当）
     impersonate :: Bool
+  , -- | Referer として送る値。送らないと個別ページを黙るサイトがある（遮断くん）
+    referer :: Maybe Text
   , -- | 検索を POST で送る販路の決まり（'PostSpec'）
     searchPost :: Maybe PostSpec
   , -- | 検索が、英字と数字の切れ目で語を切って、語ごとに一致を見る（「NA-LX127C」で探すと「NA-LX127CL」が出ない）。
@@ -143,6 +153,10 @@ d1120 = fromGregorian 2026 11 20
 d1126 :: Day
 d1126 = fromGregorian 2026 11 26
 
+-- | 2026-12-05 に、Chrome の指紋・Referer で読めることを確かめた日
+d1205 :: Day
+d1205 = fromGregorian 2026 12 5
+
 site :: Text -> Text -> Category -> [SiteKind] -> Tier -> Channel
 site sid label category kinds tier =
   Channel
@@ -157,6 +171,7 @@ site sid label category kinds tier =
     , searchUsed = Nothing
     , searchNote = Nothing
     , impersonate = False
+    , referer = Nothing
     , searchPost = Nothing
     , widenCodes = False
     , itemPatterns = []
@@ -764,7 +779,7 @@ entries =
       , itemPatterns = ["^https://shopping\\.bookoff\\.co\\.jp/(used|new)/[0-9]+"]
       , hints = ["家電は扱っていない。在庫なしの商品も混ざるので、「在庫あり」の表示を見る。"]
       }
-  , (site "geo" "ゲオオンラインストア" Reuse [KUsed] Http)
+  , (site "geo" "ゲオオンラインストア" Reuse [KUsed] HttpList)
       { enc = ShiftJis
       , impersonate = True
       , searchUsed = Just "https://ec.geo-online.co.jp/shop/goods/search.aspx?search=x&keyword={q}&sort=sp"
@@ -964,6 +979,12 @@ entries =
   , (site "kinokuniya" "紀伊國屋書店ウェブストア" ItemSpecific [KNew] HttpItem)
       { searchNote = Just "トップの検索窓から入る（POST）。検索はURLに語が残らない。安い順の並べ替えは無い"
       , itemPatterns = ["^https://www\\.kinokuniya\\.co\\.jp/f/dsg-"]
-      , hints = ["個別 /f/dsg-01-{ISBN} は HTTP でも、価格・在庫冊数・ポイント・大きい表紙画像が読める。"]
+      , referer = Just "https://www.kinokuniya.co.jp/"
+      , hints =
+          [ "個別 /f/dsg-01-{ISBN} は HTTP でも、価格・在庫冊数・ポイント・大きい表紙画像が読める。"
+          , "2026-12-05：個別ページの応答が遅くなった（遮断くんが Referer を要求する）。Referer を送ると読める。"
+          , "送料はお届けエリアと冊数で決まる（オンライン書店のくらべ暮し表で確かめる）ので、支払額には入れない。"
+          ]
+      , checked = d1205
       }
   ]

@@ -161,17 +161,20 @@ data Req = Req
     impersonate :: Maybe Text
   , -- | 配送先などを含む。実行の記録のページに残さない
     private :: Bool
+  , -- | Referer として送る値。送らないと個別ページを黙るサイトがある（遮断くん。2026-12-05 に確かめた）
+    referer :: Maybe Text
   }
 
 -- | ふつうのページ（GET。実行の記録に残してよいもの）
 page :: Text -> Req
-page u = Req u Nothing Nothing Nothing False
+page u = Req u Nothing Nothing Nothing False Nothing
 
--- | 販路の決まり（指紋）を借りて、ページを取りに行く
+-- | 販路の決まり（指紋・Referer）を借りて、ページを取りに行く
 pageFor :: Channel -> Text -> Req
 pageFor c u =
   (page u)
     { impersonate = if c.impersonate then Just impName else Nothing
+    , referer = c.referer
     }
 
 -- | 検索のURLと語から、取りに行くもの。POST のひな形（'PostSpec'）がある販路は、語を本文に入れて POST する
@@ -253,15 +256,15 @@ fetchPublic f req = do
     Left e -> Left (FetchFailed e)
     Right p -> maybe (Right p) (Left . FetchBlocked) (blockOf p)
 
--- | ブラウザと同じ指紋で取る（'impOnce'）。403・429 は2秒置いて2回まで取り直す
--- （ときどき 403 を出す販路がある。取り直しても同じなら、ブロックとして返る）
+-- | ブラウザと同じ指紋で取る（'impOnce'）。403・429 は待つ時間をずらしながら3回まで取り直す
+-- （ときどき 403 を出す販路がある。2秒・4秒・8秒置いても同じなら、ブロックとして返る）
 impFetch :: Fetcher -> Text -> Req -> IO (Either Text Fetched)
-impFetch f _ req = bracket_ (waitQSem f.slots) (signalQSem f.slots) (go (2 :: Int))
+impFetch f _ req = bracket_ (waitQSem f.slots) (signalQSem f.slots) (go (3 :: Int))
  where
   go n = do
     r <- impOnce f.cookies req
     case r of
-      Right p | p.status `elem` [403, 429], n > 0 -> threadDelay (minInterval * 1000000) >> go (n - 1)
+      Right p | p.status `elem` [403, 429], n > 0 -> threadDelay (minInterval * 2 ^ (3 - n) * 1000000) >> go (n - 1)
       _ -> pure r
 
 -- | curl-impersonate のサブプロセス1回
@@ -297,6 +300,7 @@ impOnce cookies req = do
           Just p ->
             ["--data-binary", "@" <> postFile]
               <> concat [["-H", toS (k <> ": " <> v)] | (k, v) <- ("Content-Type", p.contentType) : p.headers]
+        refererArgs = maybe [] (\v -> ["-H", "Referer: " <> toS v]) req.referer
         args =
           [ "-sS"
           , "-L"
@@ -308,6 +312,7 @@ impOnce cookies req = do
           , "-w", "%{http_code}\t%{content_type}"
           ]
             <> postArgs
+            <> refererArgs
             <> proxy
             <> cookieArgs
             <> [toS req.url]
@@ -447,6 +452,7 @@ request f r = case parseRequest (toS r.url) of
                     [(name k, encodeUtf8 v) | (k, v) <- ("Content-Type", p.contentType) : p.headers]
                       <> requestHeaders rq
                 }
+        refererHeaders = maybe [] (\v -> [("Referer", encodeUtf8 v)]) r.referer
         req =
           (withForm . withPost)
             req0
@@ -455,6 +461,7 @@ request f r = case parseRequest (toS r.url) of
                 , ("Accept", "text/html,application/xhtml+xml,application/json;q=0.9,*/*;q=0.8")
                 , ("Accept-Language", "ja,en;q=0.5")
                 ]
+                    <> refererHeaders
             , responseTimeout = responseTimeoutMicro 20000000
             , -- ドメインの合う Cookie だけが付く（http-client が、転送のたびに見直す）
               cookieJar = Just f.cookies.jar
