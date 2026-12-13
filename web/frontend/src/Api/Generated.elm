@@ -47,6 +47,7 @@ type alias Plan  =
    , maxPrice: (Maybe Int)
    , has: (List String)
    , lacks: (List String)
+   , smart: (Maybe String)
    }
 
 jsonDecPlan : Json.Decode.Decoder ( Plan )
@@ -58,6 +59,7 @@ jsonDecPlan =
    |> fnullable "maxPrice" (Json.Decode.int)
    |> required "has" (Json.Decode.list (Json.Decode.string))
    |> required "lacks" (Json.Decode.list (Json.Decode.string))
+   |> fnullable "smart" (Json.Decode.string)
 
 jsonEncPlan : Plan -> Value
 jsonEncPlan  val =
@@ -68,6 +70,7 @@ jsonEncPlan  val =
    , ("maxPrice", (maybeEncode (Json.Encode.int)) val.maxPrice)
    , ("has", (Json.Encode.list Json.Encode.string) val.has)
    , ("lacks", (Json.Encode.list Json.Encode.string) val.lacks)
+   , ("smart", (maybeEncode (Json.Encode.string)) val.smart)
    ]
 
 

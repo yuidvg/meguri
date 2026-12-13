@@ -129,7 +129,10 @@ runCommand cmd rows = do
 ------------------------------------------------------------------------------
 -- jev
 
--- | jev への頼みの中身（純粋）。行から id を除いたものが「状態」。質問は1つ（はい／いいえ）
+-- | jev への頼みの中身（純粋）。行から id と、値の無い項目（null）を除いたものが「状態」。質問は1つ（はい／いいえ）。
+--
+-- 値の無い項目を渡すと、答えが「分からない」の側に寄る（2026-12-13 に測った。題が財布の出品に「探している iPhone か」と
+-- 聞くと、null の項目が4つあるときは 0.52、除くと 0.25）
 jevRequest :: Text -> Text -> Value -> Value
 jevRequest model question row =
   object
@@ -139,7 +142,7 @@ jevRequest model question row =
     ]
  where
   withoutId = \case
-    Object o -> Object (KM.delete "id" o)
+    Object o -> Object (KM.filter (/= Null) (KM.delete "id" o))
     v -> v
 
 -- | jev の答えから、「はい」の確率を読む（純粋）。断られたら、そう返す

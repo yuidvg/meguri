@@ -82,7 +82,7 @@ data Report = Report
 -- 途中の結果がほしい側は、部品をためて 'assemble' にかける（まとめ方を、もう1組書かない）。
 --
 -- 出る順：'Chosen' が最初。検索1回については 'Looked' → 'Accepted' → 'Picked' → そのページの
--- 'PageChecked'・'PageUnread'。判定があるときは、'Accepted' と 'Picked' は全部の一覧がそろってから1回。
+-- 'PageChecked'・'PageUnread'。外のコマンドの判定があるときは、'Accepted' と 'Picked' は全部の一覧がそろってから1回。
 data Event
   = -- | 当たる販路と、する検索が決まった
     Chosen (Selected Channel) [Lookup]
@@ -103,8 +103,8 @@ search = searchWith (const (pure ()))
 
 -- | 判定（外のコマンド・jev）が失敗したら 'Left'（かけたことにして先へ進まない）。
 --
--- 判定が無ければ、一覧が取れた販路から順に、条件をかけて個別ページを読み始める（遅い販路の一覧を待たない）。
--- 判定があるときは、全部の一覧がそろってから、まとめてかける。
+-- 判定が無いか、1件ずつ決まる判定（jev。'rowwise'）だけなら、一覧が取れた販路から順に、選び方をかけて個別ページを
+-- 読み始める（遅い販路の一覧を待たない）。外のコマンドの判定があるときは、全部の一覧がそろってから、まとめてかける。
 --
 -- 1番目の引数は、途中の部品（'Event'）の受け口。同時には呼ばない（1つずつ、順に呼ぶ）。
 -- 受け口が例外を投げたら、取りに行くのをやめて、その例外を投げる（受け取る側がいなくなったら、検索も止まる）。
@@ -131,16 +131,21 @@ searchWith sink ask f pref req = do
           readCheapest = readAll . cheapest req.effort.readsPerLookup
           done accepted reads coverage sightings = Right (assemble accept channels accepted reads coverage sightings)
       emit (Chosen channels todo)
-      if null accept.judges
+      if all (rowwise . (.by)) accept.judges
         then do
           let perLookup cov seen = do
                 emit (Looked cov seen)
-                let accepted = sift accept.criteria ofSighting seen
+                -- 判定が無ければ、条件をかけるだけ（'select' は、判定が無いと何も頼まない）
+                selected <- select ask seenRows accept ofSighting seen
+                accepted <- either (throwIO . JudgeFailed) pure selected
                 emit (Accepted accepted)
                 reads <- readCheapest accepted.chosen
                 pure (accepted, reads)
-          ((coverage, sightings, each), fromNamed) <- concurrently (listThen f deadline todo perLookup) readNamed
-          pure (done (gather accept (map fst each)) (fromNamed <> mconcat (map snd each)) coverage sightings)
+          r <- try (concurrently (listThen f deadline todo perLookup) readNamed)
+          pure $ case r of
+            Left (JudgeFailed e) -> Left e
+            Right ((coverage, sightings, each), fromNamed) ->
+              done (gather accept (map fst each)) (fromNamed <> mconcat (map snd each)) coverage sightings
         else do
           ((coverage, sightings, _), fromNamed) <- concurrently (listThen f deadline todo (\cov seen -> emit (Looked cov seen))) readNamed
           selected <- select ask seenRows accept ofSighting sightings
@@ -150,6 +155,12 @@ searchWith sink ask f pref req = do
               emit (Accepted accepted)
               reads <- readCheapest accepted.chosen
               pure (done accepted (fromNamed <> reads) coverage sightings)
+
+-- | 販路ごとにかけた判定の失敗。ほかの取得をやめて、'searchWith' の結果を 'Left' にする
+newtype JudgeFailed = JudgeFailed Text
+  deriving stock (Show)
+
+instance Exception JudgeFailed
 
 -- | 取ったものを、結果にまとめる（純粋）
 assemble :: Selection Seen -> Selected Channel -> Selected Sighting -> ([Checked], [Unread]) -> [Coverage] -> [Sighting] -> Report

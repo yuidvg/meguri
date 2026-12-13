@@ -97,6 +97,7 @@ init flags url key =
             , shown = Model.pageSize
             , filtersOpen = False
             , reachOpen = False
+            , smart = True
             }
     in
     case route url of
@@ -241,6 +242,9 @@ update msg model =
         QueryChanged q ->
             ( { model | query = q }, Cmd.none )
 
+        SmartToggled on ->
+            ( { model | smart = on }, Cmd.none )
+
         Submitted ->
             submit (String.trim model.query) model
 
@@ -253,7 +257,19 @@ update msg model =
 
             else
                 case result of
-                    Ok i ->
+                    Ok got ->
+                        let
+                            plan =
+                                got.plan
+
+                            -- スマートフィルターを切っているなら、計画から外して探す
+                            i =
+                                if model.smart then
+                                    got
+
+                                else
+                                    { got | plan = { plan | smart = Nothing } }
+                        in
                         ( { model | interpretation = Just i, phase = Looking }, Ports.searchStart (Api.jsonEncPlan i.plan) )
 
                     Err e ->
@@ -650,7 +666,18 @@ header model =
                 { url = "/", label = text "meguri" }
 
         field =
-            row [ width (maximum 760 fill), spacing 8 ]
+            column [ width (maximum 760 fill), spacing 6 ] [ box, smart ]
+
+        smart =
+            Input.checkbox [ spacing 6, Font.size Theme.size.sm, Font.color Theme.ink2 ]
+                { onChange = SmartToggled
+                , icon = Filters.box
+                , checked = model.smart
+                , label = Input.labelRight [] (text "スマートフィルター（探している物そのものでない出品を外す）")
+                }
+
+        box =
+            row [ width fill, spacing 8 ]
                 [ Input.text
                     [ width fill
                     , paddingXY 12 10
@@ -841,6 +868,13 @@ conditions p =
             ( Nothing, Nothing ) ->
                 Nothing
         ]
+        ++ (case p.smart of
+                Just _ ->
+                    [ "スマートフィルター" ]
+
+                Nothing ->
+                    []
+           )
         ++ List.map (\w -> "名前に「" ++ w ++ "」を含む") p.has
         ++ List.map (\w -> "名前に「" ++ w ++ "」を含まない") p.lacks
 

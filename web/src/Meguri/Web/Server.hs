@@ -6,6 +6,7 @@ module Meguri.Web.Server
 
 import Data.Text qualified as T
 import Meguri.Fetch.Http (Fetcher)
+import Meguri.Judge (JevClient)
 import Meguri.Ship (Pref)
 import Meguri.Web.Api
 import Meguri.Web.Conclude (most, runConclude)
@@ -25,6 +26,8 @@ import WaiAppStatic.Types (MaxAge (..), StaticSettings (..), unsafeToPiece)
 
 data Env = Env
   { interpreter :: Interpreter
+  , -- | スマートフィルターの頼み先（jev）。キーが無ければ無い
+    jev :: Maybe JevClient
   , -- | プロセスで1つ。接続と、同時に取りに行く数（8本）を、全部の検索で分け合う
     fetcher :: Fetcher
   , -- | 配送先（MEGURI_PREF）
@@ -38,7 +41,7 @@ data Env = Env
 type Effects = '[Interpret, Conclude, Store, Engine, Embed IO]
 
 run :: Env -> Sem Effects a -> IO a
-run env = runM . runEngine env.fetcher env.pref . runStore env.shelf . runConclude env.interpreter . runInterpret env.interpreter
+run env = runM . runEngine env.jev env.fetcher env.pref . runStore env.shelf . runConclude env.interpreter . runInterpret env.interpreter
 
 app :: Env -> Application
 app env = secure . bounded $ (serve (Proxy :: Proxy Api) (plan :<|> conclude :<|> (save :<|> saved :<|> open :<|> forget) :<|> search :<|> files))

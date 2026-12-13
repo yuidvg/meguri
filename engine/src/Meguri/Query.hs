@@ -15,6 +15,8 @@ module Meguri.Query
   , nameLacks
   , judgeByCommand
   , judgeByJev
+  , smartFilter
+  , smartQuestion
   , seenRows
   ) where
 
@@ -93,6 +95,22 @@ judgeByCommand cmd = Judge ("--judge-cmd " <> clean 40 cmd) (Command cmd)
 -- | jev に判定を任せる（はい／いいえの質問。「はい」なら残す）
 judgeByJev :: Text -> Judge Seen
 judgeByJev question = Judge ("--judge " <> clean 40 question) (Jev question)
+
+-- | スマートフィルター：探している物そのものかを、jev に聞く判定。質問は、利用者が入れた文（か検索語）から作る。
+-- 空箱・付属品・部品だけの出品や、別の機種の出品を外すためのもの（「iphone16 pro 128gb 本体」に、300円の空箱が並ぶ）
+smartFilter :: Text -> Judge Seen
+smartFilter asked = Judge "スマートフィルター" (Jev (smartQuestion asked))
+
+-- | スマートフィルターの質問（純粋）。文は200字で切る。
+--
+-- 判定に渡す行には検索語（term）も入っている。それを出品の中身と読むと、題が別の物でも「はい」に寄るので、
+-- 題と価格で判断するように書く（2026-12-13 に測った。題が財布の出品で、書かないと 0.25、書くと 0.07）
+smartQuestion :: Text -> Text
+smartQuestion asked =
+  "この出品は、利用者が探している「"
+    <> clean 200 asked
+    <> "」そのものか。出品の題（name）と価格（price）で判断する（term は検索窓に入れた語で、出品の中身ではない）。"
+    <> "空箱・ケース・フィルムなどの付属品や部品だけの出品、別の機種・別の型番・別の容量の出品は「いいえ」"
 
 -- | 売り物を、判定に渡す行にする。id は、この呼び出しの中だけの番号
 seenRows :: [Seen] -> [(Text, Value)]

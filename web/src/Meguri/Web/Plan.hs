@@ -22,7 +22,7 @@ import Protolude
 
 -- | 文を、そのまま検索語にする計画（解釈しない）
 literal :: Text -> Plan
-literal t = Plan {terms = [clean 80 t], market = AnyMarket, minPrice = Nothing, maxPrice = Nothing, has = [], lacks = []}
+literal t = Plan {terms = [clean 80 t], market = AnyMarket, minPrice = Nothing, maxPrice = Nothing, has = [], lacks = [], smart = Nothing}
 
 -- | 計画を確かめて、整える。受け付けない計画は、理由を返す
 checked :: Plan -> Either Text Plan
@@ -31,14 +31,15 @@ checked p
   | length terms > 3 = Left "検索語は3つまで"
   | length has > 5 || length lacks > 8 = Left "含む語・含まない語が多すぎる"
   | any (maybe False (< 0)) [p.minPrice, p.maxPrice] = Left "価格は0以上で書く"
-  | otherwise = Right Plan {terms, market = p.market, minPrice = p.minPrice, maxPrice = p.maxPrice, has, lacks}
+  | otherwise = Right Plan {terms, market = p.market, minPrice = p.minPrice, maxPrice = p.maxPrice, has, lacks, smart}
  where
   tidy = ordNub . filter (not . T.null) . map (clean 80)
   terms = tidy p.terms
   has = tidy p.has
   lacks = tidy p.lacks
+  smart = mfilter (not . T.null) (clean 300 <$> p.smart)
 
--- | 探している物と認める選び方。かける順は、価格の下限・上限・含む語・含まない語
+-- | 探している物と認める選び方。かける順は、価格の下限・上限・含む語・含まない語、最後にスマートフィルター（jev）
 accept :: Plan -> Selection Seen
 accept p =
   everything
@@ -47,6 +48,7 @@ accept p =
           <> [named ("価格が" <> yen (E.Yen n) <> "以下") (Query.maxPrice n) | Just n <- [p.maxPrice]]
           <> [named ("名前に「" <> w <> "」を含む") (Query.nameHas w) | w <- p.has]
           <> [named ("名前に「" <> w <> "」を含まない") (Query.nameLacks w) | w <- p.lacks]
+    , judges = [Query.smartFilter asked | Just asked <- [p.smart]]
     }
  where
   named :: Text -> Criterion Seen -> Criterion Seen

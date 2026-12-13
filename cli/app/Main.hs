@@ -46,7 +46,7 @@ newtype Common = Common
 data Command
   = CmdSites Common
   | -- | 枠ごとに標準出力に出す数つき
-    CmdSearch Common Search.Request Int
+    CmdSearch Common Search.Request Bool Int
   | CmdSold Common [Text] Int (Selection Seen)
   | CmdItem Common Text
   | CmdShip Common Text
@@ -127,7 +127,7 @@ acceptP =
 
 searchP :: Parser Command
 searchP =
-  ( \c terms markets parts reads urls secs limit ->
+  ( \c terms markets parts noSmart reads urls secs limit ->
       let pages = [Page u Nothing | u <- urls]
        in CmdSearch
             c
@@ -136,6 +136,7 @@ searchP =
               , scope = Scope (selection (lefts parts)) markets pages
               , effort = Search.Effort reads secs
               }
+            (not noSmart)
             limit
   )
     <$> common
@@ -145,6 +146,7 @@ searchP =
       (long "market" <> metavar "new|used|all" <> value [] <> help "どこを：新品・中古・両方（既定は all）")
     -- 「どこを」と「何を」の選び方は、どの順に混ぜて書いてもよい
     <*> many ((Left <$> channelP) <|> (Right <$> acceptP))
+    <*> switch (long "no-smart" <> help "何を：スマートフィルターを切る。スマートフィルターは、探している物そのものか（空箱・付属品・別の機種ではないか）を、検索語から作った質問で jev に聞く判定で、OPENROUTER_API_KEY があれば既定でかかる")
     <*> option auto (long "read" <> metavar "N" <> value Search.defaultEffort.readsPerLookup <> help "どこまで：探している物と認めたもののうち、販路と新品・中古の組ごとに安い順で N 件の個別ページを読む（既定は 3。0 なら一覧だけ）")
     <*> many (strOption (long "url" <> metavar "URL" <> help "どこを：この個別ページも読んで、結果に入れる（検索がJSで描画される販路で、ブラウザで見つけた商品など）"))
     <*> option auto (long "time" <> metavar "秒" <> value Search.defaultEffort.within <> help "どこまで：全体にかける時間の上限（既定は 60）。過ぎたら、読めた分だけで返し、読めなかったものを「時間切れ」として出す")
@@ -230,8 +232,9 @@ dispatch held = \case
   CmdSites c -> TIO.putStr $ case c.format of
     FMd -> sitesMd recorded
     _ -> sitesTable
-  CmdSearch c req limit -> do
-    needKey (map (.by) req.query.accept.judges <> map (.by) req.scope.channels.judges)
+  CmdSearch c req0 smart limit -> do
+    needKey (map (.by) req0.query.accept.judges <> map (.by) req0.scope.channels.judges)
+    req <- if smart then withSmart req0 else pure req0
     paths <- getPaths
     purgeOld paths
     (rid, dir) <- newRun paths
@@ -381,6 +384,20 @@ getAsk = do
   case key of
     Just k | not (null k) -> asker . Just <$> newJev (toS k) (toS <$> mfilter (not . null) model)
     _ -> pure (asker Nothing)
+
+-- | スマートフィルター（'Query.smartFilter'）を、何を探すかの選び方の最後に足す。質問は検索語から作る。
+-- 既定でかかるものなので、キーが無いときは、やめずに、かけないことを言って先へ進む
+withSmart :: Search.Request -> IO Search.Request
+withSmart req = do
+  key <- lookupEnv "OPENROUTER_API_KEY"
+  if maybe True null key
+    then do
+      hPutStrLn stderr ("meguri: スマートフィルターは、かけない（OPENROUTER_API_KEY が無い）。空箱や付属品が混ざることがある" :: Text)
+      pure req
+    else
+      let q = req.query
+          smartJudge = Query.smartFilter (T.intercalate "・" q.terms)
+       in pure req {Search.query = q {accept = q.accept <> Selection [] [smartJudge]}}
 
 -- | jev に聞く判定があるのにキーが無ければ、取りに行く前にやめる
 needKey :: [JudgeBy] -> IO ()

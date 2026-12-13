@@ -3,6 +3,7 @@ module Main (main) where
 
 import Meguri.Fetch.Cookies (Cookies (..), readCookies)
 import Meguri.Fetch.Http (newFetcher, withCookies)
+import Meguri.Judge (JevClient (..), newJev)
 import Meguri.Run (Paths (..), getPaths, purgeOld)
 import Meguri.Ship (parsePref)
 import Meguri.Web.Interpret (Interpreter (..), newInterpreter)
@@ -42,6 +43,9 @@ main = do
   key <- lookupEnv "OPENROUTER_API_KEY"
   model <- lookupEnv "MEGURI_PLAN_MODEL"
   interpreter <- newInterpreter (toS <$> key) (toS <$> model)
+  -- スマートフィルターの頼み先（jev）。文の解釈と同じキーで呼ぶ。モデルは MEGURI_JEV_MODEL で変えられる
+  jevModel <- lookupEnv "MEGURI_JEV_MODEL"
+  jev <- traverse (\k -> newJev k (toS <$> mfilter (not . null) jevModel)) interpreter.key
   paths <- getPaths
   purgeOld paths
   -- 実行の記録（取ったページ）は書かない
@@ -51,8 +55,8 @@ main = do
   savedDir <- maybe ((</> "saved") <$> getXdgDirectory XdgData "meguri") pure (o.saved <|> mfilter (not . null) savedEnv)
   shelf <- newShelf savedDir
   let settings = Warp.setHost (fromString (toS o.host)) (Warp.setPort o.port Warp.defaultSettings)
-  hPutStrLn stderr ("meguri-web: http://" <> o.host <> ":" <> show o.port <> "/ で待ち受ける（画面：" <> toS static <> "、文の解釈：" <> maybe "しない（OPENROUTER_API_KEY が無い）" (const interpreter.model) interpreter.key <> "、保存：" <> toS savedDir <> "、Cookie：" <> maybe "なし" (\c -> show (length c.domains) <> " ドメイン") cookies <> "）")
-  Warp.runSettings settings (app Env {interpreter, fetcher, pref, static, shelf})
+  hPutStrLn stderr ("meguri-web: http://" <> o.host <> ":" <> show o.port <> "/ で待ち受ける（画面：" <> toS static <> "、文の解釈：" <> maybe "しない（OPENROUTER_API_KEY が無い）" (const interpreter.model) interpreter.key <> "、スマートフィルター：" <> maybe "かけない（OPENROUTER_API_KEY が無い）" (\j -> j.model) jev <> "、保存：" <> toS savedDir <> "、Cookie：" <> maybe "なし" (\c -> show (length c.domains) <> " ドメイン") cookies <> "）")
+  Warp.runSettings settings (app Env {interpreter, jev, fetcher, pref, static, shelf})
  where
   fail' :: Text -> IO a
   fail' msg = hPutStrLn stderr ("meguri-web: " <> msg) >> exitWith (ExitFailure 2)

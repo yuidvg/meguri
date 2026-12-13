@@ -4,6 +4,7 @@ import Data.Aeson (Value (..), encode, object, (.=))
 import Data.Aeson.KeyMap qualified as KM
 import Data.ByteString.Lazy qualified as BL
 import Data.Text qualified as T
+import Meguri.Selection (Judge (..), Selection (..))
 import Meguri.Web.Conclude (concludeRequest, listing, parts)
 import Meguri.Web.Interpret (capped, chatAnswer, chatRequest)
 import Meguri.Web.Effects (Store, deleteSaved, listSaved, loadSaved, saveSearch)
@@ -26,7 +27,7 @@ main :: IO ()
 main = defaultMain (testGroup "meguri-web" [plans, answers, images, streams, conclusions, stores])
 
 plan0 :: Plan
-plan0 = Plan {terms = ["WH-1000XM5"], market = UsedOnly, minPrice = Just 10000, maxPrice = Just 30000, has = ["XM5"], lacks = []}
+plan0 = Plan {terms = ["WH-1000XM5"], market = UsedOnly, minPrice = Just 10000, maxPrice = Just 30000, has = ["XM5"], lacks = [], smart = Nothing}
 
 plans :: TestTree
 plans =
@@ -39,8 +40,13 @@ plans =
     , testCase "負の価格は受け付けない" $
         assertBool "負" (isLeft (checked plan0 {minPrice = Just (-1)}))
     , testCase "文をそのまま検索語にした計画は、条件を持たない" $
-        literal "ソニー XM5 中古" @?= Plan {terms = ["ソニー XM5 中古"], market = AnyMarket, minPrice = Nothing, maxPrice = Nothing, has = [], lacks = []}
+        literal "ソニー XM5 中古" @?= Plan {terms = ["ソニー XM5 中古"], market = AnyMarket, minPrice = Nothing, maxPrice = Nothing, has = [], lacks = [], smart = Nothing}
     , testCase "モデルの答えは、検索語2・含む語2・含まない語3に切る" $ do
+        -- スマートフィルターは、計画の判定になる。空の文は、かけないのと同じ。長い文は切る
+        map (.label) (accept plan0 {smart = Just "XM5 の本体"}).judges @?= ["スマートフィルター"]
+        null (accept plan0).judges @?= True
+        fmap (.smart) (checked plan0 {smart = Just "  "}) @?= Right Nothing
+        fmap (fmap T.length . (.smart)) (checked plan0 {smart = Just (T.replicate 900 "あ")}) @?= Right (Just 300)
         let p = capped plan0 {terms = ["a", "b", "c"], has = ["1", "2", "3"], lacks = ["w", "x", "y", "z"]}
         (length p.terms, length p.has, length p.lacks) @?= (2, 2, 3)
     ]

@@ -27,7 +27,7 @@ import Data.Aeson.Types (Pair, Parser, parseEither, parseFail)
 import Data.ByteString.Lazy qualified as BL
 import Data.Text qualified as T
 import Meguri.Fetch.Http (Fetcher)
-import Meguri.Judge (asker)
+import Meguri.Judge (JevClient, asker)
 import Meguri.Search qualified as Search
 import Meguri.Ship (Pref)
 import Meguri.Web.Effects
@@ -64,14 +64,15 @@ runInterpret :: Member (Embed IO) r => Interpreter -> Sem (Interpret ': r) a -> 
 runInterpret i = interpret $ \case
   InterpretText text -> embed (interpretIO i text)
 
--- | engine で探す。判定は使わない（計画に無い）
-runEngine :: Member (Embed IO) r => Fetcher -> Maybe Pref -> Sem (Engine ': r) a -> Sem r a
-runEngine fetcher pref = interpret $ \case
-  RunSearch plan sink -> embed (Search.searchWith sink (asker Nothing) fetcher pref (toRequest plan))
+-- | engine で探す。判定は、計画のスマートフィルター（jev）だけ。jev の道具が無ければ（キーが無い）、
+-- スマートフィルターつきの計画は、engine が「キーが無い」と断る（'interpretIO' は、キーが無いときはスマートフィルターを付けない）
+runEngine :: Member (Embed IO) r => Maybe JevClient -> Fetcher -> Maybe Pref -> Sem (Engine ': r) a -> Sem r a
+runEngine jev fetcher pref = interpret $ \case
+  RunSearch plan sink -> embed (Search.searchWith sink (asker jev) fetcher pref (toRequest plan))
 
 interpretIO :: Interpreter -> Text -> IO Interpretation
 interpretIO i text = case i.key of
-  Nothing -> pure (asIs "OPENROUTER_API_KEY が無いので、文をそのまま検索語にした")
+  Nothing -> pure (Interpretation {plan = literal text, by = Nothing, note = Just "OPENROUTER_API_KEY が無いので、文をそのまま検索語にした。スマートフィルターもかけない"})
   Just key -> do
     r <- timeout (i.within * 1000000) (try (H.httpLbs (httpRequest key) i.manager))
     pure $ case r of
@@ -81,10 +82,13 @@ interpretIO i text = case i.key of
         | statusCode (H.responseStatus resp) /= 200 ->
             asIs ("解釈を頼めなかったので、文をそのまま検索語にした（HTTP " <> show (statusCode (H.responseStatus resp)) <> "）")
         | otherwise -> case chatAnswer (BL.toStrict (H.responseBody resp)) >>= checked . capped of
-            Right plan -> Interpretation {plan, by = Just i.model, note = Nothing}
+            Right plan -> Interpretation {plan = smartly plan, by = Just i.model, note = Nothing}
             Left why -> asIs ("解釈の答えを計画として読めなかったので、文をそのまま検索語にした（" <> why <> "）")
  where
-  asIs why = Interpretation {plan = literal text, by = Nothing, note = Just why}
+  -- キーがあるときは、スマートフィルターを付ける（既定。画面で切れる）。照らす文は、利用者が入れた文
+  smartly :: Plan -> Plan
+  smartly p = Plan {terms = p.terms, market = p.market, minPrice = p.minPrice, maxPrice = p.maxPrice, has = p.has, lacks = p.lacks, smart = Just text}
+  asIs why = Interpretation {plan = smartly (literal text), by = Nothing, note = Just why}
   httpRequest key =
     (H.parseRequest_ "https://openrouter.ai/api/v1/chat/completions")
       { H.method = "POST"
@@ -130,7 +134,7 @@ modelParams model
 
 -- | モデルの答えを、指示した個数に切る（検索語2・含む語2・含まない語3）。多く返すモデルがある
 capped :: Plan -> Plan
-capped p = Plan {terms = take 2 p.terms, market = p.market, minPrice = p.minPrice, maxPrice = p.maxPrice, has = take 2 p.has, lacks = take 3 p.lacks}
+capped p = Plan {terms = take 2 p.terms, market = p.market, minPrice = p.minPrice, maxPrice = p.maxPrice, has = take 2 p.has, lacks = take 3 p.lacks, smart = p.smart}
 
 -- | 応答から、モデルの答えの本文を取り出す（純粋）
 chatContent :: ByteString -> Either Text Text
@@ -167,7 +171,8 @@ chatAnswer body = do
     maxPrice <- o .:? "max_price"
     has <- o .:? "has" .!= []
     lacks <- o .:? "lacks" .!= []
-    pure Plan {terms, market, minPrice, maxPrice, has, lacks}
+    -- スマートフィルターは、モデルの答えからは決めない（'interpretIO' が付ける）
+    pure Plan {terms, market, minPrice, maxPrice, has, lacks, smart = Nothing}
 
 -- | 通信の失敗の言い方。要求の中身（'H.HttpExceptionRequest' の1番目。ヘッダを含む）は出さず、理由だけを出す
 httpProblem :: H.HttpException -> Text

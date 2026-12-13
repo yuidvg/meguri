@@ -1,4 +1,4 @@
-module View.Filters exposing (view)
+module View.Filters exposing (box, view)
 
 {-| 絞り込みの欄：販路（区分ごと）・種類・確認・価格。数は、絞り込む前の件数。
 -}

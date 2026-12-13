@@ -16,6 +16,7 @@ module Meguri.Selection
   , Criterion (..)
   , Judge (..)
   , JudgeBy (..)
+  , rowwise
   , Ask
   , Selected (..)
   , Excluded (..)
@@ -50,6 +51,15 @@ data JudgeBy
   | -- | 判定モデル jev への、はい／いいえの質問
     Jev Text
   deriving stock (Eq, Show)
+
+-- | 1件ずつ、ほかの行によらずに答えが決まる判定か。
+--
+-- jev は、1行につき1回の質問なので、行を分けて頼んでも答えは変わらない（一覧が取れた販路から順にかけられる）。
+-- 外のコマンドは、行の全体を見て決めてよい（安い順の上位だけ残す、など）ので、全部がそろってから1回だけ頼む
+rowwise :: JudgeBy -> Bool
+rowwise = \case
+  Jev _ -> True
+  Command _ -> False
 
 -- | 判定を頼む：見る値を JSON の行（@id@ つき）にして渡し、残すものの id を受け取る。実体は "Meguri.Judge"
 type Ask = JudgeBy -> [Value] -> IO (Either Text (Set Text))

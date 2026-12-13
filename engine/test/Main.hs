@@ -31,10 +31,10 @@ import Meguri.Ship (Pref (..), ShipPlan (..), parsePref, shipPlan)
 import Meguri.Fetch.Http (Req (..))
 import Meguri.Arrange qualified as Rank
 import Meguri.Judge (asker, commandInput, commandKept, jevAnswer, jevKeeps, jevRequest)
-import Meguri.Query (judgeByCommand, judgeByJev, maxPrice, minPrice, nameHas, nameLacks, ofSighting, seenRows)
+import Meguri.Query (judgeByCommand, judgeByJev, maxPrice, minPrice, nameHas, nameLacks, ofSighting, seenRows, smartFilter, smartQuestion)
 import Meguri.Scope (Scope (..), categoryHas, channelRows, channelsIn, only, skip, unknownChannels)
 import Meguri.Scope qualified as Scope
-import Meguri.Selection (Ask, Excluded (..), Selected (..), Selection (..), everything, select, sift)
+import Meguri.Selection (Ask, Excluded (..), Judge (..), JudgeBy (..), Selected (..), Selection (..), everything, rowwise, select, sift)
 import Meguri.Search qualified as Search
 import Meguri.Report qualified as Report
 import Meguri.Read (Checked (..), Page (..), Unread (..), cheapest, driftFrom, tracked)
@@ -596,14 +596,22 @@ acceptTests =
     , testCase "判定が失敗したら、そこでやめる" $ do
         r <- select noJev seenRows (Selection [] [judgeByCommand "exit 3"]) ofSighting cs
         isLeft r @?= True
-    , testCase "jev への頼み：行（id を除く）が状態、質問は はい／いいえ が1つ" $ do
-        let row = object ["id" .= (7 :: Int), "name" .= ("WH-1000XM5 ケース" :: Text)]
+    , testCase "jev への頼み：行（id と、値の無い項目を除く）が状態、質問は はい／いいえ が1つ" $ do
+        let row = object ["id" .= (7 :: Int), "name" .= ("WH-1000XM5 ケース" :: Text), "seller" .= Null, "payable" .= Null]
         jevRequest "typesafe/jev-1.14" "本体か" row
           @?= object
             [ "model" .= ("typesafe/jev-1.14" :: Text)
             , "state" .= object ["name" .= ("WH-1000XM5 ケース" :: Text)]
             , "questions" .= object ["keep" .= object ["type" .= ("noul" :: Text), "instructions" .= ("本体か" :: Text)]]
             ]
+    , testCase "スマートフィルターは、探している文から質問を作る jev の判定。1件ずつ決まるので、販路ごとにかけられる" $ do
+        let j = smartFilter "iphone16 pro 128gb 本体"
+        j.label @?= "スマートフィルター"
+        j.by @?= Jev (smartQuestion "iphone16 pro 128gb 本体")
+        T.isInfixOf "「iphone16 pro 128gb 本体」" (smartQuestion "iphone16 pro 128gb 本体") @?= True
+        -- 長い文は切る
+        (T.length (smartQuestion (T.replicate 500 "あ")) < 400) @?= True
+        (rowwise j.by, rowwise (judgeByCommand "cat").by) @?= (True, False)
     , testCase "jev の答え：「はい」の確率を読む。0.5 以上なら認める" $ do
         let yes = jevAnswer "{\"id\":\"gen-dec-1\",\"answers\":{\"keep\":{\"type\":\"noul\",\"noul\":0.96}},\"usage\":{\"input_tokens\":120}}"
             no = jevAnswer "{\"answers\":{\"keep\":{\"type\":\"noul\",\"noul\":0.04}}}"

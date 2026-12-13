@@ -1,4 +1,4 @@
-module Model exposing (Concluding(..), Filters, Keeping(..), Model, Msg(..), Phase(..), Sort(..), cheapest, coverageKey, defaultFilters, frameKey, frames, isNarrow, pageSize, passes, seenKey, siteOn, seens, visible)
+module Model exposing (Concluding(..), Filters, Keeping(..), Model, Msg(..), Phase(..), Sort(..), cheapest, coverageKey, defaultFilters, frameKey, frames, isNarrow, pageSize, passes, seenKey, seens, siteOn, visible)
 
 {-| 画面の状態と、そこから決まる値（どの売り物を、どの順で見せるか）。
 -}
@@ -97,6 +97,8 @@ type alias Model =
       shown : Int
     , filtersOpen : Bool
     , reachOpen : Bool
+    , -- スマートフィルター（探している物そのものでない出品を外す）をかけるか。次に探すときから効く
+      smart : Bool
     }
 
 
@@ -105,6 +107,7 @@ type Msg
     | UrlChanged Url
     | Resized Int
     | QueryChanged String
+    | SmartToggled Bool
     | Submitted
     | ExampleChosen String
     | GotPlan String (Result Http.Error Interpretation)
