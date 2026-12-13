@@ -1,0 +1,378 @@
+{
+    "follow": [],
+    "offers": [
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "状態の表示なし",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://image.sofmap.com/images/product/large/4548736132566.jpg"
+            },
+            "keys": {
+                "jan": null,
+                "model": null,
+                "sharedStockId": null,
+                "siteItemId": "23301270"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "SONY(ソニー) ブルートゥースヘッドホン ブラック WH-1000XM5BM ［オーバーヘッド型 /ノイズキャンセリング対応 /Bluetooth対応］"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": null,
+                "raw": "¥40,800(税込)",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 40800
+            },
+            "seller": {
+                "note": "直販（販売者は店そのもの）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "ソフマップ"
+            },
+            "shipping": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "site": "sofmap",
+            "stock": {
+                "note": null,
+                "raw": "在庫あり",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": {
+                    "tag": "InStock"
+                }
+            },
+            "url": "https://www.sofmap.com/product_detail.aspx?sku=23301270"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "状態の表示なし",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://image.sofmap.com/images/product/large/4548736163560.jpg"
+            },
+            "keys": {
+                "jan": null,
+                "model": null,
+                "sharedStockId": null,
+                "siteItemId": "101226168"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "SONY(ソニー) ブルートゥースヘッドホン スモーキーピンク WH-1000XM5 PM ［オーバーヘッド型 /ノイズキャンセリング対応 /Bluetooth対応］"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": null,
+                "raw": "¥40,800(税込)",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 40800
+            },
+            "seller": {
+                "note": "直販（販売者は店そのもの）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "ソフマップ"
+            },
+            "shipping": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "site": "sofmap",
+            "stock": {
+                "note": null,
+                "raw": "数量限定",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": {
+                    "tag": "InStock"
+                }
+            },
+            "url": "https://www.sofmap.com/product_detail.aspx?sku=101226168"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": "状態の表示なし",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://image.sofmap.com/images/product/large/4548736132573.jpg"
+            },
+            "keys": {
+                "jan": null,
+                "model": null,
+                "sharedStockId": null,
+                "siteItemId": "23301271"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "SONY(ソニー) ブルートゥースヘッドホン プラチナシルバー WH-1000XM5SM ［オーバーヘッド型 /ノイズキャンセリング対応 /Bluetooth対応］"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": null,
+                "raw": "¥40,800(税込)",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 40800
+            },
+            "seller": {
+                "note": "直販（販売者は店そのもの）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "ソフマップ"
+            },
+            "shipping": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "site": "sofmap",
+            "stock": {
+                "note": null,
+                "raw": "数量限定",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": {
+                    "tag": "InStock"
+                }
+            },
+            "url": "https://www.sofmap.com/product_detail.aspx?sku=23301271"
+        },
+        {
+            "at": "2026-11-20T23:00:00+09:00",
+            "buy": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "condition": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "中古ランクB"
+            },
+            "image": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "https://image.sofmap.com/images/product/large/2133075940648_1.jpg"
+            },
+            "keys": {
+                "jan": null,
+                "model": null,
+                "sharedStockId": null,
+                "siteItemId": "415200388"
+            },
+            "name": {
+                "note": null,
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "SONY(ソニー) 〔中古品〕 WH-1000XM5 Midnight Blue -Blue Note Tokyo Edition-"
+            },
+            "points": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceExcl": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "priceIncl": {
+                "note": null,
+                "raw": "¥25,480(税込)",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": 25480
+            },
+            "seller": {
+                "note": "直販（販売者は店そのもの）",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": "ソフマップ"
+            },
+            "shipping": {
+                "note": "読めなかった",
+                "raw": null,
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": null
+            },
+            "site": "sofmap",
+            "stock": {
+                "note": "取扱店舗：池袋店",
+                "raw": "店舗併売品",
+                "source": {
+                    "tag": "SearchList"
+                },
+                "value": {
+                    "tag": "InStock"
+                }
+            },
+            "url": "https://www.sofmap.com/product_detail.aspx?sku=415200388"
+        }
+    ],
+    "zero": false
+}

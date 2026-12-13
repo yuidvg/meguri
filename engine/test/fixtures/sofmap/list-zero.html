@@ -1,0 +1,108 @@
+
+
+	<section class="list_settings">
+		<form action="/product_list.aspx" method="get" name="search">
+<input type="hidden" name="keyword" value="QZX-99817K">
+<input type="hidden" name="product_type" value="ALL">
+
+		<input type="hidden" name="styp" value="p_srt">
+
+			<dl>
+				<dt>並び順：</dt>
+				<dd>
+					<select name="order_by" onchange="submit(this.form);">
+						<option value="DEFAULT" >おすすめ順</option>
+						<option value="SALES_DESC" >売り上げ順</option>
+						<option value="PRICE_ASC"  selected>価格の安い順</option>
+						<option value="PRICE_DESC" >価格の高い順</option>
+						<option value="NAME_ASC" >商品名順</option>
+						<option value="MAKER_ASC" >メーカー名順</option>
+
+						<option value="DATE_DESC" >発売日が新しい順</option>
+						<option value="DATE_ASC" >発売日が古い順</option>
+					</select>
+				</dd>
+			</dl>
+			<dl class="zaiko_select">
+				<dt>在庫表示：</dt>
+				<dd>
+					<select name="stk_flg" class="zaiko" onchange="submit(this.form);">
+						<option value="">全ての商品</option>
+						<option value="1" >注文可能な商品のみ</option>
+						<option value="2"  selected>在庫のある商品のみ</option>
+					</select>
+				</dd>
+			</dl>
+			<dl class="count_select">
+				<dt>表示件数：</dt>
+				<dd>
+					<select name="dispcnt" onchange="submit(this.form);">
+						<option value="24"  selected>24</option>
+						<option value="50" >50</option>
+						<option value="100" >100</option>
+					</select>
+					件
+				</dd>
+				<dd class="list_style column active"><img src="https://www.sofmap.com/images/static/img/ic_list_on_horizontal.svg" alt=""></dd>
+				<dd class="list_style"><img src="https://www.sofmap.com/images/static/img/ic_list_vertical.svg" alt=""></dd>
+			</dl>
+		</form>
+	</section>
+
+
+	<section class="paging_settings">
+		<p class="pg_number_set"></p>
+		<ol class="paging_bl">
+			
+		</ol>
+	</section>
+				<ul id="change_style_list" class="product_list flexcartbtn ftbtn">
+					<input type="hidden" name="product_type" value="ALL" />
+<script language="JavaScript"><!--
+var listItemSku=[];
+
+var listItem=[];
+// --></script>
+
+<script language="JavaScript"><!--
+if(listItemSku.length > 0)
+{
+	var intCountNewItem = 0;
+	var strNewItemCallUrl = "/product_newitem.aspx?new_jan=";
+	var strNewItem = "";
+	jQuery.each(listItemSku,function(item){
+		strNewItem += listItemSku[item] + ",";
+		intCountNewItem++;
+		if(intCountNewItem >= 20)
+		{
+			strNewItem = strNewItem.slice(0,-1);
+			jQuery.post(strNewItemCallUrl + strNewItem, "",function(response){setNewItemLink(response)},"json");
+			intCountNewItem = 0;
+			strNewItem = "";
+		}
+	});
+	if(strNewItem != "")
+	{
+		strNewItem = strNewItem.slice(0,-1);
+		jQuery.post(strNewItemCallUrl + strNewItem, "",function(response){setNewItemLink(response)},"json");
+	}
+
+	function setNewItemLink(json)
+	{
+		jQuery.each(json, function(item, json){
+			jQuery(".newitem"+item).prepend('<a href="' + json.url + '">新品商品はこちら</a>');
+		});
+	}
+}
+// --></script>
+		<span class="span_redpart txt-red">該当商品がありませんでした。</span>
+		<hr>
+
+				</ul>
+	<section class="paging_settings">
+		<p class="pg_number_set"></p>
+		<ol class="paging_bl">
+			
+		</ol>
+	</section>
+	

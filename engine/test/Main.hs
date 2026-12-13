@@ -198,6 +198,11 @@ goldenTests =
     , listGolden "vivahome" "search-zero" "https://www.vivahome.com/search/?q=zzqqxxjjkk&srule=price-low-to-high" 200
     , listGolden "komehyo" "search" "https://komehyo.jp/search/?q=%E8%B2%A1%E5%B8%83" 200
     , listGolden "komehyo" "search-zero" "https://komehyo.jp/search/?q=WH-1000XM5" 200
+    , listGolden "sofmap" "search-shell" "https://www.sofmap.com/search_result.aspx?keyword=QZX-99817K&order_by=PRICE_ASC&stk_flg=2" 200
+    , listGolden "sofmap" "list" "https://www.sofmap.com/product_list_parts.aspx?keyword=WH-1000XM5&order_by=PRICE_ASC&stk_flg=2" 200
+    , listGolden "sofmap" "list-used" "https://www.sofmap.com/product_list_parts.aspx?keyword=WH-1000XM5&product_type=USED&order_by=PRICE_ASC&stk_flg=2" 200
+    , listGolden "sofmap" "list-used-group" "https://www.sofmap.com/product_list_parts.aspx?product_type=USED&new_jan=4548736163560&stk_flg=2&keyword=WH-1000XM5" 200
+    , listGolden "sofmap" "list-zero" "https://www.sofmap.com/product_list_parts.aspx?keyword=QZX-99817K&order_by=PRICE_ASC&stk_flg=2" 200
     , listGolden "tanomail" "search" "https://www.tanomail.com/search/res/%E3%83%98%E3%83%83%E3%83%89%E3%83%9B%E3%83%B3/" 200
     , listGolden "tanomail" "search-zero" "https://www.tanomail.com/search/res/QZX-99817K/" 200
     , listGolden "yodobashi" "search" "https://www.yodobashi.com/?word=WH-1000XM5&sorttyp=SELL_PRICE_ASC&discontinued=false" 200

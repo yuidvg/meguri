@@ -91,6 +91,7 @@ library
     Meguri.Site.Rakuten
     Meguri.Site.RakutenBooks
     Meguri.Site.Shopify
+    Meguri.Site.Sofmap
     Meguri.Site.Store
     Meguri.Site.TreasureFactory
     Meguri.Site.YahooShopping

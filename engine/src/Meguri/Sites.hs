@@ -8,7 +8,7 @@ module Meguri.Sites
 
 import Meguri.Catalog
 import Meguri.Site.BookOff qualified as BookOff
-import Meguri.Site.Common (Adapter, noAdapter)
+import Meguri.Site.Common (Adapter (..), noAdapter)
 import Meguri.Site.Digimart qualified as Digimart
 import Meguri.Site.DirectStores qualified as DirectStores
 import Meguri.Site.Geo qualified as Geo
@@ -22,6 +22,7 @@ import Meguri.Site.Askul qualified as Askul
 import Meguri.Site.Komehyo qualified as Komehyo
 import Meguri.Site.KsDenki qualified as KsDenki
 import Meguri.Site.Mbok qualified as Mbok
+import Meguri.Site.Sofmap qualified as Sofmap
 import Meguri.Site.Tanomail qualified as Tanomail
 import Meguri.Site.Vivahome qualified as Vivahome
 import Meguri.Site.Malls qualified as Malls
@@ -70,7 +71,7 @@ adapterFor s = case s.adapter of
   "cainz" -> DirectStores.cainz
   "costco" -> DirectStores.costco
   "ikea" -> DirectStores.ikea
-  "sofmap" -> DirectStores.sofmap
+  "sofmap" -> DirectStores.sofmap {listX = Just Sofmap.listPage}
   "hands" -> DirectStores.hands
   "ishibashi" -> DirectStores.ishibashi
   "lohaco" -> Malls.lohaco

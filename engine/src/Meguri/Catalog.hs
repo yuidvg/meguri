@@ -530,18 +530,20 @@ entries =
       , itemPatterns = ["^https://item\\.rakuten\\.co\\.jp/edion/"]
       , hints = ["個別ページの価格・送料・在庫が HTTP で読める。取り寄せ品は、OutOfStock でもボタンが有効なことがある。"]
       }
-  , (site "sofmap" "ソフマップ" Electronics [KNew, KUsed] HttpItem)
+  , (site "sofmap" "ソフマップ" Electronics [KNew, KUsed] Http)
       { enc = ShiftJis
-      , searchNew = Just "https://www.sofmap.com/search_result.aspx?keyword={q}&order_by=PRICE_ASC&stk_flg=2"
+      , searchNew = Just "https://www.sofmap.com/search_result.aspx?keyword={q}&product_type=NEW&order_by=PRICE_ASC&stk_flg=2"
       , searchUsed = Just "https://www.sofmap.com/search_result.aspx?keyword={q}&product_type=USED&order_by=PRICE_ASC&stk_flg=2"
       , itemPatterns = ["^https://www\\.sofmap\\.com/product_detail\\.aspx\\?sku="]
       , hints =
-          [ "検索結果はJSで描画されるので、ブラウザで読む。"
+          [ "検索のページ（search_result.aspx）は枠だけで、一覧は product_list_parts.aspx（同じ引数）を後から読み込む。一覧のURLは HTTP で読める（2026-12-13 に確かめた）ので、枠のページから一覧へ進んで読む。"
+          , "一覧のカードは ul#change_style_list の li。「¥◯(税込)」と在庫の札（在庫あり・数量限定・在庫限り・店舗併売品）を持つ。中古の一覧には、同じ製品の中古をまとめたカード（「中古商品が計◯点あります」「¥◯(税込)～」）が並ぶ。まとめのカードは読まず、その先（new_jan=… の一覧。読むのは1ページ目の24点まで）へ、安い順に3つまで進む。0件の一覧は「該当商品がありませんでした。」。product_type を付けないと、新品の検索に中古が混ざる。"
           , "個別 product_detail.aspx?sku=… は HTTP でも読める。新品は JSON-LD に価格・在庫がある（中古は本文を読む）。HTMLは Shift_JIS。"
           , "画像は og:image ではなく image.sofmap.com/images/product/… から取る。"
           , "送料は本文の「送料 ¥0 (税込)」。JSON-LD は2つあり、1つ目は JSON として壊れている。"
           , "2026-11-21：検索は、ヘッドレスの agent-browser で開いて商品リンクを拾えた。"
           ]
+      , checked = d1213
       }
   , (site "bestdenki" "ベスト電器" Electronics [KNew] TierOutOfScope)
       { hints = ["自社の通販は無い。通販は Yahoo!ショッピングの店だけ。"]

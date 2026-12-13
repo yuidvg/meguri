@@ -1,0 +1,514 @@
+
+
+	<section class="list_settings">
+		<form action="/product_list.aspx" method="get" name="search">
+<input type="hidden" name="keyword" value="WH-1000XM5">
+<input type="hidden" name="product_type" value="USED">
+
+		<input type="hidden" name="styp" value="p_srt">
+
+			<dl>
+				<dt>並び順：</dt>
+				<dd>
+					<select name="order_by" onchange="submit(this.form);">
+						<option value="DEFAULT" >おすすめ順</option>
+						<option value="SALES_DESC" >売り上げ順</option>
+						<option value="PRICE_ASC"  selected>価格の安い順</option>
+						<option value="PRICE_DESC" >価格の高い順</option>
+						<option value="NAME_ASC" >商品名順</option>
+						<option value="MAKER_ASC" >メーカー名順</option>
+
+						<option value="DATE_DESC" >発売日が新しい順</option>
+						<option value="DATE_ASC" >発売日が古い順</option>
+					</select>
+				</dd>
+			</dl>
+			<dl class="zaiko_select">
+				<dt>在庫表示：</dt>
+				<dd>
+					<select name="stk_flg" class="zaiko" onchange="submit(this.form);">
+						<option value="">全ての商品</option>
+						<option value="1" >注文可能な商品のみ</option>
+						<option value="2"  selected>在庫のある商品のみ</option>
+					</select>
+				</dd>
+			</dl>
+			<dl class="count_select">
+				<dt>表示件数：</dt>
+				<dd>
+					<select name="dispcnt" onchange="submit(this.form);">
+						<option value="24"  selected>24</option>
+						<option value="50" >50</option>
+						<option value="100" >100</option>
+					</select>
+					件
+				</dd>
+				<dd class="list_style column active"><img src="https://www.sofmap.com/images/static/img/ic_list_on_horizontal.svg" alt=""></dd>
+				<dd class="list_style"><img src="https://www.sofmap.com/images/static/img/ic_list_vertical.svg" alt=""></dd>
+			</dl>
+		</form>
+	</section>
+
+	<dl class="store_cont">
+		<dt>
+			<a class="openlink toggle_txt">取扱店舗を絞込み：</a>
+		</dt>
+		<dd class="hidecontent">
+			<div class="store_list_wrap">
+				<form id="" class="" action="/product_list.aspx" method="get">
+<input type="hidden" name="product_type" value="USED">
+
+					<input type="hidden" name="styp" value="p_srt">
+
+					<ul name="store_request" class="delete_txt"></ul>
+
+					<section class="paging_settings bdrT0">
+						<ul class="store_division">
+							<li name="store_sofmap_com">
+							</li>
+							<li>
+								<label for="store_00">ソフマップ店舗</label>
+								<ul  name="store_response" id="" class="store_list check child"></ul>
+							</li>
+						</ul>
+						<ul class="store_buttonlist">
+							<li><input type="submit" class="button blue ic_search" value="この条件で絞り込む"></li>
+							<li><input type="reset" class="button" value="全てを解除する"></li>
+						</ul>
+					</section>
+				</form>
+			</div><!-- .store_list_wrap end -->
+		</dd>
+	</dl>
+
+<script type="text/javascript"><!--
+$(document).ready(function(){
+	var strUrl = "/product_store_code.aspx?keyword=WH-1000XM5&product_type=USED&order_by=PRICE_ASC&stk_flg=2";
+	jQuery.post(strUrl,"",function(response){setStoreCode(response)},"json");
+
+function setStoreCode(json)
+{
+	jQuery.each(json.request, function(item, json){
+		var strUrl = "/product_list.aspx";
+		var strListParam = "";
+		var lstParam = "?keyword=WH-1000XM5&product_type=USED&order_by=PRICE_ASC&stk_flg=2".replace(/^\?/g,'').split('&');
+		var params = {};
+		for (key in lstParam) {
+			var items = lstParam[key].split('=');
+			if (items[0] in params) {
+				if(items[0] == "store_code" && items[1] == json.id)
+				{} else{
+					if(items[0] == "store_code")
+					{
+						var lstStoreCodeParams = items[1].split('+');
+						for (strStoreCodeParam in lstStoreCodeParams) {
+							if(lstStoreCodeParams[strStoreCodeParam] != json.id)
+							{
+								params[items[0]] = params[items[0]] + '+' + lstStoreCodeParams[strStoreCodeParam];
+							}
+						}
+					}
+					else
+					{
+						params[items[0]] = params[items[0]] + '+' + items[1];
+					}
+				}
+			} else {
+				if(items[0] == "store_code" && items[1] == json.id)
+				{} else{
+					if(items[0] == "store_code")
+					{
+						var lstStoreCodeParams = items[1].split('+');
+						for (strStoreCodeParam in lstStoreCodeParams) {
+							if(lstStoreCodeParams[strStoreCodeParam] != json.id)
+							{
+								if(items[0] in params)
+								{
+									params[items[0]] = params[items[0]] + '+' + lstStoreCodeParams[strStoreCodeParam];
+								}
+								else
+								{
+									params[items[0]] = lstStoreCodeParams[strStoreCodeParam];
+								}
+							}
+						}
+					}
+					else
+					{
+						params[items[0]] = items[1];
+					}
+				}
+			}
+		}
+		
+		jQuery.each(params, function(param_name, param_value){
+			if(strListParam == "") {
+				strListParam = "?" + param_name + "=" + param_value;
+			} else {
+				strListParam += "&" + param_name + "=" + param_value;
+			}
+		});
+		
+		jQuery("ul[name='store_request']").append('<li><a href="' + strUrl + strListParam + '" name="spec_category_item" param="' + json.id + '">' + json.name + '</a></li>');
+	});
+	var intCount = 0;
+	jQuery.each(json.response, function(item, json){
+		intCount++;
+		var strChecked = '';
+		if(json.check == 'on')
+		{
+			strChecked = 'checked="checked"';
+		}
+
+		if(json.id  == '0289')
+		{
+			jQuery("li[name='store_sofmap_com']").append('<li><input type="checkbox" id="store_ec" class="check" name="store_code" value="' + json.id + '" ' + strChecked + '><label for="store_ec">' + json.name + '<span>(' + json.count + ')</span></label></li>');
+		}
+		else
+		{
+			jQuery("ul[name='store_response']").append('<li><input type="checkbox" id="store_' + ('00' + intCount).slice(-2) + '" class="check category" name="store_code" value="' + json.id + '" ' + strChecked + '><label for="store_' + ('00' + intCount).slice(-2) + '">' + json.name + '<span>(' + json.count + ')</span></label></li>');
+		}
+	});
+}
+jQuery('ul.store_buttonlist li input[type="reset"]').click(function(){jQuery('ul.store_division li input[type="checkbox"]').prop('checked', false);return false;});
+});
+
+$(function () {
+    $(".openlink").not( ".confirm_table .inconfirm" ).on("click", function () {
+        if ($(this).parent().next('.hidecontent').css("display") == "none") {
+            $(this).parent().next('.hidecontent').slideToggle().addClass("open");
+            $(this).toggleClass("openlink").toggleClass("openlink close");
+        }
+        else {
+            $(this).parent().next('.hidecontent').slideToggle().removeClass("open");
+            $(this).toggleClass("openlink").toggleClass("openlink close");
+        }
+    });
+});
+--></script>
+
+
+	<section class="paging_settings">
+		<p class="pg_number_set"><span>4</span>件 (全56点)<br><i>1</i>件から<i>4</i>件まで表示</p>
+		<ol class="paging_bl">
+			<li><a><img src="https://www.sofmap.com/images/static/img/pgarw_l_double_gry.svg"></a></li><li><a><img src="https://www.sofmap.com/images/static/img/pgarw_l_single_gry.svg"></a></li><li><a href="#" class="current">1</a></li><li><a><img src="https://www.sofmap.com/images/static/img/pgarw_r_single_gry.svg"></a></li>
+		</ol>
+	</section>
+				<ul id="change_style_list" class="product_list flexcartbtn ftbtn">
+					<input type="hidden" name="product_type" value="USED" />
+<script language="JavaScript"><!--
+var listItemSku=[];
+
+var listItem=[];
+// --></script>
+
+					<li >
+					<div class="mainbox">
+						<a href="/search_result.aspx?product_type=USED&new_jan=4548736132566&stk_flg=2&keyword=WH-1000XM5" class="itemimg">
+
+
+							<img src="https://image.sofmap.com/images/product/large/2133075502815_1.jpg" alt="" decoding="async" loading="lazy">
+						</a>
+                        <div class="icon-box"><i class="ic item-type used">中古商品</i></div>
+						<span class="brand">SONY(ソニー)</span>
+						<span class="brand brand_type_list" style="display:none;">SONY(ソニー)</span>
+						<a href="/search_result.aspx?product_type=USED&new_jan=4548736132566&stk_flg=2&keyword=WH-1000XM5" class="product_name">〔中古品（難あり）〕 WH-1000XM5 B ブラック</a>
+						<a href="/search_result.aspx?product_type=USED&new_jan=4548736132566&stk_flg=2&keyword=WH-1000XM5" class="product_name product_name_type_list" style="display:none;">〔中古品（難あり）〕 WH-1000XM5 B ブラック</a>
+						<div class="item_label">
+							
+						</div>
+
+
+						<span class="price"><strong>&yen;15,980<i>(税込)～</i></strong></span>
+						<div class="used_box txt">
+						    <a href="/search_result.aspx?product_type=USED&new_jan=4548736132566&stk_flg=2&keyword=WH-1000XM5">中古商品が計38点あります</a>
+						</div>
+
+
+						<span class="point">799ポイントサービス </strong></span>
+                        
+
+
+						<span class="date">発売日：2022/05/27発売</span>
+
+
+					<div class="stock_review-box">
+						<!-- stock_disp_id : IN_STOCK_ONLY --><span class="ic stock stocklast">在庫限り</span>
+
+					</div><!-- //end stock_review-box -->
+
+
+<dl class="used_link ec">
+	<dt>
+		取扱店舗
+	</dt>
+	<dd>
+		<span>
+			<img src="/images/static/img/ic_used_ec.svg" alt="">
+			Sofmap.com
+		</span>
+	</dd>
+</dl>
+
+
+
+				</div><!-- //end mainbox -->
+				<div class="footbox">
+				<div class="used_box txt newitem4548736132566">
+
+<script language="JavaScript"><!--
+listItemSku.push("4548736132566");
+// --></script>
+
+<script language="JavaScript"><!--
+listItem.push("4548736132566");
+// --></script>
+<div id="iu4548736132566"></div>
+
+						</div>
+						</div><!-- //end footbox -->
+
+					</li>
+
+					<li >
+					<div class="mainbox">
+						<a href="/search_result.aspx?product_type=USED&new_jan=4548736163560&stk_flg=2&keyword=WH-1000XM5" class="itemimg">
+
+
+							<img src="https://image.sofmap.com/images/product/large/2133078178567_1.jpg" alt="" decoding="async" loading="lazy">
+						</a>
+                        <div class="icon-box"><i class="ic item-type used">中古商品</i></div>
+						<span class="brand">SONY(ソニー)</span>
+						<span class="brand brand_type_list" style="display:none;">SONY(ソニー)</span>
+						<a href="/search_result.aspx?product_type=USED&new_jan=4548736163560&stk_flg=2&keyword=WH-1000XM5" class="product_name">〔中古品〕 WH-1000XM5 スモーキーピンク</a>
+						<a href="/search_result.aspx?product_type=USED&new_jan=4548736163560&stk_flg=2&keyword=WH-1000XM5" class="product_name product_name_type_list" style="display:none;">〔中古品〕 WH-1000XM5 スモーキーピンク</a>
+						<div class="item_label">
+							
+						</div>
+
+
+						<span class="price"><strong>&yen;21,980<i>(税込)～</i></strong></span>
+						<div class="used_box txt">
+						    <a href="/search_result.aspx?product_type=USED&new_jan=4548736163560&stk_flg=2&keyword=WH-1000XM5">中古商品が計3点あります</a>
+						</div>
+
+
+						<span class="point">1,099ポイントサービス </strong></span>
+                        
+
+
+						<span class="date">発売日：2024/10/04発売</span>
+
+
+					<div class="stock_review-box">
+						<!-- stock_disp_id : TENPO_IN_STOCK --><span class="ic stock inshop">店舗併売品</span>
+
+					</div><!-- //end stock_review-box -->
+
+
+<dl class="used_link shop">
+	<dt>
+		取扱店舗
+	</dt>
+	<dd>
+		<a href="https://www.sofmap.com/tenpo/?id=shops&sid=ike_reuse">
+			<img src="/images/static/img/ic_used_tempo.svg" alt="">
+			池袋店
+		</a>
+	</dd>
+</dl>
+
+
+
+				</div><!-- //end mainbox -->
+				<div class="footbox">
+				<div class="used_box txt newitem4548736163560">
+
+<script language="JavaScript"><!--
+listItemSku.push("4548736163560");
+// --></script>
+
+<script language="JavaScript"><!--
+listItem.push("4548736163560");
+// --></script>
+<div id="iu4548736163560"></div>
+
+						</div>
+						</div><!-- //end footbox -->
+
+					</li>
+
+					<li >
+					<div class="mainbox">
+						<a href="/search_result.aspx?product_type=USED&new_jan=4548736132573&stk_flg=2&keyword=WH-1000XM5" class="itemimg">
+
+
+							<img src="https://image.sofmap.com/images/product/large/2133077408436_1.jpg" alt="" decoding="async" loading="lazy">
+						</a>
+                        <div class="icon-box"><i class="ic item-type used">中古商品</i></div>
+						<span class="brand">SONY(ソニー)</span>
+						<span class="brand brand_type_list" style="display:none;">SONY(ソニー)</span>
+						<a href="/search_result.aspx?product_type=USED&new_jan=4548736132573&stk_flg=2&keyword=WH-1000XM5" class="product_name">〔中古品〕 WH-1000XM5 S プラチナシルバー</a>
+						<a href="/search_result.aspx?product_type=USED&new_jan=4548736132573&stk_flg=2&keyword=WH-1000XM5" class="product_name product_name_type_list" style="display:none;">〔中古品〕 WH-1000XM5 S プラチナシルバー</a>
+						<div class="item_label">
+							
+						</div>
+
+
+						<span class="price"><strong>&yen;22,980<i>(税込)～</i></strong></span>
+						<div class="used_box txt">
+						    <a href="/search_result.aspx?product_type=USED&new_jan=4548736132573&stk_flg=2&keyword=WH-1000XM5">中古商品が計14点あります</a>
+						</div>
+
+
+						<span class="point">1,149ポイントサービス </strong></span>
+                        
+
+
+						<span class="date">発売日：2022/05/27発売</span>
+
+
+					<div class="stock_review-box">
+						<!-- stock_disp_id : TENPO_IN_STOCK --><span class="ic stock inshop">店舗併売品</span>
+
+					</div><!-- //end stock_review-box -->
+
+
+<dl class="used_link shop">
+	<dt>
+		取扱店舗
+	</dt>
+	<dd>
+		<a href="https://www.sofmap.com/tenpo/contents/?id=shops&sid=recollection_nanba">
+			<img src="/images/static/img/ic_used_tempo.svg" alt="">
+			Re Collection なんば店
+		</a>
+	</dd>
+</dl>
+
+
+
+				</div><!-- //end mainbox -->
+				<div class="footbox">
+				<div class="used_box txt newitem4548736132573">
+
+<script language="JavaScript"><!--
+listItemSku.push("4548736132573");
+// --></script>
+
+<script language="JavaScript"><!--
+listItem.push("4548736132573");
+// --></script>
+<div id="iu4548736132573"></div>
+
+						</div>
+						</div><!-- //end footbox -->
+
+					</li>
+
+					<li >
+					<div class="mainbox">
+						<a href="https://www.sofmap.com/product_detail.aspx?sku=415200388" class="itemimg">
+
+
+							<img src="https://www.sofmap.com/images/static/img/ic_usedrank_B.svg" alt="" class="ic usedrank">
+
+							<img src="https://image.sofmap.com/images/product/large/2133075940648_1.jpg" alt="" decoding="async" loading="lazy">
+						</a>
+                        <div class="icon-box"><i class="ic item-type used">中古商品</i></div>
+						<span class="brand">SONY(ソニー)</span>
+						<span class="brand brand_type_list" style="display:none;">SONY(ソニー)</span>
+						<a href="https://www.sofmap.com/product_detail.aspx?sku=415200388" class="product_name">〔中古品〕 WH-1000XM5 Midnight Blue -Blue Note Tokyo Edition-</a>
+						<a href="https://www.sofmap.com/product_detail.aspx?sku=415200388" class="product_name product_name_type_list" style="display:none;">〔中古品〕 WH-1000XM5 Midnight Blue -Blue Note Tokyo Edition-</a>
+						<div class="item_label">
+							
+						</div>
+
+
+						<span class="price"><strong>&yen;25,480<i>(税込)</i></strong></span>
+
+
+						<span class="point">1,274ポイントサービス </strong></span>
+                        
+
+
+						<span class="date">発売日：2023/07/14発売</span>
+
+
+					<div class="stock_review-box">
+						<!-- stock_disp_id : TENPO_IN_STOCK --><span class="ic stock inshop">店舗併売品</span>
+
+					</div><!-- //end stock_review-box -->
+
+
+<dl class="used_link shop">
+	<dt>
+		取扱店舗
+	</dt>
+	<dd>
+		<a href="https://www.sofmap.com/tenpo/?id=shops&sid=ike_reuse">
+			<img src="/images/static/img/ic_used_tempo.svg" alt="">
+			池袋店
+		</a>
+	</dd>
+</dl>
+
+
+
+				</div><!-- //end mainbox -->
+				<div class="footbox">
+				<div class="used_box txt newitem4546821923785">
+
+<script language="JavaScript"><!--
+listItemSku.push("4546821923785");
+// --></script>
+
+<script language="JavaScript"><!--
+listItem.push("4546821923785");
+// --></script>
+<div id="iu4546821923785"></div>
+
+						</div>
+						</div><!-- //end footbox -->
+
+					</li>
+
+<script language="JavaScript"><!--
+if(listItemSku.length > 0)
+{
+	var intCountNewItem = 0;
+	var strNewItemCallUrl = "/product_newitem.aspx?new_jan=";
+	var strNewItem = "";
+	jQuery.each(listItemSku,function(item){
+		strNewItem += listItemSku[item] + ",";
+		intCountNewItem++;
+		if(intCountNewItem >= 20)
+		{
+			strNewItem = strNewItem.slice(0,-1);
+			jQuery.post(strNewItemCallUrl + strNewItem, "",function(response){setNewItemLink(response)},"json");
+			intCountNewItem = 0;
+			strNewItem = "";
+		}
+	});
+	if(strNewItem != "")
+	{
+		strNewItem = strNewItem.slice(0,-1);
+		jQuery.post(strNewItemCallUrl + strNewItem, "",function(response){setNewItemLink(response)},"json");
+	}
+
+	function setNewItemLink(json)
+	{
+		jQuery.each(json, function(item, json){
+			jQuery(".newitem"+item).prepend('<a href="' + json.url + '">新品商品はこちら</a>');
+		});
+	}
+}
+// --></script>
+				</ul>
+	<section class="paging_settings">
+		<p class="pg_number_set"><span>4</span>件 (全56点)<br><i>1</i>件から<i>4</i>件まで表示</p>
+		<ol class="paging_bl">
+			<li><a><img src="https://www.sofmap.com/images/static/img/pgarw_l_double_gry.svg"></a></li><li><a><img src="https://www.sofmap.com/images/static/img/pgarw_l_single_gry.svg"></a></li><li><a href="#" class="current">1</a></li><li><a><img src="https://www.sofmap.com/images/static/img/pgarw_r_single_gry.svg"></a></li>
+		</ol>
+	</section>
+	
