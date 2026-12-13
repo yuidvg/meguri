@@ -22,7 +22,7 @@ import Meguri.Extract.Html (parse)
 import Meguri.Extract.Microdata (itemprop)
 import Meguri.Extract.Price
 import Meguri.Fetch.Encoding
-import Meguri.Fetch.Http (Fetched (..), PageClass (..), blockOf, blockSign, classify, newFetcher, takeTurn)
+import Meguri.Fetch.Http (Fetched (..), PageClass (..), blockOf, blockSign, classify, newFetcher, cooldown, takeTurn)
 import Meguri.Item (extractItem)
 import Meguri.Arrange (Frame (..), arrange)
 import Meguri.Recall qualified as Recall
@@ -47,6 +47,7 @@ import Meguri.Sites
 import Meguri.Text
 import Meguri.Types
 import Protolude
+import System.Timeout (timeout)
 import System.Directory (createDirectory, createDirectoryIfMissing, doesDirectoryExist, listDirectory, setModificationTime)
 import System.FilePath ((</>))
 import System.IO.Temp (withSystemTempDirectory)
@@ -830,6 +831,22 @@ concurrencyTests =
         f2 <- newFetcher (d </> "locks") Nothing
         (t1, t2) <- concurrently (takeTurn f1 "example.com" getCurrentTime) (takeTurn f2 "example.com" getCurrentTime)
         assertBool "2秒空いていない" (abs (diffUTCTime t2 t1) >= 1.9)
+    , testCase "結果は間隔を待たずに返り、cooldown は間隔が過ぎるまで待つ" $ withTempDir $ \d -> do
+        f <- newFetcher (d </> "locks") Nothing
+        t0 <- getCurrentTime
+        t1 <- takeTurn f "example.com" getCurrentTime
+        back <- getCurrentTime
+        assertBool "結果が返るのを待たされた" (diffUTCTime back t0 < 1)
+        cooldown f
+        done <- getCurrentTime
+        assertBool "cooldown が間隔を待っていない" (diffUTCTime done t1 >= 1.9)
+    , testCase "取り消されても、次の取得まで2秒空く" $ withTempDir $ \d -> do
+        f <- newFetcher (d </> "locks") Nothing
+        t1 <- takeTurn f "example.com" getCurrentTime
+        -- 1つ目の間隔を待っているあいだに、呼んだ側が期限で止まる
+        _ <- timeout 300000 (takeTurn f "example.com" (pure ()))
+        t2 <- takeTurn f "example.com" getCurrentTime
+        assertBool "2秒空いていない" (diffUTCTime t2 t1 >= 1.9)
     , testCase "ホストが違えば待たない" $ withTempDir $ \d -> do
         f <- newFetcher (d </> "locks") Nothing
         (t1, t2) <- concurrently (takeTurn f "a.example.com" getCurrentTime) (takeTurn f "b.example.com" getCurrentTime)

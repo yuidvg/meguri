@@ -32,7 +32,8 @@ import Protolude
 import System.Directory (doesFileExist)
 import System.Environment (lookupEnv)
 import System.FilePath ((</>))
-import System.IO (hSetEncoding, utf8)
+import Data.IORef (IORef, modifyIORef', newIORef, readIORef)
+import System.IO (hFlush, hSetEncoding, utf8)
 
 data Format = FTable | FJsonl | FMd
   deriving stock (Eq, Show)
@@ -197,7 +198,11 @@ main = do
   args <- getArgs
   let parser = info (commands <**> helper) (fullDesc <> progDesc "購入調査の決まった作業（検索・選び方・個別ページの確認・表）を受け持つ。買わない・ログインしない。")
   case execParserPure (prefs showHelpOnEmpty) parser args of
-    Success cmd -> dispatch cmd
+    Success cmd -> do
+      -- 終える前に、取り終わったホストの間隔（2秒）が過ぎるのを待つ。出力は、待つ前に出し切る
+      held <- newIORef []
+      -- 読み手が先に閉じていて出し切れなくても、待つのはやめない
+      dispatch held cmd `finally` (void (try (hFlush stdout) :: IO (Either IOException ())) >> readIORef held >>= traverse_ cooldown)
     Failure failure -> do
       let (msg, code) = renderFailure failure "meguri"
       -- 使い方の誤りは 2。--help は 0。
@@ -206,8 +211,15 @@ main = do
         else hPutStrLn stderr msg >> exitWith (ExitFailure 2)
     CompletionInvoked _ -> exitSuccess
 
-dispatch :: Command -> IO ()
-dispatch = \case
+-- | 取得の口を作って、終わりに 'cooldown' するものとして覚える
+opened :: IORef [Fetcher] -> FilePath -> Maybe FilePath -> IO Fetcher
+opened held locks pages = do
+  f <- newFetcher locks pages
+  modifyIORef' held (f :)
+  pure f
+
+dispatch :: IORef [Fetcher] -> Command -> IO ()
+dispatch held = \case
   CmdSites c -> TIO.putStr $ case c.format of
     FMd -> sitesMd recorded
     _ -> sitesTable
@@ -216,7 +228,7 @@ dispatch = \case
     paths <- getPaths
     purgeOld paths
     (rid, dir) <- newRun paths
-    f <- newFetcher paths.locksDir (Just (dir </> "pages"))
+    f <- opened held paths.locksDir (Just (dir </> "pages"))
     pref <- getPref
     ask <- getAsk
     r <- Search.search ask f pref req
@@ -237,7 +249,7 @@ dispatch = \case
     needKey (map (.by) accept.judges)
     paths <- getPaths
     purgeOld paths
-    f <- newFetcher paths.locksDir Nothing
+    f <- opened held paths.locksDir Nothing
     let closed = "https://auctions.yahoo.co.jp/closedsearch/closedsearch?p={q}"
         -- 英字で終わる型番は、英字を外した語でも探す（新しい順に100件まで）。題にもとの語を含むものだけを足す
         wider def (w, has) = Wider w (searchUrl def.enc (closed <> "&n=100") w) has
@@ -259,7 +271,7 @@ dispatch = \case
     exitByCoverage cov
   CmdItem c url -> do
     paths <- getPaths
-    f <- newFetcher paths.locksDir Nothing
+    f <- opened held paths.locksDir Nothing
     pref <- getPref
     readItemShipped f Nothing pref url >>= \case
       ItemRead rec as -> printItem c rec as
@@ -267,7 +279,7 @@ dispatch = \case
   CmdCheck c write everything only -> do
     paths <- getPaths
     purgeOld paths
-    f <- newFetcher paths.locksDir Nothing
+    f <- opened held paths.locksDir Nothing
     results <- Check.checkAll f (Check.CheckOpts everything only)
     case c.format of
       FJsonl -> traverse_ (\h -> putStrLn (T.intercalate "\t" [h.sid, h.day, h.search, h.item, show h.asExpected])) results
@@ -291,7 +303,7 @@ dispatch = \case
       (_, Nothing) -> usage ("このサイトは送料を計算できない（対応：" <> T.intercalate "・" supported <> "）")
       _ -> do
         paths <- getPaths
-        f <- newFetcher paths.locksDir Nothing
+        f <- opened held paths.locksDir Nothing
         r <- readItemShipped f Nothing pref url
         case r of
           ItemRead rec as -> do
@@ -306,7 +318,7 @@ dispatch = \case
           other -> itemFailed other
   CmdRecall c qs limit -> do
     paths <- getPaths
-    f <- newFetcher paths.locksDir Nothing
+    f <- opened held paths.locksDir Nothing
     results <- for qs $ \q -> do
       let one site method req parseOk = do
             (a, loaded) <- attempt f Nothing SearchPage req

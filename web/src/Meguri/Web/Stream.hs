@@ -23,6 +23,7 @@ import Meguri.Types qualified as E
 import Meguri.Web.Plan (accept)
 import Meguri.Web.Types
 import Meguri.Web.View
+import GHC.Clock (getMonotonicTime)
 import Protolude
 import Servant.Types.SourceT (SourceT (..), StepT (..))
 
@@ -58,7 +59,8 @@ partial sel p = S.assemble sel p.channels (gather sel (reverse p.accepted)) (rev
 
 -- | 流れを作る。1番目の引数は、計画どおりに探すもの（途中の部品を受け口に渡し、最後に結果を返す）。
 --
--- * 部品が届くたびに作り直すと重いので、0.2秒ぶんをまとめて結果を作り直し、変化だけを流す。
+-- * 部品が届くたびに作り直すと重いので、作り直すのは 0.2秒に1回まで。前に流してから 0.2秒たっていれば、
+--   待たずにすぐ流す（最初の結果を遅らせない）。流すのは変化だけ。
 -- * 1.5秒なにも流すものが無ければ、'EvBeat' を流す（つながりが切れたことに早く気づくためと、
 --   黙っているあいだにサーバが接続を切らないため）。
 -- * 受け取る側がいなくなったら（流れが途中で捨てられたら）、検索を止める。止まるのは待たない。
@@ -86,7 +88,7 @@ source run plan = SourceT $ \k -> do
         | otherwise = Yield (EvStarted (Started {coverage = map pending p.todo, catalog = length catalog})) rest
       -- 変化があれば流す
       step old new rest = maybe rest (\c -> Yield (EvChanged c) rest) (changes old new)
-      loop started old = Effect $ do
+      loop started old sentAt = Effect $ do
         beat <- registerDelay 1500000
         next <-
           atomically $
@@ -94,19 +96,22 @@ source run plan = SourceT $ \k -> do
               `orElse` (readTVar dirty >>= \d -> if d then pure Tick else retry)
               `orElse` (readTVar beat >>= \b -> if b then pure Beat else retry)
         case next of
-          Beat -> pure (Yield EvBeat (loop started old))
+          Beat -> pure (Yield EvBeat (loop started old sentAt))
           Tick -> do
             -- 続けて届く部品を、まとめて1回で作り直す
-            threadDelay 200000
+            now <- getMonotonicTime
+            let wait = 0.2 - (now - sentAt)
+            when (wait > 0) (threadDelay (ceiling (wait * 1000000)))
             p <- atomically (writeTVar dirty False >> readTVar parts)
             let new = snapshot p.todo p.picked (partial sel p)
-            pure (begin started p (step old new (loop (started || not (null p.todo)) new)))
+            at <- getMonotonicTime
+            pure (begin started p (step old new (loop (started || not (null p.todo)) new at)))
           Done (Right report) -> do
             p <- readTVarIO parts
             let new = snapshot p.todo p.picked report
             pure (begin started p (step old new (Yield (EvFinished new.tally) Stop)))
           Done (Left why) -> pure (Yield (EvFailed (Failure why)) Stop)
   -- bracket の獲得はマスクの中なので、検索のスレッドではマスクを外す（取り消しと期限が、計算の途中でも届く）
-  bracket (asyncWithUnmask (\unmask -> unmask search)) (void . forkIO . cancel) (\_ -> k (loop False emptySnapshot))
+  bracket (asyncWithUnmask (\unmask -> unmask search)) (void . forkIO . cancel) (\_ -> k (loop False emptySnapshot 0))
 
 data Next = Beat | Tick | Done (Either Text S.Report)

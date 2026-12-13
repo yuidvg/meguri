@@ -16,6 +16,7 @@ module Meguri.Fetch.Http
   ( Fetcher
   , newFetcher
   , takeTurn
+  , cooldown
   , Fetched (..)
   , Loaded (..)
   , attempt
@@ -33,6 +34,7 @@ module Meguri.Fetch.Http
   , impName
   ) where
 
+import Control.Concurrent.STM
 import Control.Exception (try)
 import Crypto.Hash.SHA256 qualified as SHA256
 import Data.ByteString qualified as BS
@@ -78,8 +80,11 @@ impName = "chrome136"
 data Fetcher = Fetcher
   { manager :: Manager
   , -- | プロセスの中で、ホストごとに順番を待つ
-    hosts :: MVar (Map Text (MVar ()))
-  , slots :: QSem
+    hosts :: TVar (Map Text (TMVar ()))
+  , -- | 同時に取りに行く数の枠。同じホストへは1本ずつなので、ここで縛るのは、当たるホストの数
+    slots :: QSem
+  , -- | 取り終わって、間隔が空くのを待っているホストの数（'cooldown' が見る）
+    cooling :: TVar Int
   , -- | ホストごとのロックファイルを置く場所。ほかの meguri のプロセスと分け合う
     locksDir :: FilePath
   , -- | 取ったページを置く場所（実行の記録）
@@ -92,8 +97,9 @@ newFetcher locksDir pagesDir = do
   -- tls の既定は「必須」だが、ブラウザや curl と同じく「あれば使う」にする。証明書の検証は外さない。
   let supported = def {TLS.supportedExtendedMainSecret = TLS.AllowEMS}
   manager <- newManager (mkManagerSettings (TLSSettingsSimple False False False supported) Nothing)
-  hosts <- newMVar Map.empty
-  slots <- newQSem 8
+  hosts <- newTVarIO Map.empty
+  slots <- newQSem 32
+  cooling <- newTVarIO 0
   pure Fetcher {..}
 
 data Fetched = Fetched
@@ -348,22 +354,40 @@ impHeaders raw =
 
 -- | 同じホストへは、ほかの meguri のプロセスとあわせて同時に1本、前の取得が終わってから2秒以上空ける。
 --
--- プロセスの中ではホストごとの 'MVar' で、プロセスの間ではホストごとのロックファイル（flock）で順番を待つ。
+-- プロセスの中ではホストごとの 'TMVar' で、プロセスの間ではホストごとのロックファイル（flock）で順番を待つ。
 -- 取り終わってから2秒たつまでロックを放さないので、前の取得の時刻をどこにも書かずに済む。
 -- プロセスが途中で終わっても、ロックは OS が外す。
+--
+-- 結果は、取り終わったらすぐ返す。2秒待ってロックを放すのは、別のスレッドがする
+-- （呼んだ側が取り消されても・期限が来ても、間隔は縮まない）。
+-- プロセスを終える前には 'cooldown' で、その2秒が過ぎるのを待つ（待たずに終わると、OS がロックを外し、
+-- 次の meguri が間隔を空けずに同じホストへ当たる）。
 takeTurn :: Fetcher -> Text -> IO a -> IO a
 takeTurn f host act = do
-  local <- modifyMVar f.hosts $ \m -> case Map.lookup host m of
-    Just l -> pure (m, l)
-    Nothing -> do
-      l <- newMVar ()
-      pure (Map.insert host l m, l)
-  withMVar local $ \() -> do
-    createDirectoryIfMissing True f.locksDir
-    bracket
-      (lockFile (f.locksDir </> lockName host) Exclusive)
-      (\l -> threadDelay (minInterval * 1000000) `finally` unlockFile l)
-      (const act)
+  local <- atomically $ do
+    m <- readTVar f.hosts
+    case Map.lookup host m of
+      Just l -> pure l
+      Nothing -> do
+        l <- newTMVar ()
+        writeTVar f.hosts (Map.insert host l m)
+        pure l
+  mask $ \restore -> do
+    atomically (takeTMVar local)
+    held <- try (createDirectoryIfMissing True f.locksDir >> lockFile (f.locksDir </> lockName host) Exclusive)
+    case held of
+      Left (e :: SomeException) -> atomically (putTMVar local ()) >> throwIO e
+      Right l -> do
+        let cool = do
+              atomically (modifyTVar' f.cooling (+ 1))
+              void . forkIO $
+                threadDelay (minInterval * 1000000)
+                  `finally` (unlockFile l >> atomically (putTMVar local () >> modifyTVar' f.cooling (subtract 1)))
+        restore act `finally` cool
+
+-- | 取り終わったホストの全部で、間隔の2秒が過ぎるのを待つ。プロセスを終える前に呼ぶ
+cooldown :: Fetcher -> IO ()
+cooldown f = atomically (readTVar f.cooling >>= check . (== 0))
 
 -- | ロックファイルの名前。ホスト名の英数字・点・ハイフンだけを使う
 lockName :: Text -> FilePath
