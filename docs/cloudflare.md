@@ -58,7 +58,7 @@ npx wrangler deploy --dry-run
 
 - `.sops.yaml` に age の公開鍵、`wrangler.jsonc` にアカウント ID を記録する。ログ取得にも同じ ID を使う。`secrets/cloudflare.enc.yaml` に meguri の Worker タグ・登録後の API トークンを暗号化して保存する。秘密鍵はリポジトリの外で保管し、別途安全にバックアップする。
 - この Mac では `SOPS_AGE_KEY_FILE` が既存の鍵を指している。別の端末でも復号するには、対応する鍵を設定するか、既存の鍵を使える端末で受取人を追加し、`sops updatekeys secrets/cloudflare.enc.yaml` を実行する。
-- Cloudflare のアカウント API トークンを作成し、Specified Workers で meguri に Metadata Read-only を付ける。リポジトリのルートで以下を実行する。
+- [My Profile → API Tokens](https://dash.cloudflare.com/profile/api-tokens) でユーザー所有のトークンを作成する。権限は Account → Workers Builds Configuration → Read（API 上の `Workers CI Read`）、対象は meguri のアカウントだけにする。[Workers Builds API の仕様](https://developers.cloudflare.com/workers/ci-cd/builds/api-reference/#create-an-api-token) により、アカウント所有のトークンでは権限があっても 401（12006）になる。リポジトリのルートで以下を実行する。
 
 ```sh
 nix run .#set-token
