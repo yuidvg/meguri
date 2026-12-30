@@ -1,0 +1,3 @@
+creation_rules:
+  - path_regex: ^secrets/cloudflare\.enc\.yaml$
+    age: age1svzwe9nzx6cm6xy2ykpkalwp70u2xcf2st5efydc6ruf9ffjlsps9zxkw2

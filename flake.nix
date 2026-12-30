@@ -52,7 +52,7 @@
               curl-impersonate = pkgs.curl-impersonate;
               # 画面（web/frontend）のビルドと、依存の固定（elm2nix）
               inherit (pkgs.elmPackages) elm elm-format;
-              inherit (pkgs) elm2nix;
+              inherit (pkgs) elm2nix sops age;
             };
           };
 
@@ -111,6 +111,33 @@
           apps.codegen = {
             type = "app";
             program = "${self'.packages.meguri-web}/bin/meguri-web-codegen";
+          };
+
+          # 秘密鍵は端末に置く。復号は Nix のビルド時には行わない。
+          apps.set-token = {
+            type = "app";
+            program = lib.getExe (pkgs.writeShellApplication {
+              name = "meguri-set-token";
+              runtimeInputs = [ pkgs.sops pkgs.jq ];
+              text = ''
+                file=secrets/cloudflare.enc.yaml
+                test -f "$file" || { echo "meguri のルートで実行してください" >&2; exit 1; }
+                IFS= read -r -s -p 'Workers CI token: ' token
+                echo >&2
+                [[ "$token" =~ ^[a-zA-Z0-9_-]+$ ]] || { echo "トークンの形式を確認してください" >&2; exit 1; }
+                printf '%s' "$token" | jq -Rs . | sops set --value-stdin "$file" '["api_token"]'
+              '';
+            });
+          };
+          apps.logs = {
+            type = "app";
+            program = lib.getExe (pkgs.writeShellApplication {
+              name = "meguri-logs";
+              runtimeInputs = [ pkgs.sops pkgs.nodejs_24 ];
+              text = ''
+                exec node ${./cloudflare/logs.mjs} "$@"
+              '';
+            });
           };
 
           apps.default = {

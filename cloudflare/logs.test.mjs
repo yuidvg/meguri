@@ -1,0 +1,51 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { logs } from './logs.mjs'
+const config = { account_id: '1'.repeat(32), script_tag: '2'.repeat(32), api_token: 'dummy-token' }
+const id = '11111111-1111-1111-1111-111111111111'
+
+test('公開リポジトリの Cloudflare 設定は暗号文だけ', () => {
+  const yaml = readFileSync('secrets/cloudflare.enc.yaml', 'utf8')
+  assert.match(yaml, /^account_id: ENC\[/m)
+  assert.match(yaml, /^script_tag: ENC\[/m)
+  assert.match(yaml, /BEGIN AGE ENCRYPTED FILE/)
+  assert.doesNotMatch(yaml, /AGE-SECRET-KEY-/)
+  for (const line of yaml.split('\n')) {
+    if (line && !line.startsWith(' ') && line !== 'sops:')
+      assert.match(line, /^\w+: ENC\[AES256_GCM,.*\]$/)
+  }
+})
+test('最新ビルドを選び、続きも読み、認証情報を伏せる', async () => {
+  const paths = [],
+    output = []
+  const results = [
+    [
+      { created_on: '2025-01-01', build_uuid: 'old' },
+      { created_on: '2026-01-01', build_uuid: id },
+    ],
+    { lines: [[1, 'dummy-token']], cursor: '+/' },
+    { lines: [[2, 'done']] },
+  ]
+  await logs(
+    config,
+    undefined,
+    async (url, opts) => {
+      assert.equal(opts.redirect, 'error')
+      assert.equal(opts.headers.Authorization, 'Bearer dummy-token')
+      assert.equal(new URL(url).origin, 'https://api.cloudflare.com')
+      paths.push(url)
+      return Response.json({ success: true, result: results.shift() })
+    },
+    (line) => output.push(line),
+  )
+  assert.ok(paths[0].endsWith('/workers/' + config.script_tag + '/builds'))
+  assert.ok(paths[2].endsWith('/' + id + '/logs?cursor=%2B%2F'))
+  assert.deepEqual(output, ['1 [REDACTED]', '2 done'])
+})
+test('トークン未設定や不正な ID では通信せず、権限エラーを区別する', async () => {
+  const deny = () => Response.json({}, { status: 403 })
+  await assert.rejects(logs({}, id, deny), /set-token/)
+  await assert.rejects(logs(config, '../x', deny), /UUID/)
+  await assert.rejects(logs(config, id, deny), /403/)
+})

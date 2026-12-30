@@ -51,3 +51,20 @@ npx wrangler deploy --dry-run
 - `npm test` は販売サイトや実際の AI を呼ばない。既存のエンジン用の入力例と期待値から、Web に関係する一覧・個別ページをすべて照合する。商品名、価格、送料、在庫、入札、画像、購入の入口、確認済みかなどが対象。CLI 専用のリコールや各値の取得元の詳細は含まない。Miniflare ではパスワードなしでの画面表示、検索の途中結果、保存・削除を検証する。
 - 販路を変えるときは `engine/src/Meguri/Catalog.hs` を編集し、従来のカタログ更新に加えて `nix run .#codegen` で `web/frontend/src/Api/channels.json` を再生成する。生成ファイルは直接編集しない。Nix の `checks.codegen` が差分を検出する。
 - 手元で試すには `npm run dev` を実行する。実際に検索すると販売サイトに接続し、Workers AI を使う場合はアカウントの枠を消費する。
+
+## SOPS でビルドログ用トークンを管理する
+
+手元で [Workers Builds のログ](https://developers.cloudflare.com/api/builds/methods/logs/) を読むための任意の設定。Cloudflare のデプロイや通常のテストでは復号しない。GitHub と Cloudflare に age の秘密鍵を登録する必要はない。
+
+- `.sops.yaml` に age の公開鍵、`secrets/cloudflare.enc.yaml` にアカウント ID・meguri の Worker タグ・登録後の API トークンを暗号化して保存する。秘密鍵はリポジトリの外で保管し、別途安全にバックアップする。
+- この Mac では `SOPS_AGE_KEY_FILE` が既存の鍵を指している。別の端末でも復号するには、対応する鍵を設定するか、既存の鍵を使える端末で受取人を追加し、`sops updatekeys secrets/cloudflare.enc.yaml` を実行する。
+- Cloudflare のアカウント API トークンを作成し、Specified Workers で meguri に Metadata Read-only を付ける。リポジトリのルートで以下を実行する。
+
+```sh
+nix run .#set-token
+nix run .#logs
+```
+
+1つ目のコマンドの入力欄にトークンを貼り付けて Enter を押す。入力は表示されない。2つ目は最新ビルドを取得する。特定のビルドは `nix run .#logs -- <ビルドUUID>` で指定できる。ログには機密情報が含まれることがあるため、共有前に確認する。
+
+登録・更新後は `git diff -- secrets/cloudflare.enc.yaml` で各値が `ENC[...]` になっていることを確認し、暗号化済みのファイルだけをコミットする。公開された暗号文は履歴に残る。秘密鍵の流出時は Cloudflare でトークンを失効させ、新しい鍵とトークンで再登録する。

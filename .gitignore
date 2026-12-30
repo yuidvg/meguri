@@ -12,3 +12,8 @@ node_modules/
 .env
 .env.*
 cloudflare/dist/
+
+# SOPS の暗号文だけを追跡する
+/secrets/*
+!/secrets/cloudflare.enc.yaml
+*.agekey
