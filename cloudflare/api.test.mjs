@@ -4,14 +4,11 @@ import { readFileSync } from 'node:fs'
 import { convertV4MiniflareOptions, Miniflare, Response as Reply } from 'miniflare'
 import { build } from 'esbuild'
 
-// 外部通信はすべて fixture に置き換える。workerd の実際の DO、SQLite、認証とストリームを通る。
-const password = 'test-passphrase-123456789'
-const auth = 'Basic ' + Buffer.from('meguri:' + password).toString('base64')
+// 外部通信はすべて fixture に置き換える。workerd で DO、SQLite、ストリームを通る。
 const calls = []
 let mf
-let bundle
 before(async () => {
-  bundle = await build({
+  const bundle = await build({
     entryPoints: ['cloudflare/worker.ts'],
     bundle: true,
     format: 'esm',
@@ -28,7 +25,6 @@ before(async () => {
           modules: true,
           script: bundle.outputFiles[0].text,
           compatibilityDate: '2026-12-01',
-          bindings: { MEGURI_PASSWORD: password },
           durableObjects: {
             APP: { className: 'Meguri', useSQLite: true },
             HOST: { className: 'Site', useSQLite: true },
@@ -60,54 +56,40 @@ before(async () => {
 after(async () => {
   await mf?.dispose()
 })
-const send = (path, body, method = body ? 'POST' : 'GET', authorization = auth) =>
+const send = (path, body, method = body ? 'POST' : 'GET') =>
   mf.dispatchFetch('https://app.example/api/' + path, {
     method,
-    headers: { 'Content-Type': 'application/json', authorization },
+    headers: { 'Content-Type': 'application/json' },
     body: body === undefined ? undefined : JSON.stringify(body),
   })
-test('認証必須。API も保護する', async () => {
-  for (const bad of ['', 'Bearer foo', 'Basic abc'])
-    assert.equal((await send('saved', undefined, 'GET', bad)).status, 401)
+test('パスワードなしで保存一覧を開ける', async () => {
+  const res = await send('saved')
+  assert.equal(res.status, 200)
+  assert.equal(res.headers.get('WWW-Authenticate'), null)
+  assert.deepEqual(await res.json(), [])
   assert.equal(calls.length, 0)
 })
-test('画面も保護し、パスワードは静的ファイルにも転送しない', async () => {
-  const url = 'https://app.example/'
-  assert.equal((await mf.dispatchFetch(url)).status, 401)
-  const res = await mf.dispatchFetch(url, { headers: { authorization: auth } })
+test('パスワードなしで画面を開ける', async () => {
+  const res = await mf.dispatchFetch('https://app.example/')
+  assert.equal(res.status, 200)
+  assert.equal(res.headers.get('WWW-Authenticate'), null)
   assert.equal(await res.text(), 'asset')
   assert.match(res.headers.get('Cache-Control'), /no-store/)
   assert.equal(res.headers.get('Referrer-Policy'), 'no-referrer')
   assert.match(res.headers.get('Content-Security-Policy'), /frame-ancestors 'none'/)
 })
-test('パスワード未設定では画面も API も閉じる', async () => {
-  const closed = new Miniflare(
-    convertV4MiniflareOptions({
-      modules: true,
-      script: bundle.outputFiles[0].text,
-      compatibilityDate: '2026-12-01',
-      outboundService: async () => new Reply('', { status: 403 }),
-    }),
-  )
-  try {
-    for (const path of ['/', '/api/saved'])
-      assert.equal(
-        (
-          await closed.dispatchFetch('https://app.example' + path, {
-            headers: { authorization: auth },
-          })
-        ).status,
-        503,
-      )
-  } finally {
-    await closed.dispose()
-  }
+test('ブラウザに残った認証情報を静的ファイルへ転送しない', async () => {
+  const res = await mf.dispatchFetch('https://app.example/', {
+    headers: { authorization: 'Basic abc' },
+  })
+  assert.equal(res.status, 200)
+  assert.equal(await res.text(), 'asset')
 })
 test('別オリジン、フォーム経由、壊れた JSON は受け付けない', async () => {
   const raw = (extra) =>
     mf.dispatchFetch('https://app.example/api/plan', {
       method: 'POST',
-      headers: { authorization: auth, ...extra },
+      headers: extra,
       body: '{',
     })
   assert.equal((await raw({ origin: 'https://other.example' })).status, 403)

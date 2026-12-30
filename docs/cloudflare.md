@@ -6,8 +6,7 @@
 
 1. [Cloudflare ダッシュボード](https://dash.cloudflare.com/) で Workers Free のアカウントを選ぶ。**Workers & Pages → Create application → GitHub** から、GitHub の `yuidvg/meguri` を選ぶ。初回はリポジトリへのアクセスを許可する。
 2. 下の設定を入力して **Deploy**。既存の Worker に接続するときは **Settings → Builds → Connect** から同じ設定を使う。
-3. デプロイが成功したら、**Workers & Pages → meguri → Settings → Variables and Secrets → Add** で、種類を **Secret**、名前を `MEGURI_PASSWORD` にする。値には半角英数字・記号で16〜128文字、空白なしの専用パスワードを設定し、**Deploy** を押す。推奨はパスワード管理アプリで生成した32文字。ビルド用の変数には入れない。
-4. Worker の Overview に表示される HTTPS の `workers.dev` URL を開く。Basic 認証のユーザー名は `meguri`、パスワードは手順3の値。例として「WH-1000XM5 中古 3万円以下」を検索し、終了後に「保存」→「保存した（開く）」で再表示できるか確かめる。この操作では実際に販路へアクセスする。
+3. デプロイが成功したら、Worker の Overview に表示される HTTPS の `workers.dev` URL を開く。例として「WH-1000XM5 中古 3万円以下」を検索し、終了後に「保存」→「保存した（開く）」で再表示できるか確かめる。この操作では実際に販路へアクセスする。
 
 | Workers Builds の項目 | 値 |
 |---|---|
@@ -20,9 +19,7 @@
 
 [Git 連携](https://developers.cloudflare.com/workers/ci-cd/builds/)と[ビルド設定](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/)に従い、対象ブランチへの push で再デプロイされる。Node.js は `.node-version` で 24 を指定している。静的ファイル、AI のバインディングと SQLite 用の初回マイグレーションは [wrangler.jsonc](../wrangler.jsonc) にある。D1 や KV の手動作成は不要。
 
-- 503 でパスワード設定を求められた場合は、[Worker の実行時 Secret](https://developers.cloudflare.com/workers/configuration/secrets/) の名前・文字数・空白を確認する。未設定の間は API も画面も使えない。
-- 401 が続く場合は、ブラウザが以前の認証情報を保持していないかプライベートウィンドウで確かめる。
-- この構成は個人用。パスワードを知る人は全員、同じ保存結果を読んだり削除したりできる。パスワードを Git に置かない。
+画面と API はパスワードなしで公開される。URL を知っている人は誰でも検索でき、保存済みの結果を閲覧・削除できる。検索と AI の利用枠は全員で共有する。
 
 ## 無料枠と検索範囲
 
@@ -44,7 +41,7 @@ npm test
 npx wrangler deploy --dry-run
 ```
 
-- `cloudflare/worker.ts` は認証と静的配信を受け持ち、検索や保存をまとめる `Meguri` と、ホストごとの取得・解析を受け持つ `Site` を Durable Objects として定義する。初回のビルドでは Elm の依存関係も取得する。配信するファイルは `cloudflare/build.mjs` で指定した4つだけ。
-- `npm test` は販売サイトや実際の AI を呼ばない。既存のエンジン用の入力例と期待値から、Web に関係する一覧・個別ページをすべて照合する。商品名、価格、送料、在庫、入札、画像、購入の入口、確認済みかなどが対象。CLI 専用のリコールや各値の取得元の詳細は含まない。Miniflare では認証、途中結果、保存・削除まで実行する。
+- `cloudflare/worker.ts` はリクエストの振り分けと静的配信を受け持ち、検索や保存をまとめる `Meguri` と、ホストごとの取得・解析を受け持つ `Site` を Durable Objects として定義する。初回のビルドでは Elm の依存関係も取得する。配信するファイルは `cloudflare/build.mjs` で指定した4つだけ。
+- `npm test` は販売サイトや実際の AI を呼ばない。既存のエンジン用の入力例と期待値から、Web に関係する一覧・個別ページをすべて照合する。商品名、価格、送料、在庫、入札、画像、購入の入口、確認済みかなどが対象。CLI 専用のリコールや各値の取得元の詳細は含まない。Miniflare ではパスワードなしでの画面表示、検索の途中結果、保存・削除を検証する。
 - 販路を変えるときは `engine/src/Meguri/Catalog.hs` を編集し、従来のカタログ更新に加えて `nix run .#codegen` で `web/frontend/src/Api/channels.json` を再生成する。生成ファイルは直接編集しない。Nix の `checks.codegen` が差分を検出する。
-- 手元で試すには Git 管理外の `.dev.vars` に `MEGURI_PASSWORD` を設定して `npm run dev`。実際に検索すると販売サイトに接続し、Workers AI を使う場合はアカウントの枠を消費する。
+- 手元で試すには `npm run dev` を実行する。実際に検索すると販売サイトに接続し、Workers AI を使う場合はアカウントの枠を消費する。

@@ -19,7 +19,7 @@ nix run github:yuidvg/meguri -- search "WH-1000XM5" --min-price 12000 --has XM5
 
 ## ブラウザで使う（meguri web）
 
-Cloudflare だけで運用する場合は [Workers Free 版の GitHub 連携手順](docs/cloudflare.md) を参照。TypeScript 版は検索・保存・AI を Cloudflare 上で動かし、画面をパスワードで保護する。
+Cloudflare だけで運用する場合は [Workers Free 版の GitHub 連携手順](docs/cloudflare.md) を参照。TypeScript 版は検索・保存・AI を Cloudflare 上で動かす。パスワードは不要で、保存した結果は誰でも閲覧・削除できる。
 
 ### 手元の Haskell サーバーで使う
 

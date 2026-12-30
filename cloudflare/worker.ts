@@ -9,7 +9,6 @@ interface Env {
   APP: DurableObjectNamespace<Meguri>
   HOST: DurableObjectNamespace<Site>
   ASSETS: Fetcher
-  MEGURI_PASSWORD?: string
   AI?: Ai
 }
 const encoder = new TextEncoder()
@@ -101,15 +100,6 @@ export class Meguri extends DurableObject<Env> {
 }
 
 async function route(req: Request, env: Env) {
-  if (!env.MEGURI_PASSWORD || !/^[!-~]{16,128}$/.test(env.MEGURI_PASSWORD))
-    return plain('Worker の Secret に MEGURI_PASSWORD を設定してください。', 503)
-  const expected = encoder.encode('Basic ' + btoa('meguri:' + env.MEGURI_PASSWORD))
-  const auth = encoder.encode(req.headers.get('Authorization') || '')
-  if (auth.length !== expected.length || !crypto.subtle.timingSafeEqual(auth, expected))
-    return new Response('認証が必要です', {
-      status: 401,
-      headers: { 'WWW-Authenticate': 'Basic realm="meguri"' },
-    })
   const url = new URL(req.url)
   if (req.headers.get('origin') && req.headers.get('origin') !== url.origin)
     return plain('別のサイトからは操作できません', 403)
