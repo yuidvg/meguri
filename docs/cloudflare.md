@@ -21,6 +21,12 @@
 
 画面と API はパスワードなしで公開される。URL を知っている人は誰でも検索でき、保存済みの結果を閲覧・削除できる。検索と AI の利用枠は全員で共有する。
 
+### ビルドで package.json が見つからないとき
+
+`ENOENT /opt/buildhome/repo/package.json` が出たら、**Deployments → View Build History** で失敗したビルドのブランチとコミットを確認する。旧 `master` には Workers 版が入っていない。
+
+**Settings → Build** で接続先を `yuidvg/meguri`、[Branch control](https://developers.cloudflare.com/workers/ci-cd/builds/build-branches/) の Production branch を `main` に合わせる。[package.json](../package.json) はリポジトリ直下にあるため、Root directory は `/` のままでよい。保存後、`main` への次の push で新しいビルドが始まる。
+
 ## 無料枠と検索範囲
 
 - [Workers Free](https://developers.cloudflare.com/workers/platform/limits/) は1日10万リクエスト。[Durable Objects Free](https://developers.cloudflare.com/durable-objects/platform/pricing/) は別枠で1日10万リクエスト、13,000 GB秒などの上限がある。1回の検索で複数の販路に問い合わせるため、検索回数とは一致しない。Free で枠を使い切ると、該当の処理が失敗することがある。既に Paid のアカウントでは無料枠超過分に課金され得る。
