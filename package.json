@@ -1,0 +1,27 @@
+{
+  "name": "meguri-cloudflare",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit && node cloudflare/build.mjs",
+    "test": "node --test cloudflare/*.test.mjs",
+    "dev": "npm run build && wrangler dev"
+  },
+  "dependencies": {
+    "css-select": "7.0.0",
+    "domhandler": "6.0.1",
+    "domutils": "4.1.2",
+    "encoding-japanese": "2.5.0",
+    "htmlparser2": "12.0.0",
+    "valibot": "1.6.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "5.20261227.1",
+    "elm": "0.19.2-0",
+    "esbuild": "0.28.2",
+    "miniflare": "5.20261217.1",
+    "prettier": "3.10.3",
+    "typescript": "6.0.3",
+    "wrangler": "4.177.0"
+  }
+}

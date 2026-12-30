@@ -155,6 +155,8 @@
                 meguri-web-codegen generated
                 diff -u ${./web/frontend/src/Api/Generated.elm} generated/Api/Generated.elm \
                   || { echo "web/frontend/src/Api/Generated.elm が古い。nix run .#codegen で作り直す"; exit 1; }
+                diff -u ${./web/frontend/src/Api/channels.json} generated/Api/channels.json \
+                  || { echo "Workers の販路が古い。nix run .#codegen で作り直す"; exit 1; }
                 touch $out
               '';
 

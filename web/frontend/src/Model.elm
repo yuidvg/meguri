@@ -73,6 +73,7 @@ type alias Filters =
 type alias Model =
     { key : Nav.Key
     , width : Int
+    , cloudflare : Bool
     , -- 検索窓の中身
       query : String
     , -- 探している文

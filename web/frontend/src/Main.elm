@@ -38,7 +38,7 @@ import View.Reach as Reach
 import View.Saved as Saved
 
 
-main : Program { width : Int, height : Int } Model Msg
+main : Program { width : Int, height : Int, cloudflare : Bool } Model Msg
 main =
     Browser.application
         { init = init
@@ -73,12 +73,13 @@ title model =
 -- 状態
 
 
-init : { width : Int, height : Int } -> Url -> Nav.Key -> ( Model, Cmd Msg )
+init : { width : Int, height : Int, cloudflare : Bool } -> Url -> Nav.Key -> ( Model, Cmd Msg )
 init flags url key =
     let
         model =
             { key = key
             , width = flags.width
+            , cloudflare = flags.cloudflare
             , query = ""
             , asked = ""
             , phase = Idle
@@ -685,12 +686,19 @@ header model =
         field =
             column [ width (maximum 760 fill), spacing 6 ] [ box, smart ]
 
+        smartLabel =
+            if model.cloudflare then
+                "空箱・交換用部品などを商品名で除く"
+
+            else
+                "スマートフィルター（探している物そのものでない出品を外す）"
+
         smart =
             Input.checkbox [ spacing 6, Font.size Theme.size.sm, Font.color Theme.ink2 ]
                 { onChange = SmartToggled
                 , icon = Filters.box
                 , checked = model.smart
-                , label = Input.labelRight [ width fill ] (paragraph [ spacing 4 ] [ text "スマートフィルター（探している物そのものでない出品を外す）" ])
+                , label = Input.labelRight [ width fill ] (paragraph [ spacing 4 ] [ text smartLabel ])
                 }
 
         box =
@@ -839,7 +847,7 @@ planLine model =
         Just i ->
             wrappedRow [ width fill, spacing 6, Font.size Theme.size.sm ]
                 (List.map (chip Theme.accentSoft Theme.ink) i.plan.terms
-                    ++ List.map (chip Theme.panel Theme.ink2) (conditions i.plan)
+                    ++ List.map (chip Theme.panel Theme.ink2) (conditions model.cloudflare i.plan)
                     ++ [ case ( i.note, i.by ) of
                             ( Just note, _ ) ->
                                 el [ Font.color Theme.warn, paddingXY 4 0 ] (text note)
@@ -858,8 +866,8 @@ chip bg fg label =
     el [ Background.color bg, Font.color fg, paddingXY 9 4, Border.rounded 6, Theme.numbers ] (text label)
 
 
-conditions : Plan -> List String
-conditions p =
+conditions : Bool -> Plan -> List String
+conditions cloudflare p =
     List.filterMap identity
         [ case p.market of
             Api.AnyMarket ->
@@ -885,7 +893,11 @@ conditions p =
         ]
         ++ (case p.smart of
                 Just _ ->
-                    [ "スマートフィルター" ]
+                    if cloudflare then
+                        [ "商品名で空箱・交換用部品などを除外" ]
+
+                    else
+                        [ "スマートフィルター" ]
 
                 Nothing ->
                     []

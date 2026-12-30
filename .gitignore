@@ -6,3 +6,9 @@ web/frontend/static/main.js
 web/eval/models.json
 web/eval/results/
 web/eval/__pycache__/
+node_modules/
+.wrangler/
+.dev.vars*
+.env
+.env.*
+cloudflare/dist/

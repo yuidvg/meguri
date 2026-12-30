@@ -1,0 +1,17 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "meguri",
+  "main": "cloudflare/worker.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "ai": { "binding": "AI" },
+  "preview_urls": false,
+  "assets": { "directory": "./cloudflare/dist", "binding": "ASSETS", "run_worker_first": true },
+  "durable_objects": {
+    "bindings": [
+      { "name": "APP", "class_name": "Meguri" },
+      { "name": "HOST", "class_name": "Site" }
+    ]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Meguri", "Site"] }]
+}

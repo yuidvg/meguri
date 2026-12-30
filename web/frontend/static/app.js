@@ -8,7 +8,11 @@
   var app = Elm.Main.init({
     node: document.getElementById("app"),
     // 幅は、中身がはみ出していても変わらない値（表示領域の幅）を渡す
-    flags: { width: document.documentElement.clientWidth, height: window.innerHeight },
+    flags: {
+      width: document.documentElement.clientWidth,
+      height: window.innerHeight,
+      cloudflare: document.documentElement.hasAttribute("data-cloudflare"),
+    },
   });
 
   var current = null;

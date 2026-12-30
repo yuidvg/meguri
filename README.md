@@ -19,6 +19,10 @@ nix run github:yuidvg/meguri -- search "WH-1000XM5" --min-price 12000 --has XM5
 
 ## ブラウザで使う（meguri web）
 
+Cloudflare だけで運用する場合は [Workers Free 版の GitHub 連携手順](docs/cloudflare.md) を参照。TypeScript 版は検索・保存・AI を Cloudflare 上で動かし、画面をパスワードで保護する。
+
+### 手元の Haskell サーバーで使う
+
 探す物を、ふだんの言葉で検索窓に入れる画面。文を検索の計画（検索語・新品か中古か・価格の幅・名前に含む語）に直し、全部の販路を当たって、届いた売り物を同じ形のカードで、払う額の安い順に並べる。
 
 ```bash
