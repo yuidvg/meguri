@@ -41,6 +41,7 @@ export async function logs(
     const result = await get(
       'builds/' + uuid + '/logs' + (cursor ? '?cursor=' + encodeURIComponent(cursor) : ''),
     )
+    if (result.lines.length === 0) break
     for (const line of result.lines) {
       const text = Array.isArray(line) ? line.join(' ') : String(line)
       write(text.replaceAll(api_token, '[REDACTED]').replace(/[\x00-\x08\x0b-\x1f\x7f-\x9f]/g, ''))

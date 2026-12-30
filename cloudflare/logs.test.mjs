@@ -2,7 +2,11 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { logs } from './logs.mjs'
-const config = { account_id: '1'.repeat(32), script_tag: '2'.repeat(32), api_token: 'dummy-token' }
+const config = {
+  account_id: '1'.repeat(32),
+  script_tag: '2'.repeat(32),
+  api_token: 'dummy-token',
+}
 const id = '11111111-1111-1111-1111-111111111111'
 
 test('アカウント ID は Wrangler から読み、SOPS に二重管理しない', () => {
@@ -52,4 +56,39 @@ test('トークン未設定や不正な ID では通信せず、権限エラー�
   await assert.rejects(logs({}, id, deny), /set-token/)
   await assert.rejects(logs(config, '../x', deny), /UUID/)
   await assert.rejects(logs(config, id, deny), /403/)
+})
+test('最終ページが同じカーソルで空の応答を返したら終了する', async () => {
+  const pages = [
+    { lines: [[1, 'done']], cursor: 'end', truncated: false },
+    { lines: [], cursor: 'end', truncated: false },
+  ]
+  const output = []
+  await logs(
+    config,
+    id,
+    () => Response.json({ success: true, result: pages.shift() }),
+    (line) => output.push(line),
+  )
+  assert.deepEqual(output, ['1 done'])
+})
+test('中身のあるページでカーソルが循環したら停止する', async () => {
+  const page = { lines: [[1, 'again']], cursor: 'loop', truncated: true }
+  await assert.rejects(
+    logs(
+      config,
+      id,
+      () => Response.json({ success: true, result: page }),
+      () => {},
+    ),
+    /重複/,
+  )
+})
+test('プレビューでも同じ名前で AI と独立した Durable Objects を使う', () => {
+  const config = JSON.parse(readFileSync('wrangler.jsonc', 'utf8'))
+  assert.deepEqual(config.previews.ai, config.ai)
+  assert.deepEqual(config.previews.durable_objects, config.durable_objects)
+  for (const binding of config.previews.durable_objects.bindings) {
+    assert.equal(binding.script_name, undefined)
+    assert.ok(config.migrations.some((m) => m.new_sqlite_classes.includes(binding.class_name)))
+  }
 })
