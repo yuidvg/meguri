@@ -12,7 +12,7 @@ Apple Silicon の Mac か Linux に Nix（flakes が有効なもの）があれ�
 nix run github:yuidvg/meguri -- search "WH-1000XM5" --min-price 12000 --has XM5
 ```
 
-- master に入ったものは、CI がビルドして [meguri.cachix.org](https://meguri.cachix.org) に置いている。初回に `extra-substituters` などを使うか聞かれたら、`y` と答える（ずっと信用するかも `y`）。ビルドせずに取ってくるだけになる。下の「キャッシュを使う」も見る。
+- main に入ったものは、CI がビルドして [meguri.cachix.org](https://meguri.cachix.org) に置いている。初回に `extra-substituters` などを使うか聞かれたら、`y` と答える（ずっと信用するかも `y`）。ビルドせずに取ってくるだけになる。下の「キャッシュを使う」も見る。
 - 検索そのものは1分ほどで返る。
 - flakes を有効にしていない Nix なら、`nix` のすぐ後ろに `--extra-experimental-features 'nix-command flakes'` を足す。Nix が無ければ、[nixos.org の手順](https://nixos.org/download/)で入れる。
 - Intel の Mac 向けのビルドは無い。Linux は aarch64 でビルドとテストが通ることを確かめた。x86_64 では確かめていない。

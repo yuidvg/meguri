@@ -1,11 +1,11 @@
-# master に入ったものを3つのプラットフォームでビルドし、テストを通したものを Cachix（meguri.cachix.org）に置く。
+# main に入ったものを3つのプラットフォームでビルドし、テストを通したものを Cachix（meguri.cachix.org）に置く。
 # `nix run github:yuidvg/meguri` は、ここで置いたものを取ってくるので手元でビルドしない（flake.nix の nixConfig）。
 # 実際のサイトには当てない（テストはオフライン）。
 name: cache
 
 on:
   push:
-    branches: [master]
+    branches: [main]
   workflow_dispatch:
 
 jobs:

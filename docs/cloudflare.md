@@ -12,7 +12,7 @@
 | Workers Builds の項目 | 値 |
 |---|---|
 | Worker name | `meguri` |
-| Production branch / Git branch | `cloudflare-free` |
+| Production branch / Git branch | `main` |
 | Root directory | `/`（リポジトリのルート） |
 | Build command | `npm run build && npm test` |
 | Deploy command | `npx wrangler deploy` |

@@ -1,7 +1,7 @@
 {
   description = "meguri: 購入調査の決まった作業を受け持つ engine と、その画面（CLI・Web）";
 
-  # CI（.github/workflows/cache.yml）が master をビルドして置くキャッシュ。使う側の手順は README の「キャッシュを使う」
+  # CI（.github/workflows/cache.yml）が main をビルドして置くキャッシュ。使う側の手順は README の「キャッシュを使う」
   nixConfig = {
     extra-substituters = [ "https://meguri.cachix.org" ];
     extra-trusted-public-keys = [ "meguri.cachix.org-1:POuG+8PtwL8jl33h8o645dGOBU1g17w7iGa9EL1nid0=" ];

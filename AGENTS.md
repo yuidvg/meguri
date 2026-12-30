@@ -36,7 +36,7 @@ nix run .#codegen                   # web/src/Meguri/Web/Types.hs・Api.hs を�
 - 依存は、開発シェルが用意した版だけを使う（`cabal.project` の `active-repositories: :none`）。依存を足したら、そのパッケージの `.cabal` に書いて、シェルに入り直す。Elm の依存を足したら、`web/frontend` で `elm2nix convert > elm-srcs.nix` と `elm2nix snapshot` を走らせる。
 - nix は sdist からビルドする。fixture と golden は `engine/meguri-engine.cabal` の `extra-source-files` に載っている。
 - 実際のサイトに当てるのは、手でコマンドを走らせたときだけ。テストと CI では当てない。
-- CI（`.github/workflows/cache.yml`）は、master への push ごとに3つのプラットフォームでビルドとテストをして、Cachix の `meguri` に置く（token は GitHub の secret `CACHIX_AUTH_TOKEN`）。キャッシュの URL と公開鍵は `flake.nix` の `nixConfig` と README の「キャッシュを使う」の2か所にある。
+- CI（`.github/workflows/cache.yml`）は、main への push ごとに3つのプラットフォームでビルドとテストをして、Cachix の `meguri` に置く（token は GitHub の secret `CACHIX_AUTH_TOKEN`）。キャッシュの URL と公開鍵は `flake.nix` の `nixConfig` と README の「キャッシュを使う」の2か所にある。
 
 ## 使い方
 
