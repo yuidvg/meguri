@@ -1,6 +1,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "meguri",
+  "account_id": "4b89859ca04ab10a2f2f4e3e77757257",
   "main": "cloudflare/worker.ts",
   "compatibility_date": "2026-12-01",
   "workers_dev": true,

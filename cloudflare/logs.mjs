@@ -1,5 +1,6 @@
 // 手元で実行する。Worker には含めない。
 import { execFileSync } from 'node:child_process'
+import { readFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 
 export async function logs(
@@ -55,9 +56,10 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
       ['decrypt', '--output-type', 'json', 'secrets/cloudflare.enc.yaml'],
       { encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'] },
     )
-    await logs(JSON.parse(json), process.argv[2])
+    const { account_id } = JSON.parse(readFileSync('wrangler.jsonc', 'utf8'))
+    await logs({ ...JSON.parse(json), account_id }, process.argv[2])
   } catch (e) {
-    console.error(e instanceof SyntaxError ? 'SOPS のデータを読めません' : e.message)
+    console.error(e instanceof SyntaxError ? 'Wrangler または SOPS の設定を読めません' : e.message)
     process.exitCode = 1
   }
 }

@@ -5,9 +5,13 @@ import { logs } from './logs.mjs'
 const config = { account_id: '1'.repeat(32), script_tag: '2'.repeat(32), api_token: 'dummy-token' }
 const id = '11111111-1111-1111-1111-111111111111'
 
-test('公開リポジトリの Cloudflare 設定は暗号文だけ', () => {
+test('アカウント ID は Wrangler から読み、SOPS に二重管理しない', () => {
+  const config = JSON.parse(readFileSync('wrangler.jsonc', 'utf8'))
+  assert.match(config.account_id, /^[a-f0-9]{32}$/)
+  assert.doesNotMatch(readFileSync('secrets/cloudflare.enc.yaml', 'utf8'), /^account_id:/m)
+})
+test('SOPS ファイルの各設定値は暗号文だけ', () => {
   const yaml = readFileSync('secrets/cloudflare.enc.yaml', 'utf8')
-  assert.match(yaml, /^account_id: ENC\[/m)
   assert.match(yaml, /^script_tag: ENC\[/m)
   assert.match(yaml, /BEGIN AGE ENCRYPTED FILE/)
   assert.doesNotMatch(yaml, /AGE-SECRET-KEY-/)

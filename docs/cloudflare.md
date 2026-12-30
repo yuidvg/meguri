@@ -56,7 +56,7 @@ npx wrangler deploy --dry-run
 
 手元で [Workers Builds のログ](https://developers.cloudflare.com/api/builds/methods/logs/) を読むための任意の設定。Cloudflare のデプロイや通常のテストでは復号しない。GitHub と Cloudflare に age の秘密鍵を登録する必要はない。
 
-- `.sops.yaml` に age の公開鍵、`secrets/cloudflare.enc.yaml` にアカウント ID・meguri の Worker タグ・登録後の API トークンを暗号化して保存する。秘密鍵はリポジトリの外で保管し、別途安全にバックアップする。
+- `.sops.yaml` に age の公開鍵、`wrangler.jsonc` にアカウント ID を記録する。ログ取得にも同じ ID を使う。`secrets/cloudflare.enc.yaml` に meguri の Worker タグ・登録後の API トークンを暗号化して保存する。秘密鍵はリポジトリの外で保管し、別途安全にバックアップする。
 - この Mac では `SOPS_AGE_KEY_FILE` が既存の鍵を指している。別の端末でも復号するには、対応する鍵を設定するか、既存の鍵を使える端末で受取人を追加し、`sops updatekeys secrets/cloudflare.enc.yaml` を実行する。
 - Cloudflare のアカウント API トークンを作成し、Specified Workers で meguri に Metadata Read-only を付ける。リポジトリのルートで以下を実行する。
 
